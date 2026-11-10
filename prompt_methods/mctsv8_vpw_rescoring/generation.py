@@ -48,15 +48,18 @@ def build_rescoring_messages(
 
 def parse_rescoring_response(text: str) -> dict[str, bool]:
     result = {key: False for key in RESCORING_KEYS}
-    match = re.search(r"\{.*?\}", "" if text is None else str(text), re.DOTALL)
-    if match is None:
-        return result
-
-    try:
-        payload = json.loads(match.group(0))
-    except (json.JSONDecodeError, TypeError):
-        return result
-    if not isinstance(payload, dict):
+    raw_text = "" if text is None else str(text)
+    decoder = json.JSONDecoder()
+    payload = None
+    for match in re.finditer(r"\{", raw_text):
+        try:
+            candidate, _ = decoder.raw_decode(raw_text, idx=match.start())
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if isinstance(candidate, dict):
+            payload = candidate
+            break
+    if payload is None:
         return result
 
     for key in RESCORING_KEYS:

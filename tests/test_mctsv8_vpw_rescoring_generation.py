@@ -160,6 +160,39 @@ def test_json_code_fence_and_extra_text_are_parsed():
     }
 
 
+def test_nested_malformed_field_does_not_hide_other_valid_fields():
+    parsed = parse_rescoring_response(
+        json.dumps(
+            {
+                "relevance": {"value": "Yes"},
+                "non_redundancy": "Yes",
+                "progress": "Yes",
+                "answer_correctness": "Yes",
+            }
+        )
+    )
+
+    assert parsed == {
+        "relevance": False,
+        "non_redundancy": True,
+        "progress": True,
+        "answer_correctness": True,
+    }
+
+
+def test_braces_inside_malformed_string_do_not_hide_other_valid_fields():
+    parsed = parse_rescoring_response(
+        judgment("Maybe {uncertain}", "Yes", "Yes", "Yes")
+    )
+
+    assert parsed == {
+        "relevance": False,
+        "non_redundancy": True,
+        "progress": True,
+        "answer_correctness": True,
+    }
+
+
 def test_terminal_candidate_forces_question_dimensions_to_one():
     responses = [
         judgment(
