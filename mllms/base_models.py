@@ -39,6 +39,9 @@ from prompt_methods.tot.tot import tot_forward
 # from prompt_methods.mctsv7.chartqa_mcts import mcts_forward_v7
 from prompt_methods.mctsv8.chartqa_mcts import mcts_forward_v8
 from prompt_methods.mctsv8_vpw.chartqa_mcts import mcts_forward_vpw
+from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
+    mcts_forward_vpw_rescoring,
+)
 # from prompt_methods.mctsv8v2.chartqa_mcts import mcts_forward_v8v2
 # from prompt_methods.mctsv8v3.chartqa_mcts import mcts_forward_v8v3
 
@@ -1436,6 +1439,17 @@ class Model():
             #     return mcts_forward_v6(input_text, image_path, self.model, self.cfg)
             # elif self.prompt_cfg.name in ["mctsv7"]:
             #     return mcts_forward_v7(input_text, image_path, self.model, self.cfg)
+            elif self.prompt_cfg.name == "mctsv8_vpw_rescoring":
+                return mcts_forward_vpw_rescoring(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
             elif self.prompt_cfg.name == "mctsv8_vpw":
                 return mcts_forward_vpw(
                     input_text,
