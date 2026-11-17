@@ -18,6 +18,9 @@ class Task:
     desc: str
     log_name: str
     llm_config: str = "qwen25vl_7b"
+    extra_overrides: tuple[str, ...] = ()
+    output_dir: str | None = None
+    require_empty_output_dir: bool = False
 
 
 @dataclass(frozen=True)
@@ -126,6 +129,326 @@ def math500_vpw_smoke_tasks(project_root=PROJECT_ROOT):
     ]
 
 
+def mathvision_vpw_rescoring_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvision_vpw_rescoring_rollout10",
+            data_config="mathvision",
+            prompt_method="mctsv8_vpw_rescoring",
+            input_override="prompt_method.mcts_rollouts=10",
+            desc="mathvision_qwen25vl_mctsv8_vpw_rescoring_rollout10",
+            log_name="mathvision_qwen25vl_mctsv8_vpw_rescoring_rollout10.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root / "newoutput" / "mctsv8_vpw_rescoring" / "mathvision"
+            ),
+        )
+    ]
+
+
+def mathvista_vpw_rescoring_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvista_vpw_rescoring_rollout8",
+            data_config="mathvista",
+            prompt_method="mctsv8_vpw_rescoring",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="mathvista_qwen25vl_mctsv8_vpw_rescoring_rollout8",
+            log_name="mathvista_qwen25vl_mctsv8_vpw_rescoring_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root / "newoutput" / "mctsv8_vpw_rescoring" / "mathvista"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def mathvision_vpw_rescoring_v2_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvision_vpw_rescoring_v2_rollout10",
+            data_config="mathvision",
+            prompt_method="mctsv8_vpw_rescoring_v2",
+            input_override="prompt_method.mcts_rollouts=10",
+            desc="mathvision_qwen25vl_mctsv8_vpw_rescoring_v2_rollout10",
+            log_name=(
+                "mathvision_qwen25vl_mctsv8_vpw_rescoring_v2_rollout10.log"
+            ),
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_rescoring_v2"
+                / "mathvision"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def mathvista_vpw_rescoring_v2_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvista_vpw_rescoring_v2_rollout8",
+            data_config="mathvista",
+            prompt_method="mctsv8_vpw_rescoring_v2",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="mathvista_qwen25vl_mctsv8_vpw_rescoring_v2_rollout8",
+            log_name=(
+                "mathvista_qwen25vl_mctsv8_vpw_rescoring_v2_rollout8.log"
+            ),
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_rescoring_v2"
+                / "mathvista"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def charxiv_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="charxiv_mctsv8_baseline_rollout8",
+            data_config="charxiv",
+            prompt_method="mctsv8",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="charxiv_qwen25vl_mctsv8_baseline_rollout8",
+            log_name="charxiv_qwen25vl_mctsv8_baseline_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "baseline" / "charxiv"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="charxiv_mctsv8_vpw_rollout8",
+            data_config="charxiv",
+            prompt_method="mctsv8_vpw",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="charxiv_qwen25vl_mctsv8_vpw_rollout8",
+            log_name="charxiv_qwen25vl_mctsv8_vpw_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "mctsv8_vpw" / "charxiv"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def aime2025_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
+    dataset = "/home/jncsnlp4/SSD2/ZJJ/rStar/data/AIME2025/test_all.json"
+    rollout_override = ("prompt_method.mcts_rollouts=8",)
+    return [
+        Task(
+            name="aime2025_mctsv8_baseline_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="aime2025_qwen25_7b_mctsv8_baseline_rollout8",
+            log_name="aime2025_qwen25_7b_mctsv8_baseline_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "baseline" / "AIME2025"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="aime2025_mctsv8_vpw_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_vpw",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="aime2025_qwen25_7b_mctsv8_vpw_rollout8",
+            log_name="aime2025_qwen25_7b_mctsv8_vpw_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root / "newoutput" / "mctsv8_vpw" / "AIME2025"
+            ),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def math500_mctsv8_baseline_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="math500_mctsv8_baseline",
+            data_config="math500",
+            prompt_method="mctsv8",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="math500_qwen25_7b_mctsv8_baseline_rollout8",
+            log_name="math500_qwen25_7b_mctsv8_baseline_rollout8.log",
+            llm_config="qwen25_7b",
+        )
+    ]
+
+
+def tot_experiment_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvision_tot",
+            data_config="custom_mathvision",
+            prompt_method="tot",
+            input_override=(
+                "data.run_file="
+                f"{project_root}/data/Test/mathvision/"
+                "generated_mathvision_qwen2_correct50_incorrect50.json"
+            ),
+            desc="mathvision_tot",
+            log_name="mathvision_tot_qwen25vl_100.log",
+            output_dir=str(project_root / "newoutput" / "ToT" / "mathvision"),
+        ),
+        Task(
+            name="mathvista_tot",
+            data_config="mathvista",
+            prompt_method="tot",
+            input_override=(
+                "data.input_file="
+                f"{project_root}/data/Test/mathvista/"
+                "generated_mathvista_qwen2_correct100_incorrect100.json"
+            ),
+            desc="mathvista_tot",
+            log_name="mathvista_tot_qwen25vl_200.log",
+            output_dir=str(project_root / "newoutput" / "ToT" / "mathvista"),
+        ),
+    ]
+
+
+def full_tot_experiment_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvision_tot_full_304",
+            data_config="mathvision",
+            prompt_method="tot",
+            input_override="data.input_file=testmini.jsonl",
+            desc="mathvision_tot_full_304",
+            log_name="mathvision_tot_qwen25vl_full_304.log",
+            output_dir=str(project_root / "newoutput" / "ToT" / "mathvision"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvista_tot_full_1000",
+            data_config="mathvista",
+            prompt_method="tot",
+            input_override="data.input_file=testmini.json",
+            desc="mathvista_tot_full_1000",
+            log_name="mathvista_tot_qwen25vl_full_1000.log",
+            output_dir=str(project_root / "newoutput" / "ToT" / "mathvista"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def charxiv_baseline_then_vpw_then_full_tot_tasks(project_root=PROJECT_ROOT):
+    return (
+        charxiv_baseline_then_vpw_tasks(project_root)
+        + full_tot_experiment_tasks(project_root)
+    )
+
+
+def supplemental_tot_and_cantor_tasks(project_root=PROJECT_ROOT):
+    math500_input = "/home/jncsnlp4/SSD2/ZJJ/rStar/data/MATH/test_all.json"
+    return [
+        Task(
+            name="charxiv_tot_full_1000",
+            data_config="charxiv",
+            prompt_method="tot",
+            input_override="data.split=val",
+            desc="charxiv_qwen25vl_tot_full_1000",
+            log_name="charxiv_tot_qwen25vl_full_1000.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "ToT" / "charxiv"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="math500_tot_full_500",
+            data_config="math500",
+            prompt_method="tot",
+            input_override=f"data.input_file={math500_input}",
+            desc="math500_qwen25_7b_tot_full_500",
+            log_name="math500_tot_qwen25_7b_full_500.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "ToT" / "math500"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvision_cantor_full_304",
+            data_config="mathvision",
+            prompt_method="cantor",
+            input_override="data.input_file=testmini.jsonl",
+            desc="mathvision_qwen25vl_cantor_full_304",
+            log_name="mathvision_cantor_qwen25vl_full_304.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "cantor" / "mathvision"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvista_cantor_full_1000",
+            data_config="mathvista",
+            prompt_method="cantor",
+            input_override="data.input_file=testmini.json",
+            desc="mathvista_qwen25vl_cantor_full_1000",
+            log_name="mathvista_cantor_qwen25vl_full_1000.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "cantor" / "mathvista"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="charxiv_cantor_full_1000",
+            data_config="charxiv",
+            prompt_method="cantor",
+            input_override="data.split=val",
+            desc="charxiv_qwen25vl_cantor_full_1000",
+            log_name="charxiv_cantor_qwen25vl_full_1000.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(project_root / "newoutput" / "cantor" / "charxiv"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="math500_cantor_full_500",
+            data_config="math500",
+            prompt_method="cantor",
+            input_override=f"data.input_file={math500_input}",
+            desc="math500_qwen25_7b_cantor_full_500",
+            log_name="math500_cantor_qwen25_7b_full_500.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "cantor" / "math500"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def gpu1_vpw_rescoring_v2_priority_then_cantor_tasks(
+    project_root=PROJECT_ROOT,
+):
+    cantor_tasks = [
+        task
+        for task in supplemental_tot_and_cantor_tasks(project_root)
+        if task.prompt_method == "cantor"
+    ]
+    return (
+        mathvision_vpw_rescoring_v2_tasks(project_root)
+        + mathvista_vpw_rescoring_v2_tasks(project_root)
+        + cantor_tasks
+    )
+
+
+def math500_vpw_then_baseline_tasks(project_root=PROJECT_ROOT):
+    return (
+        math500_vpw_tasks(project_root)
+        + math500_mctsv8_baseline_tasks(project_root)
+        + tot_experiment_tasks(project_root)
+    )
+
+
+def math500_baseline_then_tot_tasks(project_root=PROJECT_ROOT):
+    return (
+        math500_mctsv8_baseline_tasks(project_root)
+        + tot_experiment_tasks(project_root)
+    )
+
+
 def parse_gpu_states(output):
     states = []
     for line in output.splitlines():
@@ -155,7 +478,7 @@ def idle_gpu_indices(
 
 
 def build_inference_command(task, python_executable, project_root):
-    return [
+    command = [
         str(python_executable),
         "-u",
         str(project_root / "inference.py"),
@@ -163,15 +486,19 @@ def build_inference_command(task, python_executable, project_root):
         f"llm={task.llm_config}",
         f"prompt_method={task.prompt_method}",
         task.input_override,
+        *task.extra_overrides,
         f"desc={task.desc}",
     ]
+    if task.output_dir is not None:
+        command.append(f"hydra.run.dir={task.output_dir}")
+    return command
 
 
-def query_gpu_states():
+def query_gpu_states(target_gpu_index=TARGET_GPU_INDEX):
     result = subprocess.run(
         [
             "nvidia-smi",
-            f"--id={TARGET_GPU_INDEX}",
+            f"--id={target_gpu_index}",
             "--query-gpu=index,memory.used,utilization.gpu",
             "--format=csv,noheader,nounits",
         ],
@@ -188,10 +515,20 @@ def log(message):
 
 
 def launch_task(task, gpu_index, run_logs_dir):
+    if task.require_empty_output_dir and task.output_dir is not None:
+        output_path = Path(task.output_dir)
+        if output_path.exists() and (
+            not output_path.is_dir() or any(output_path.iterdir())
+        ):
+            raise FileExistsError(
+                f"refusing to launch {task.name}: output is not empty: "
+                f"{output_path}"
+            )
     command = build_inference_command(task, PYTHON_EXECUTABLE, PROJECT_ROOT)
     environment = os.environ.copy()
     environment.update(
         {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
             "CUDA_VISIBLE_DEVICES": str(gpu_index),
             "PYTHONPATH": str(PROJECT_ROOT),
             "TOKENIZERS_PARALLELISM": "true",
@@ -220,7 +557,13 @@ def launch_task(task, gpu_index, run_logs_dir):
     return RunningTask(task, gpu_index, process, log_handle)
 
 
-def run_queue(poll_seconds, max_memory_used_mb, max_utilization, tasks=None):
+def run_queue(
+    poll_seconds,
+    max_memory_used_mb,
+    max_utilization,
+    tasks=None,
+    target_gpu_index=TARGET_GPU_INDEX,
+):
     pending = list(default_tasks() if tasks is None else tasks)
     running = {}
     failures = []
@@ -228,7 +571,7 @@ def run_queue(poll_seconds, max_memory_used_mb, max_utilization, tasks=None):
 
     log(
         f"queue started with {len(pending)} tasks; scanning GPU "
-        f"{TARGET_GPU_INDEX} only; idle means memory <= "
+        f"{target_gpu_index} only; idle means memory <= "
         f"{max_memory_used_mb} MiB and utilization <= {max_utilization}%"
     )
     while pending or running:
@@ -249,7 +592,7 @@ def run_queue(poll_seconds, max_memory_used_mb, max_utilization, tasks=None):
 
         if pending:
             try:
-                states = query_gpu_states()
+                states = query_gpu_states(target_gpu_index)
             except (OSError, subprocess.CalledProcessError, ValueError) as error:
                 log(f"GPU scan failed: {error}")
             else:
@@ -291,6 +634,7 @@ def main():
     parser.add_argument("--poll-seconds", type=int, default=30)
     parser.add_argument("--max-memory-used-mb", type=int, default=1024)
     parser.add_argument("--max-utilization", type=int, default=10)
+    parser.add_argument("--gpu-index", type=int, default=TARGET_GPU_INDEX)
     parser.add_argument(
         "--task-set",
         choices=(
@@ -298,6 +642,16 @@ def main():
             "mathvista_prune_p3pro",
             "math500_vpw",
             "math500_vpw_smoke",
+            "mathvision_vpw_rescoring",
+            "mathvista_vpw_rescoring",
+            "gpu1_vpw_rescoring_v2_priority_then_cantor",
+            "charxiv_baseline_then_vpw",
+            "aime2025_baseline_then_vpw",
+            "charxiv_baseline_then_vpw_then_full_tot",
+            "supplemental_tot_and_cantor",
+            "tot_experiments",
+            "math500_vpw_then_baseline",
+            "math500_baseline_then_tot",
         ),
         default="default",
     )
@@ -307,6 +661,20 @@ def main():
         "mathvista_prune_p3pro": mathvista_experiment_tasks,
         "math500_vpw": math500_vpw_tasks,
         "math500_vpw_smoke": math500_vpw_smoke_tasks,
+        "mathvision_vpw_rescoring": mathvision_vpw_rescoring_tasks,
+        "mathvista_vpw_rescoring": mathvista_vpw_rescoring_tasks,
+        "gpu1_vpw_rescoring_v2_priority_then_cantor": (
+            gpu1_vpw_rescoring_v2_priority_then_cantor_tasks
+        ),
+        "charxiv_baseline_then_vpw": charxiv_baseline_then_vpw_tasks,
+        "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
+        "charxiv_baseline_then_vpw_then_full_tot": (
+            charxiv_baseline_then_vpw_then_full_tot_tasks
+        ),
+        "supplemental_tot_and_cantor": supplemental_tot_and_cantor_tasks,
+        "tot_experiments": tot_experiment_tasks,
+        "math500_vpw_then_baseline": math500_vpw_then_baseline_tasks,
+        "math500_baseline_then_tot": math500_baseline_then_tot_tasks,
     }
     tasks = task_sets[args.task_set]()
     raise SystemExit(
@@ -315,6 +683,7 @@ def main():
             max_memory_used_mb=args.max_memory_used_mb,
             max_utilization=args.max_utilization,
             tasks=tasks,
+            target_gpu_index=args.gpu_index,
         )
     )
 

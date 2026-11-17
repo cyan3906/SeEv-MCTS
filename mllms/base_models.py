@@ -14,7 +14,7 @@ from transformers import Qwen2VLForConditionalGeneration, AutoTokenizer, AutoPro
 from qwen_vl_utils import process_vision_info
 from openai import AsyncOpenAI
 
-# from prompt_methods.cantor.cantor import cantor_forward
+from prompt_methods.cantor.cantor import cantor_forward
 # from prompt_methods.ours.our import our_forward
 # from prompt_methods.ours1.chartqa_mcts import our1_forward
 # from prompt_methods.ours2.chartqa_mcts import our2_forward
@@ -41,6 +41,9 @@ from prompt_methods.mctsv8.chartqa_mcts import mcts_forward_v8
 from prompt_methods.mctsv8_vpw.chartqa_mcts import mcts_forward_vpw
 from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
     mcts_forward_vpw_rescoring,
+)
+from prompt_methods.mctsv8_vpw_rescoring_v2.chartqa_mcts import (
+    mcts_forward_vpw_rescoring_v2,
 )
 # from prompt_methods.mctsv8v2.chartqa_mcts import mcts_forward_v8v2
 # from prompt_methods.mctsv8v3.chartqa_mcts import mcts_forward_v8v3
@@ -1439,6 +1442,17 @@ class Model():
             #     return mcts_forward_v6(input_text, image_path, self.model, self.cfg)
             # elif self.prompt_cfg.name in ["mctsv7"]:
             #     return mcts_forward_v7(input_text, image_path, self.model, self.cfg)
+            elif self.prompt_cfg.name == "mctsv8_vpw_rescoring_v2":
+                return mcts_forward_vpw_rescoring_v2(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
             elif self.prompt_cfg.name == "mctsv8_vpw_rescoring":
                 return mcts_forward_vpw_rescoring(
                     input_text,

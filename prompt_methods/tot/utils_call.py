@@ -1,171 +1,212 @@
+"""Model boundaries and parsers for beam-search Tree of Thoughts."""
 
-
-from .prompts import init_system_prompt, plan_prompt, question_prefix, subquestion_prefix, overall_question_prefix, answer_prefix
-from .color_print import *
 import re
-from collections import Counter
 
-def generate_message(cfg,query, image_url, text_only=False, assistant_prompt=None):
-    try:
-        if cfg.llm.name == "Qwen2-VL-7B-Instruct":
-            if text_only:
-                messages=[
-                    {"role": "system", "content": init_system_prompt},
-                    
-                    {
-                        "role": "user",
-                        "content": query,
-                    },
-                ]
-            else:
-                messages=[
-                    {"role": "system", "content": init_system_prompt},
-                    
-                    {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "image_url",
-                            "image_url": image_url,
-                        },
-                        {"type": "text", "text": query},
-                    ],
-                    },
-                ]
-        elif cfg.llm.name == "Qwen3-VL-8B-Instruct":
-            if text_only:
-                messages=[
-                    {
-                        "role": "user",
-                        "content": query + assistant_prompt,
-                    },
-                ]
-            else:
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "image",
-                                "image": image_url,
-                            },
-                            {"type": "text", "text": query + assistant_prompt if assistant_prompt is not None and assistant_prompt != "" else query},
-                        ],
-                    },
-                ]
-        else:
-            assert False, f"generate_message: {cfg.llm.name} is not Exist!"
-            
-        if cfg.llm.name == "Qwen2-VL-7B-Instruct" and assistant_prompt is not None and assistant_prompt != "":
-            messages.append({"role": "assistant", "content": assistant_prompt})
-    except Exception as e:
-        printred(f"generate_message: {str(e)}")
+from .prompts import (
+    FINAL_ANSWER_PROMPT,
+    FINAL_VALUE_PROMPT,
+    PATH_VALUE_PROMPT,
+    SYSTEM_PROMPT,
+    THOUGHT_GENERATION_PROMPT,
+)
+
+
+def build_messages(cfg, prompt, image_url):
+    """Build the native multimodal chat shape used by the configured model."""
+    model_name = getattr(cfg.llm, "name", "")
+    text_only = bool(getattr(cfg.llm, "text_only", False)) or not image_url
+
+    if text_only:
+        user_content = prompt
+    elif model_name.startswith("Qwen3-VL-"):
+        user_content = [
+            {"type": "image", "image": image_url},
+            {"type": "text", "text": prompt},
+        ]
+    elif model_name.startswith(("Qwen2-VL-", "Qwen2.5-VL-")):
+        user_content = [
+            {"type": "image_url", "image_url": image_url},
+            {"type": "text", "text": prompt},
+        ]
+    else:
+        raise ValueError(f"Unsupported ToT model: {model_name}")
+
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_content},
+    ]
+
+
+def parse_thought(text):
+    """Parse one sub-question and temporary answer from a model response."""
+    if not isinstance(text, str):
         return None
-    # print(messages)
-    return messages
+    match = re.match(
+        r"^\s*Sub-question(?:\s+\d+)?\s*:\s*(?P<question>[^\n]+)\s*\n"
+        r"\s*(?:Temporary answer|Answer)(?:\s+\d+)?\s*:\s*(?P<answer>.+?)\s*$",
+        text,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if not match:
+        return None
+    question = match.group("question").strip()
+    answer = match.group("answer").strip()
+    if not question or not answer:
+        return None
+    return question, answer
 
-def default_call(cfg, messages, model, default_response, task_name="get response", n=1, continue_final_message=False, stop_token=None):
-    for attempt in range(cfg.prompt_method.attempt_num):
+
+def parse_value(text):
+    """Return a score in [0, 10], using zero for malformed evaluations."""
+    if not isinstance(text, str):
+        return 0.0
+    match = re.search(r"\bscore\s*:\s*(-?\d+(?:\.\d+)?)", text, re.IGNORECASE)
+    if not match:
+        return 0.0
+    return max(0.0, min(10.0, float(match.group(1))))
+
+
+def extract_explicit_answer(text):
+    """Extract a final answer only when the required marker is present."""
+    if not isinstance(text, str):
+        return None
+    matches = re.findall(
+        r"(?:the\s+)?(?:final\s+)?answer\s+is\s*:?\s*([^\n]+)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not matches:
+        return None
+    answer = matches[-1].strip().strip(".,;: \t\r\n")
+    return answer or None
+
+
+def history_text(history):
+    if not history:
+        return "(no previous thoughts)"
+    return "\n".join(
+        f"Thought {index}:\nSub-question: {sub_question}\nTemporary answer: {sub_answer}"
+        for index, (sub_question, sub_answer) in enumerate(history, start=1)
+    )
+
+
+def _batch_call(cfg, model, messages_batch, n):
+    attempts = int(getattr(cfg.prompt_method, "attempt_num", 1))
+    last_error = None
+    for _ in range(max(1, attempts)):
         try:
-            response = model.get_response(messages=messages, json_format=None, n=n, continue_final_message=continue_final_message, stop_token=stop_token)
-            # printcyan(f"{response}")
-            if "response" in response:
-                response = response["response"]
-            return response
-        except Exception as e:
-            printred(f"Errordefault_call: {str(e)}")
-            print(f"The model response was:\n {response}")
-            if attempt == cfg.prompt_method.attempt_num-1:
-                print(f"Failed to {task_name} after {cfg.prompt_method.return_num} attempts. Error: {str(e)}")
-                return default_response
-
-def extract_final_answer(response):
-    try:
-        final_answer = re.findall(r"Answer \d+: (.*)", response)[-1]
-    except:
-        print(f"Error: Failed to extract final answer!")
-        final_answer = response
-    return final_answer
-
-def extract_final_answer_word(response):
-    try:
-        if "answer is" in response:
-            final_answer = response.split("answer is")[-1].strip(". \n")
-        elif "answer is：" in response:
-            final_answer = response.split("answer is")[-1].strip(". \n")
-        elif "answer is:" in response:
-            final_answer = response.split("answer is")[-1].strip(". \n")
-        else:
-            final_answer = response
-        return final_answer
-    except Exception as e:
-        printred(f"Erronextract_final_answer_word: {str(e)}")
-        return ""
-def majority_vote(answers):
-    try:
-        answer = Counter(answers).most_common(1)[0][0]
-        index = answers.index(answer)
-        return answer, index
-    except Exception as e:
-        printred(f"Errormajority_vote: {str(e)}")
-        return "", -1
-
-def decompose_question_call(cfg, image_url, model, question, sub_questions, sub_answers, last_sub_question):
-    # 这里将返回一组候选子问题路径。根据实际需求实现。
-    try:
-        user_prompt = plan_prompt + question_prefix.format(question=question) # 构造题目
-        stop_token = subquestion_prefix.format(step=len(sub_questions)+2, subquestion='').strip() # 结束的前缀
-        assistant_prompt = ""
-        for i, sub_question in enumerate(sub_questions):
-            assistant_prompt += f"{subquestion_prefix.format(step=i+1, subquestion=sub_question)}\n"
-            assistant_prompt += f"{answer_prefix.format(step=i+1, answer=sub_answers[i])}\n\n"
-        
-        if last_sub_question:
-            assistant_prompt += overall_question_prefix.format(step=len(sub_questions)+1, overall_question='') # 加上结束的前缀
-        else:
-            assistant_prompt += subquestion_prefix.format(step=len(sub_questions)+1, subquestion='').strip() # 加上新问题的前缀
-
-        messages = generate_message(cfg,user_prompt, image_url, assistant_prompt=assistant_prompt)
-        responses = default_call(cfg, messages, model, "", "decompose question", n=cfg.prompt_method.tree_width, continue_final_message=True, stop_token=stop_token) # list
-        # printcyan(f"{assistant_prompt}")
-        # printgreen(f"{messages}")
-        # printblue(f"{responses}")
-        
-        responses = [assistant_prompt + response for response in responses] # qwen2
-        
-        return responses
-    except Exception as e:
-        printred(f"Errorextrct_sub_questions_and_answers: {str(e)}")
-        return "", ""
-    
-def extract_sub_questions_and_answers(response, step):
-    sub_question_pattern = subquestion_prefix.format(step=step, subquestion="").strip()
-    sub_answer_pattern = answer_prefix.format(step=step, answer="").strip()
-    
-    # 清理响应
-    response = response.strip()
-    
-    try:
-        # 尝试提取子问题和答案
-        sub_question = response.split(sub_question_pattern)[1].split("\n")[0].strip()
-        sub_answer = response.split(sub_question_pattern)[1].split("\n")[-1].strip()
-        
-        # 进一步清理答案
-        sub_answer = re.sub(r"Answer \d+:", "", sub_answer).strip()
-    
-    except Exception as e:
-        # 如果捕获到异常，打印错误信息并设置空字符串
-        print(f"Error in extract_sub_questions_and_answers: {str(e)}")
-        sub_question, sub_answer = "", ""
-    
-    # 返回提取的子问题和子答案
-    return sub_question, sub_answer
+            outputs = model.get_response_batch(
+                messages_batch,
+                n=n,
+                continue_final_message=False,
+            )
+            if len(outputs) != len(messages_batch):
+                raise ValueError(
+                    "ToT batch output count does not match the submitted prompt count"
+                )
+            return outputs
+        except Exception as error:
+            last_error = error
+    raise RuntimeError("ToT batched model call exhausted retries") from last_error
 
 
+def generate_thought_candidates(cfg, image_url, model, question, histories):
+    messages_batch = [
+        build_messages(
+            cfg,
+            THOUGHT_GENERATION_PROMPT.format(
+                question=question,
+                history=history_text(history),
+            ),
+            image_url,
+        )
+        for history in histories
+    ]
+    if not messages_batch:
+        return []
 
-def is_terminal_question(question, curr_sub_question):
-    if 'Now we can answer' in curr_sub_question:
-        return True
-    # if curr_sub_question.lower() in question.lower():
-    #     return True
-    return False
+    outputs = _batch_call(
+        cfg,
+        model,
+        messages_batch,
+        n=int(cfg.prompt_method.tree_width),
+    )
+    candidates_by_parent = []
+    for group in outputs:
+        candidates = []
+        seen = set()
+        for raw_candidate in group:
+            candidate = parse_thought(raw_candidate)
+            if candidate is None:
+                continue
+            key = tuple(" ".join(value.split()).casefold() for value in candidate)
+            if key in seen:
+                continue
+            seen.add(key)
+            candidates.append(candidate)
+        candidates_by_parent.append(candidates)
+    return candidates_by_parent
+
+
+def evaluate_reasoning_paths(cfg, image_url, model, question, histories):
+    messages_batch = [
+        build_messages(
+            cfg,
+            PATH_VALUE_PROMPT.format(
+                question=question,
+                history=history_text(history),
+            ),
+            image_url,
+        )
+        for history in histories
+    ]
+    return _evaluate_messages(cfg, model, messages_batch)
+
+
+def generate_final_candidates(cfg, image_url, model, question, histories):
+    messages_batch = [
+        build_messages(
+            cfg,
+            FINAL_ANSWER_PROMPT.format(
+                question=question,
+                history=history_text(history),
+            ),
+            image_url,
+        )
+        for history in histories
+    ]
+    if not messages_batch:
+        return []
+    return _batch_call(
+        cfg,
+        model,
+        messages_batch,
+        n=int(cfg.prompt_method.final_answer_count),
+    )
+
+
+def evaluate_final_answers(cfg, image_url, model, question, solutions):
+    messages_batch = [
+        build_messages(
+            cfg,
+            FINAL_VALUE_PROMPT.format(
+                question=question,
+                history=history_text(history),
+                candidate=candidate,
+            ),
+            image_url,
+        )
+        for history, candidate in solutions
+    ]
+    return _evaluate_messages(cfg, model, messages_batch)
+
+
+def _evaluate_messages(cfg, model, messages_batch):
+    if not messages_batch:
+        return []
+    value_samples = int(cfg.prompt_method.value_samples)
+    outputs = _batch_call(cfg, model, messages_batch, n=value_samples)
+    return [
+        sum(parse_value(sample) for sample in group) / len(group) if group else 0.0
+        for group in outputs
+    ]

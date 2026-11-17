@@ -1,9 +1,11 @@
-name: tot  
-
-file_introduction: "tot"
-is_rephrasing_question: False
-decompose_question_num: 4
+name: tot
+is_kv_cache: true
+file_introduction: "value-guided beam-search tree of thoughts"
+is_rephrasing_question: false
 data_id: -1
 attempt_num: 3
-return_num: 10 # 投票的数量
 tree_width: 3
+beam_width: 2
+max_depth: 4
+value_samples: 1
+final_answer_count: 3

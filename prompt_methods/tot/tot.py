@@ -1,155 +1,209 @@
+"""Value-guided beam-search Tree of Thoughts for multimodal QA."""
+
+from dataclasses import dataclass
 
 from .utils_call import (
-    generate_message,
-    default_call,
-    decompose_question_call,
-    extract_final_answer,
-    extract_final_answer_word,
-    majority_vote,
-    extract_sub_questions_and_answers,
-    is_terminal_question,
+    evaluate_final_answers,
+    evaluate_reasoning_paths,
+    extract_explicit_answer,
+    generate_final_candidates,
+    generate_thought_candidates,
 )
 
-from .color_print import *
-import queue
 
-class ReasoningMCTSNode:
-    @property
-    def visited(self):
-        return self._visited
+@dataclass(frozen=True)
+class Thought:
+    sub_question: str
+    temporary_answer: str
 
-    def __init__(self, question, sub_questions, sub_answers, depth, parent: 'ReasoningMCTSNode' = None,
-                 cfg=None, model=None, image_url=None):
-        self._conf = None
-        self.children = []
-        self.depth = depth
-        self._visited = False
-        self.parent = parent
-        self.question = question
-        self.sub_questions = sub_questions
-        self.sub_answers = sub_answers
-        self.cfg = cfg
-        self.model = model
-        self.image_url = image_url
+    def as_pair(self):
+        return self.sub_question, self.temporary_answer
 
-    def _child_node(self, question, sub_questions, sub_answers):
-        return ReasoningMCTSNode(question, sub_questions, sub_answers, self.depth + 1, parent=self, 
-                                 cfg=self.cfg, model=self.model, image_url=self.image_url)
-    
-    def gen_fn(self):
-        # 生成候选路径
-        if self.depth == self.cfg.prompt_method.decompose_question_num:  # 如果是最后一个问题，则加上"Now we can answer"
-            last_sub_question = True
-        else:
-            last_sub_question = False
-        
-        # 生成候选子问题路径
-        candidate_paths = decompose_question_call(self.cfg, self.image_url, self.model, self.question, 
-                                                  self.sub_questions, self.sub_answers, last_sub_question)
-        
-        # printyellow(f"{candidate_paths}")
-        # print(self.depth)
-        candidate_sub_questions = []
-        candidate_sub_answers = []
-        for j, path in enumerate(candidate_paths):
-            sub_question, sub_answer = extract_sub_questions_and_answers(path, self.depth + 1)
-            if sub_question == "" or sub_answer == "" or "answer is" in sub_question.lower():
-                continue
-            # printblue(f"{sub_question}")
-            # printgreen(f"{sub_answer}")
-            candidate_sub_questions.append(sub_question)
-            candidate_sub_answers.append(sub_answer)
-        
-        return candidate_sub_questions, candidate_sub_answers
-    
-    def _get_children(self):
-        self._visited = True
-        
-        if self.is_terminal:
-            return self.children
-        
-        candidate_sub_questions, candidate_sub_answers = self.gen_fn()
-        
-        for i, (sub_question, sub_answer) in enumerate(zip(candidate_sub_questions, candidate_sub_answers)):
-            
-            sub_questions = self.sub_questions + [sub_question]
-            sub_answers = self.sub_answers + [sub_answer]
-            self.children.append(self._child_node(self.question, sub_questions, sub_answers))
-        
-        return self.children
-
-    def __setstate__(self, state):
-        # 恢复状态时，将不可序列化的对象设置为None
-        self.__dict__.update(state)
-        # self.parent = None
-        self.cfg = None
-        self.model = None
-        self.image_url = None
-    
-    def __getstate__(self):
-        # 创建一个新的状态字典，只包含需要序列化的属性 用于保存pkl文件
-        state = {
-            'question': self.question,
-            "sub_questions": self.sub_questions,
-            "sub_answers": self.sub_answers,
-            'depth': self.depth,
-            '_visited': self._visited,
-            'children': self.children,
-            "parent": self.parent,
+    def to_dict(self):
+        return {
+            "sub_question": self.sub_question,
+            "temporary_answer": self.temporary_answer,
         }
-        return state
-    
-    def _static_terminal(self):
-        if self.sub_answers:
-            return is_terminal_question(self.question, self.sub_questions[-1])
-        else:
-            return False
+
+
+@dataclass(frozen=True)
+class SearchState:
+    thoughts: tuple = ()
+    score: float = 0.0
 
     @property
-    def is_terminal(self):
-        return self._static_terminal()
-    
-def tot_forward(cfg, question,image_url, model):
-    
-    q = queue.Queue()
-    root = ReasoningMCTSNode(question, [], [], depth=0, cfg=cfg, model=model, image_url=image_url)
-    
-    q.put(root)
-    num = 1
-    list_answer = []
-    
-    while not q.empty():
-        node = q.get()
-        node._get_children()
-        for child in node.children:
-            if "now we can answer" in child.sub_questions[-1].lower():
-                list_answer.append(child.sub_answers[-1])
-                
-            printyellow(f"{child.sub_questions}")
-            printblue(f"{child.sub_answers}")
-            printgreen(f"{child.depth}")
-            # input("点击继续")
-            num += 1
-            q.put(child)
-    
-    printpurple(f"节点总数: {num}")
-    
-    answers = []
-    for candidata_answer in list_answer:
-        if "answer is" in candidata_answer.lower():
-            # filtered_answer = re.sub(r'[^\w\s]', '', candidata_answer.split("answer is")[-1].strip(". \n ,"))
-            filtered_answer = candidata_answer.split("answer is")[-1].strip(". \n ,")
-            answers.append(filtered_answer)
-    print(answers)
-    final_answer = majority_vote(answers)[0]
-    
-    printgreen(f"最终答案: {final_answer}")
-    
-    response = {
-        "response": final_answer,
-        # "root": root,
-    }
-    
-    return response
-    
+    def depth(self):
+        return len(self.thoughts)
 
+    def history(self):
+        return [thought.as_pair() for thought in self.thoughts]
+
+    def extend(self, candidate):
+        return SearchState(
+            thoughts=self.thoughts + (Thought(*candidate),),
+            score=0.0,
+        )
+
+    def with_score(self, score):
+        return SearchState(thoughts=self.thoughts, score=float(score))
+
+    def to_dict(self):
+        return {
+            "depth": self.depth,
+            "score": self.score,
+            "thoughts": [thought.to_dict() for thought in self.thoughts],
+        }
+
+
+def validate_search_config(cfg):
+    for field in (
+        "tree_width",
+        "beam_width",
+        "max_depth",
+        "value_samples",
+        "final_answer_count",
+    ):
+        value = getattr(cfg.prompt_method, field, None)
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError(f"{field} must be positive")
+
+
+def _candidate_key(candidate):
+    return tuple(" ".join(part.split()).casefold() for part in candidate)
+
+
+def _expand_beam(beam, candidates_by_parent):
+    expanded = []
+    seen = set()
+    for parent, candidates in zip(beam, candidates_by_parent):
+        for candidate in candidates:
+            key = _candidate_key(candidate)
+            if key in seen:
+                continue
+            seen.add(key)
+            expanded.append(parent.extend(candidate))
+    return expanded
+
+
+def _select_top_states(states, beam_width):
+    return sorted(states, key=lambda state: state.score, reverse=True)[:beam_width]
+
+
+def tot_forward(cfg, question, image_url, model):
+    validate_search_config(cfg)
+
+    beam = [SearchState()]
+    layers = []
+    stopped_early = False
+
+    for depth in range(1, cfg.prompt_method.max_depth + 1):
+        candidates_by_parent = generate_thought_candidates(
+            cfg,
+            image_url,
+            model,
+            question,
+            [state.history() for state in beam],
+        )
+        expanded = _expand_beam(beam, candidates_by_parent)
+
+        if not expanded:
+            stopped_early = True
+            layers.append(
+                {
+                    "depth": depth,
+                    "generated_count": 0,
+                    "selected": [state.to_dict() for state in beam],
+                }
+            )
+            break
+
+        scores = evaluate_reasoning_paths(
+            cfg,
+            image_url,
+            model,
+            question,
+            [state.history() for state in expanded],
+        )
+        if len(scores) != len(expanded):
+            raise ValueError("ToT value count does not match expanded state count")
+
+        scored_states = [
+            state.with_score(score) for state, score in zip(expanded, scores)
+        ]
+        beam = _select_top_states(scored_states, cfg.prompt_method.beam_width)
+        layers.append(
+            {
+                "depth": depth,
+                "generated_count": len(expanded),
+                "selected": [state.to_dict() for state in beam],
+            }
+        )
+
+    final_groups = generate_final_candidates(
+        cfg,
+        image_url,
+        model,
+        question,
+        [state.history() for state in beam],
+    )
+    valid_candidates = []
+    solutions = []
+    for parent_index, (state, group) in enumerate(zip(beam, final_groups)):
+        for raw_response in group:
+            answer = extract_explicit_answer(raw_response)
+            if answer is None:
+                continue
+            valid_candidates.append(
+                {
+                    "parent_index": parent_index,
+                    "raw_response": raw_response,
+                    "answer": answer,
+                }
+            )
+            solutions.append((state.history(), raw_response))
+
+    trace = {
+        "search_strategy": "beam",
+        "tree_width": cfg.prompt_method.tree_width,
+        "beam_width": cfg.prompt_method.beam_width,
+        "max_depth": cfg.prompt_method.max_depth,
+        "stopped_early": stopped_early,
+        "layers": layers,
+        "final_candidates": [],
+        "selected_final_index": None,
+    }
+
+    if not valid_candidates:
+        return {
+            "response": "",
+            "raw_response": None,
+            "answer_extract_status": "parse_failed",
+            "tot_trace": trace,
+        }
+
+    final_scores = evaluate_final_answers(
+        cfg,
+        image_url,
+        model,
+        question,
+        solutions,
+    )
+    if len(final_scores) != len(valid_candidates):
+        raise ValueError("ToT final value count does not match candidate count")
+
+    for candidate, score in zip(valid_candidates, final_scores):
+        candidate["score"] = float(score)
+    selected_index = max(
+        range(len(valid_candidates)),
+        key=lambda index: valid_candidates[index]["score"],
+    )
+    selected = valid_candidates[selected_index]
+    trace["final_candidates"] = valid_candidates
+    trace["selected_final_index"] = selected_index
+
+    return {
+        "response": selected["answer"],
+        "raw_response": selected["raw_response"],
+        "answer_extract_status": "ok",
+        "tot_trace": trace,
+    }
