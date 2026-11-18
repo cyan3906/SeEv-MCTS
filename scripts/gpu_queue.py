@@ -237,6 +237,40 @@ def charxiv_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
     ]
 
 
+def mathvision_rollout8_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="mathvision_mctsv8_baseline_rollout8",
+            data_config="mathvision",
+            prompt_method="mctsv8",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="mathvision_qwen25vl_mctsv8_baseline_rollout8",
+            log_name="mathvision_qwen25vl_mctsv8_baseline_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root / "newoutput" / "baseline_rollout8" / "mathvision"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvision_mctsv8_vpw_rollout8",
+            data_config="mathvision",
+            prompt_method="mctsv8_vpw",
+            input_override="prompt_method.mcts_rollouts=8",
+            desc="mathvision_qwen25vl_mctsv8_vpw_rollout8",
+            log_name="mathvision_qwen25vl_mctsv8_vpw_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_rollout8"
+                / "mathvision"
+            ),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
 def aime2025_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
     dataset = "/home/jncsnlp4/SSD2/ZJJ/rStar/data/AIME2025/test_all.json"
     rollout_override = ("prompt_method.mcts_rollouts=8",)
@@ -646,6 +680,7 @@ def main():
             "mathvista_vpw_rescoring",
             "gpu1_vpw_rescoring_v2_priority_then_cantor",
             "charxiv_baseline_then_vpw",
+            "mathvision_rollout8_baseline_then_vpw",
             "aime2025_baseline_then_vpw",
             "charxiv_baseline_then_vpw_then_full_tot",
             "supplemental_tot_and_cantor",
@@ -667,6 +702,9 @@ def main():
             gpu1_vpw_rescoring_v2_priority_then_cantor_tasks
         ),
         "charxiv_baseline_then_vpw": charxiv_baseline_then_vpw_tasks,
+        "mathvision_rollout8_baseline_then_vpw": (
+            mathvision_rollout8_baseline_then_vpw_tasks
+        ),
         "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
         "charxiv_baseline_then_vpw_then_full_tot": (
             charxiv_baseline_then_vpw_then_full_tot_tasks

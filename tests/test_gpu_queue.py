@@ -377,6 +377,73 @@ def test_charxiv_baseline_then_vpw_tasks_use_rollout_eight_and_exact_outputs():
     ]
 
 
+def test_mathvision_rollout8_baseline_then_vpw_tasks_are_comparable_and_protected():
+    tasks = gpu_queue.mathvision_rollout8_baseline_then_vpw_tasks(Path("/repo"))
+
+    assert [
+        (
+            task.name,
+            task.data_config,
+            task.llm_config,
+            task.prompt_method,
+            task.input_override,
+            task.desc,
+            task.log_name,
+            task.output_dir,
+            task.require_empty_output_dir,
+        )
+        for task in tasks
+    ] == [
+        (
+            "mathvision_mctsv8_baseline_rollout8",
+            "mathvision",
+            "qwen25vl_7b",
+            "mctsv8",
+            "prompt_method.mcts_rollouts=8",
+            "mathvision_qwen25vl_mctsv8_baseline_rollout8",
+            "mathvision_qwen25vl_mctsv8_baseline_rollout8.log",
+            "/repo/newoutput/baseline_rollout8/mathvision",
+            True,
+        ),
+        (
+            "mathvision_mctsv8_vpw_rollout8",
+            "mathvision",
+            "qwen25vl_7b",
+            "mctsv8_vpw",
+            "prompt_method.mcts_rollouts=8",
+            "mathvision_qwen25vl_mctsv8_vpw_rollout8",
+            "mathvision_qwen25vl_mctsv8_vpw_rollout8.log",
+            "/repo/newoutput/mctsv8_vpw_rollout8/mathvision",
+            True,
+        ),
+    ]
+    assert [
+        build_inference_command(
+            task,
+            python_executable=Path("/env/bin/python"),
+            project_root=Path("/repo"),
+        )[3:]
+        for task in tasks
+    ] == [
+        [
+            "data=mathvision",
+            "llm=qwen25vl_7b",
+            "prompt_method=mctsv8",
+            "prompt_method.mcts_rollouts=8",
+            "desc=mathvision_qwen25vl_mctsv8_baseline_rollout8",
+            "hydra.run.dir=/repo/newoutput/baseline_rollout8/mathvision",
+        ],
+        [
+            "data=mathvision",
+            "llm=qwen25vl_7b",
+            "prompt_method=mctsv8_vpw",
+            "prompt_method.mcts_rollouts=8",
+            "desc=mathvision_qwen25vl_mctsv8_vpw_rollout8",
+            "hydra.run.dir=/repo/newoutput/mctsv8_vpw_rollout8/mathvision",
+        ],
+    ]
+
+
 def test_launch_task_rejects_nonempty_protected_output_directory(
     monkeypatch, tmp_path
 ):
@@ -797,6 +864,40 @@ def test_main_passes_gpu_one_and_charxiv_baseline_then_vpw_tasks(monkeypatch):
     assert [task.name for task in captured["tasks"]] == [
         "charxiv_mctsv8_baseline_rollout8",
         "charxiv_mctsv8_vpw_rollout8",
+    ]
+
+
+def test_main_accepts_mathvision_rollout8_baseline_then_vpw_on_gpu_one(
+    monkeypatch,
+):
+    captured = {}
+
+    def fake_run_queue(**kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(gpu_queue, "run_queue", fake_run_queue)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "gpu_queue.py",
+            "--task-set",
+            "mathvision_rollout8_baseline_then_vpw",
+            "--gpu-index",
+            "1",
+        ],
+    )
+
+    try:
+        gpu_queue.main()
+    except SystemExit as error:
+        assert error.code == 0
+
+    assert captured["target_gpu_index"] == 1
+    assert [task.name for task in captured["tasks"]] == [
+        "mathvision_mctsv8_baseline_rollout8",
+        "mathvision_mctsv8_vpw_rollout8",
     ]
 
 
