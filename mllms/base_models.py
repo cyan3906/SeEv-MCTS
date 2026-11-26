@@ -39,6 +39,9 @@ from prompt_methods.tot.tot import tot_forward
 # from prompt_methods.mctsv7.chartqa_mcts import mcts_forward_v7
 from prompt_methods.mctsv8.chartqa_mcts import mcts_forward_v8
 from prompt_methods.mctsv8_vpw.chartqa_mcts import mcts_forward_vpw
+from prompt_methods.mctsv8_vpw_v3.chartqa_mcts import mcts_forward_vpw_v3
+from prompt_methods.mctsv8_vpw_v4.chartqa_mcts import mcts_forward_vpw_v4
+from prompt_methods.mctsv8_vpw_v4_1.chartqa_mcts import mcts_forward_vpw_v4_1
 from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
     mcts_forward_vpw_rescoring,
 )
@@ -790,6 +793,43 @@ class Qwen2_VL_Model():
         )
         self.processor = AutoProcessor.from_pretrained(llm_cfg.path)
         self.tokenizer = self.llm.get_tokenizer()
+        self.reset_token_usage()
+
+    def reset_token_usage(self):
+        self._token_usage = {
+            "output_tokens": 0,
+            "llm_calls": 0,
+            "generated_sequences": 0,
+            "by_call_type": {
+                "response": 0,
+                "response_batch": 0,
+                "reward_batch": 0,
+            },
+        }
+
+    def _record_output_tokens(self, outputs, call_type):
+        if not hasattr(self, "_token_usage"):
+            self.reset_token_usage()
+        token_count = 0
+        sequence_count = 0
+        for request_output in outputs:
+            for candidate in request_output.outputs:
+                token_count += len(getattr(candidate, "token_ids", ()) or ())
+                sequence_count += 1
+        self._token_usage["output_tokens"] += token_count
+        self._token_usage["llm_calls"] += 1
+        self._token_usage["generated_sequences"] += sequence_count
+        self._token_usage["by_call_type"][call_type] += token_count
+
+    def get_token_usage(self):
+        if not hasattr(self, "_token_usage"):
+            self.reset_token_usage()
+        return {
+            "output_tokens": self._token_usage["output_tokens"],
+            "llm_calls": self._token_usage["llm_calls"],
+            "generated_sequences": self._token_usage["generated_sequences"],
+            "by_call_type": dict(self._token_usage["by_call_type"]),
+        }
     def get_extract_score(self,question, ground_truth, model_response,
                           is_double_existing_reasoning_verify = False,
                           is_double_answer_verify = False,
@@ -841,6 +881,7 @@ class Qwen2_VL_Model():
                     outputs = self.llm.generate(
                         inputs, sampling_params=sampling_params, use_tqdm=False
                     )
+                    self._record_output_tokens(outputs, "reward_batch")
                     rewards = []
                     candidates_yes = ["Yes", " Yes", "yes", " yes"]
                     candidates_no = ["No", " No", "no", " no"]
@@ -900,6 +941,7 @@ class Qwen2_VL_Model():
                     outputs = self.llm.generate(
                         inputs, sampling_params=sampling_params, use_tqdm=False
                     )
+                    self._record_output_tokens(outputs, "reward_batch")
                     rewards = []
                     for output in outputs:
                         token_logprobs = output.outputs[0].logprobs[0]
@@ -941,6 +983,7 @@ class Qwen2_VL_Model():
                 outputs = self.llm.generate(
                     inputs, sampling_params=sampling_params, use_tqdm=False
                 )
+                self._record_output_tokens(outputs, "reward_batch")
                 rewards = []
                 for output in outputs:
                     response_text = [candidate.text.strip() for candidate in output.outputs]
@@ -1271,6 +1314,7 @@ class Qwen2_VL_Model():
             sampling_params,
             use_tqdm=False,
         )
+        self._record_output_tokens(outputs, "response_batch")
         return [
             [candidate.text.strip() for candidate in output.outputs]
             for output in outputs
@@ -1313,6 +1357,7 @@ class Qwen2_VL_Model():
             for message in [messages]
         ]
         outputs = self.llm.generate(inputs, sampling_params)
+        self._record_output_tokens(outputs, "response")
         
         # prefix cache 命中
         prompt_tokens = len(outputs[0].prompt_token_ids)
@@ -1384,6 +1429,15 @@ class Model():
                 cfg.embedding_model_path,
                 device=getattr(cfg, "embedding_device", "cpu"),
             )
+
+    def reset_token_usage(self):
+        if hasattr(self.model, "reset_token_usage"):
+            self.model.reset_token_usage()
+
+    def get_token_usage(self):
+        if hasattr(self.model, "get_token_usage"):
+            return self.model.get_token_usage()
+        return None
         
     def get_response(self, input_text, image_path, is_pkl = False, tree_save_path=None):
         try:
@@ -1442,6 +1496,39 @@ class Model():
             #     return mcts_forward_v6(input_text, image_path, self.model, self.cfg)
             # elif self.prompt_cfg.name in ["mctsv7"]:
             #     return mcts_forward_v7(input_text, image_path, self.model, self.cfg)
+            elif self.prompt_cfg.name == "mctsv8_vpw_v3":
+                return mcts_forward_vpw_v3(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v4_1":
+                return mcts_forward_vpw_v4_1(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v4":
+                return mcts_forward_vpw_v4(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
             elif self.prompt_cfg.name == "mctsv8_vpw_rescoring_v2":
                 return mcts_forward_vpw_rescoring_v2(
                     input_text,

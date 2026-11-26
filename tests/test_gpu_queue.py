@@ -1,6 +1,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 import sys
+import pytest
 
 from omegaconf import OmegaConf
 
@@ -1316,4 +1317,412 @@ def test_main_accepts_aime2025_baseline_then_vpw_on_gpu_one(monkeypatch):
     assert [task.name for task in captured["tasks"]] == [
         "aime2025_mctsv8_baseline_rollout8",
         "aime2025_mctsv8_vpw_rollout8",
+    ]
+
+
+def test_gsm8khard_rollout8_tasks_use_single_modal_model_and_exact_outputs():
+    tasks = gpu_queue.gsm8khard_rollout8_baseline_then_vpw_tasks(Path("/repo"))
+    dataset = (
+        "/home/jncsnlp4/SSD2/ZJJ/rStar/data/GSM8KHARD/"
+        "test_seed42_n300.json"
+    )
+
+    assert [
+        (
+            task.name,
+            task.data_config,
+            task.llm_config,
+            task.prompt_method,
+            task.input_override,
+            task.extra_overrides,
+            task.desc,
+            task.log_name,
+            task.output_dir,
+            task.require_empty_output_dir,
+        )
+        for task in tasks
+    ] == [
+        (
+            "gsm8khard_mctsv8_baseline_rollout8_seed42_n300",
+            "math500",
+            "qwen25_7b",
+            "mctsv8",
+            f"data.input_file={dataset}",
+            ("prompt_method.mcts_rollouts=8",),
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8_baseline_rollout8",
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8_baseline_rollout8.log",
+            "/repo/newoutput/baseline_rollout8/GSM8KHARD_seed42_n300",
+            True,
+        ),
+        (
+            "gsm8khard_mctsv8_vpw_rollout8_seed42_n300",
+            "math500",
+            "qwen25_7b",
+            "mctsv8_vpw",
+            f"data.input_file={dataset}",
+            ("prompt_method.mcts_rollouts=8",),
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8_vpw_rollout8",
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8_vpw_rollout8.log",
+            "/repo/newoutput/mctsv8_vpw_rollout8/GSM8KHARD_seed42_n300",
+            True,
+        ),
+    ]
+    assert [
+        build_inference_command(
+            task,
+            python_executable=Path("/env/bin/python"),
+            project_root=Path("/repo"),
+        )[3:]
+        for task in tasks
+    ] == [
+        [
+            "data=math500",
+            "llm=qwen25_7b",
+            "prompt_method=mctsv8",
+            f"data.input_file={dataset}",
+            "prompt_method.mcts_rollouts=8",
+            "desc=gsm8khard_seed42_n300_qwen25_7b_mctsv8_baseline_rollout8",
+            "hydra.run.dir=/repo/newoutput/baseline_rollout8/GSM8KHARD_seed42_n300",
+        ],
+        [
+            "data=math500",
+            "llm=qwen25_7b",
+            "prompt_method=mctsv8_vpw",
+            f"data.input_file={dataset}",
+            "prompt_method.mcts_rollouts=8",
+            "desc=gsm8khard_seed42_n300_qwen25_7b_mctsv8_vpw_rollout8",
+            "hydra.run.dir=/repo/newoutput/mctsv8_vpw_rollout8/GSM8KHARD_seed42_n300",
+        ],
+    ]
+
+
+def test_main_accepts_gsm8khard_rollout8_baseline_then_vpw_on_gpu_one(
+    monkeypatch,
+):
+    captured = {}
+
+    def fake_run_queue(**kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(gpu_queue, "run_queue", fake_run_queue)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "gpu_queue.py",
+            "--task-set",
+            "gsm8khard_rollout8_baseline_then_vpw",
+            "--gpu-index",
+            "1",
+        ],
+    )
+
+    try:
+        gpu_queue.main()
+    except SystemExit as error:
+        assert error.code == 0
+
+    assert captured["target_gpu_index"] == 1
+    assert [task.name for task in captured["tasks"]] == [
+        "gsm8khard_mctsv8_baseline_rollout8_seed42_n300",
+        "gsm8khard_mctsv8_vpw_rollout8_seed42_n300",
+    ]
+
+
+def test_mathvista_rollout6_tasks_use_identical_full_data_model_and_protected_outputs():
+    tasks = gpu_queue.mathvista_rollout6_baseline_then_vpw_tasks(Path("/repo"))
+
+    assert [
+        (
+            task.name,
+            task.data_config,
+            task.llm_config,
+            task.prompt_method,
+            task.input_override,
+            task.desc,
+            task.log_name,
+            task.output_dir,
+            task.require_empty_output_dir,
+        )
+        for task in tasks
+    ] == [
+        (
+            "mathvista_mctsv8_baseline_rollout6",
+            "mathvista",
+            "qwen25vl_7b",
+            "mctsv8",
+            "data.input_file=testmini.json",
+            "mathvista_qwen25vl_mctsv8_baseline_rollout6",
+            "mathvista_qwen25vl_mctsv8_baseline_rollout6.log",
+            "/repo/newoutput/baseline_rollout6/mathvista",
+            True,
+        ),
+        (
+            "mathvista_mctsv8_vpw_rollout6",
+            "mathvista",
+            "qwen25vl_7b",
+            "mctsv8_vpw",
+            "data.input_file=testmini.json",
+            "mathvista_qwen25vl_mctsv8_vpw_rollout6",
+            "mathvista_qwen25vl_mctsv8_vpw_rollout6.log",
+            "/repo/newoutput/mctsv8_vpw_rollout6/mathvista",
+            True,
+        ),
+    ]
+    assert [
+        build_inference_command(
+            task,
+            python_executable=Path("/env/bin/python"),
+            project_root=Path("/repo"),
+        )[3:]
+        for task in tasks
+    ] == [
+        [
+            "data=mathvista",
+            "llm=qwen25vl_7b",
+            "prompt_method=mctsv8",
+            "data.input_file=testmini.json",
+            "prompt_method.mcts_rollouts=6",
+            "desc=mathvista_qwen25vl_mctsv8_baseline_rollout6",
+            "hydra.run.dir=/repo/newoutput/baseline_rollout6/mathvista",
+        ],
+        [
+            "data=mathvista",
+            "llm=qwen25vl_7b",
+            "prompt_method=mctsv8_vpw",
+            "data.input_file=testmini.json",
+            "prompt_method.mcts_rollouts=6",
+            "desc=mathvista_qwen25vl_mctsv8_vpw_rollout6",
+            "hydra.run.dir=/repo/newoutput/mctsv8_vpw_rollout6/mathvista",
+        ],
+    ]
+
+
+def test_main_accepts_mathvista_rollout6_baseline_then_vpw_on_gpu_one(
+    monkeypatch,
+):
+    captured = {}
+
+    def fake_run_queue(**kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(gpu_queue, "run_queue", fake_run_queue)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "gpu_queue.py",
+            "--task-set",
+            "mathvista_rollout6_baseline_then_vpw",
+            "--gpu-index",
+            "1",
+        ],
+    )
+
+    try:
+        gpu_queue.main()
+    except SystemExit as error:
+        assert error.code == 0
+
+    assert captured["target_gpu_index"] == 1
+    assert [task.name for task in captured["tasks"]] == [
+        "mathvista_mctsv8_baseline_rollout6",
+        "mathvista_mctsv8_vpw_rollout6",
+    ]
+
+
+def test_unpruned_baseline_recovery_tasks_use_exact_order_inputs_and_outputs():
+    tasks = gpu_queue.unpruned_baseline_recovery_tasks(Path("/repo"))
+
+    assert [
+        (
+            task.name,
+            task.data_config,
+            task.llm_config,
+            task.prompt_method,
+            task.input_override,
+            task.extra_overrides,
+            task.desc,
+            task.log_name,
+            task.output_dir,
+            task.require_empty_output_dir,
+        )
+        for task in tasks
+    ] == [
+        (
+            "mathvista_mctsv8a_unpruned_rollout6",
+            "mathvista",
+            "qwen25vl_7b",
+            "mctsv8_a",
+            "data.input_file=testmini.json",
+            ("prompt_method.mcts_rollouts=6",),
+            "mathvista_qwen25vl_mctsv8a_unpruned_rollout6",
+            "mathvista_qwen25vl_mctsv8a_unpruned_rollout6.log",
+            "/repo/newoutput/baseline_unpruned_rollout6/mathvista",
+            True,
+        ),
+        (
+            "gsm8khard_mctsv8a_unpruned_rollout8_seed42_n300",
+            "math500",
+            "qwen25_7b",
+            "mctsv8_a",
+            (
+                "data.input_file=/home/jncsnlp4/SSD2/ZJJ/rStar/data/"
+                "GSM8KHARD/test_seed42_n300.json"
+            ),
+            ("prompt_method.mcts_rollouts=8",),
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8a_unpruned_rollout8",
+            "gsm8khard_seed42_n300_qwen25_7b_mctsv8a_unpruned_rollout8.log",
+            "/repo/newoutput/baseline_unpruned_rollout8/"
+            "GSM8KHARD_seed42_n300",
+            True,
+        ),
+        (
+            "mathvision_mctsv8a_unpruned_rollout8",
+            "mathvision",
+            "qwen25vl_7b",
+            "mctsv8_a",
+            "data.input_file=testmini.jsonl",
+            ("prompt_method.mcts_rollouts=8",),
+            "mathvision_qwen25vl_mctsv8a_unpruned_rollout8",
+            "mathvision_qwen25vl_mctsv8a_unpruned_rollout8.log",
+            "/repo/newoutput/baseline_unpruned_rollout8/mathvision",
+            True,
+        ),
+        (
+            "math500_mctsv8a_unpruned_rollout8",
+            "math500",
+            "qwen25_7b",
+            "mctsv8_a",
+            (
+                "data.input_file=/home/jncsnlp4/SSD2/ZJJ/rStar/data/"
+                "MATH/test_all.json"
+            ),
+            ("prompt_method.mcts_rollouts=8",),
+            "math500_qwen25_7b_mctsv8a_unpruned_rollout8",
+            "math500_qwen25_7b_mctsv8a_unpruned_rollout8.log",
+            "/repo/newoutput/baseline_unpruned_rollout8/math500",
+            True,
+        ),
+        (
+            "charxiv_mctsv8a_unpruned_rollout8",
+            "charxiv",
+            "qwen25vl_7b",
+            "mctsv8_a",
+            "data.split=val",
+            ("prompt_method.mcts_rollouts=8",),
+            "charxiv_qwen25vl_mctsv8a_unpruned_rollout8",
+            "charxiv_qwen25vl_mctsv8a_unpruned_rollout8.log",
+            "/repo/newoutput/baseline_unpruned_rollout8/charxiv",
+            True,
+        ),
+    ]
+    assert all("aime" not in task.name.lower() for task in tasks)
+
+
+def test_main_accepts_unpruned_baseline_recovery_on_gpu_one(monkeypatch):
+    captured = {}
+
+    def fake_run_queue(**kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(gpu_queue, "run_queue", fake_run_queue)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "gpu_queue.py",
+            "--task-set",
+            "unpruned_baseline_recovery",
+            "--gpu-index",
+            "1",
+        ],
+    )
+
+    try:
+        gpu_queue.main()
+    except SystemExit as error:
+        assert error.code == 0
+
+    assert captured["target_gpu_index"] == 1
+    assert [task.name for task in captured["tasks"]] == [
+        "mathvista_mctsv8a_unpruned_rollout6",
+        "gsm8khard_mctsv8a_unpruned_rollout8_seed42_n300",
+        "mathvision_mctsv8a_unpruned_rollout8",
+        "math500_mctsv8a_unpruned_rollout8",
+        "charxiv_mctsv8a_unpruned_rollout8",
+    ]
+
+
+def test_math500_level4_v3_handoff_runs_before_pending_charxiv():
+    tasks = gpu_queue.math500_level4_v3_then_charxiv_tasks(Path("/repo"))
+
+    assert [task.name for task in tasks] == [
+        "math500_level4_mctsv8_vpw_v3_rollout8",
+        "charxiv_mctsv8a_unpruned_rollout8",
+    ]
+    v3 = tasks[0]
+    assert v3.data_config == "math500"
+    assert v3.prompt_method == "mctsv8_vpw_v3"
+    assert v3.llm_config == "qwen25_7b"
+    assert v3.input_override == (
+        "data.input_file=/repo/data/MATH/math500_level4.json"
+    )
+    assert v3.extra_overrides == ("prompt_method.mcts_rollouts=8",)
+    assert v3.output_dir == (
+        "/repo/newoutput/mctsv8_vpw_v3_rollout8/math500_level4"
+    )
+    assert v3.require_empty_output_dir
+
+
+def test_mathvision_v41_queue_runs_before_resumable_charxiv():
+    tasks = gpu_queue.mathvision_v41_then_charxiv_tasks(Path("/repo"))
+
+    assert [task.name for task in tasks] == [
+        "mathvision_mctsv8_vpw_v4_1_rollout8",
+        "charxiv_mctsv8a_unpruned_rollout8",
+    ]
+    mathvision, charxiv = tasks
+    assert (
+        mathvision.data_config,
+        mathvision.llm_config,
+        mathvision.prompt_method,
+        mathvision.input_override,
+        mathvision.extra_overrides,
+        mathvision.output_dir,
+        mathvision.require_empty_output_dir,
+    ) == (
+        "mathvision",
+        "qwen25vl_7b",
+        "mctsv8_vpw_v4_1",
+        "data.input_file=testmini.jsonl",
+        ("prompt_method.mcts_rollouts=8",),
+        "/repo/newoutput/mctsv8_vpw_v4_1_rollout8/mathvision",
+        True,
+    )
+    assert charxiv.require_empty_output_dir is False
+
+
+def test_main_accepts_mathvision_v41_queue_on_gpu_one(monkeypatch):
+    captured = {}
+
+    def fake_run_queue(**kwargs):
+        captured.update(kwargs)
+        return 0
+
+    monkeypatch.setattr(gpu_queue, "run_queue", fake_run_queue)
+    monkeypatch.setattr("sys.argv", [
+        "gpu_queue.py", "--task-set", "mathvision_v41_then_charxiv", "--gpu-index", "1"
+    ])
+
+    with pytest.raises(SystemExit) as exit_info:
+        gpu_queue.main()
+    assert exit_info.value.code == 0
+    assert captured["target_gpu_index"] == 1
+    assert [task.name for task in captured["tasks"]] == [
+        "mathvision_mctsv8_vpw_v4_1_rollout8",
+        "charxiv_mctsv8a_unpruned_rollout8",
     ]

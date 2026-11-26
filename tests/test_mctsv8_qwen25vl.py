@@ -109,7 +109,7 @@ def test_qwen25vl_get_response_uses_assistant_prefix_continuation(monkeypatch):
 
     class FakeLLM:
         def generate(self, inputs, sampling_params):
-            output = SimpleNamespace(text="answer")
+            output = SimpleNamespace(text="answer", token_ids=[11, 12, 13, 14])
             return [
                 SimpleNamespace(
                     outputs=[output],
@@ -130,6 +130,7 @@ def test_qwen25vl_get_response_uses_assistant_prefix_continuation(monkeypatch):
     )
     model.processor = object()
     model.llm = FakeLLM()
+    model.reset_token_usage()
 
     response = model.get_response(
         messages=[
@@ -141,6 +142,7 @@ def test_qwen25vl_get_response_uses_assistant_prefix_continuation(monkeypatch):
 
     assert response == {"response": ["answer"]}
     assert continuation_flags == [True]
+    assert model.get_token_usage()["by_call_type"]["response"] == 4
 
 
 def test_qwen25vl_get_reward_batch_submits_all_prompts_once(monkeypatch):
@@ -257,6 +259,96 @@ def test_qwen25vl_get_response_batch_submits_distinct_prompts_once(monkeypatch):
         (messages_batch[2], True),
     ]
     assert responses == [["answer-1"], ["answer-2"], ["answer-3"]]
+
+
+def test_qwen25vl_tracks_every_generated_output_token_by_call_type(monkeypatch):
+    def fake_prepare(messages, processor, continue_final_message=False):
+        return {"prompt": "rendered", "multi_modal_data": {}}
+
+    class FakeLLM:
+        def __init__(self):
+            self.call_index = 0
+
+        def generate(self, inputs, sampling_params, use_tqdm=False):
+            self.call_index += 1
+            if self.call_index == 1:
+                return [
+                    SimpleNamespace(
+                        outputs=[
+                            SimpleNamespace(text="first", token_ids=[1, 2]),
+                            SimpleNamespace(text="second", token_ids=[3, 4, 5]),
+                        ]
+                    )
+                ]
+            return [
+                SimpleNamespace(
+                    outputs=[
+                        SimpleNamespace(text="Yes", token_ids=[6]),
+                        SimpleNamespace(text="No", token_ids=[7, 8]),
+                    ]
+                )
+            ]
+
+    monkeypatch.setattr(base_models, "prepare_inputs_for_vllm", fake_prepare)
+    model = object.__new__(base_models.Qwen2_VL_Model)
+    model.cfg = SimpleNamespace(
+        reward_method="self_consistency",
+        prompt_method=SimpleNamespace(attempt_num=1),
+    )
+    model.llm_cfg = SimpleNamespace(
+        name="Qwen2.5-VL-7B-Instruct",
+        temperature=0.7,
+        max_output_len=64,
+        top_p=0.95,
+    )
+    model.processor = object()
+    model.llm = FakeLLM()
+
+    model.reset_token_usage()
+    model.get_response_batch([[{"role": "user", "content": "candidate"}]], n=2)
+    model.get_reward_batch(
+        [[{"role": "user", "content": "reward"}]], n=2, node_depth=1
+    )
+
+    assert model.get_token_usage() == {
+        "output_tokens": 8,
+        "llm_calls": 2,
+        "generated_sequences": 4,
+        "by_call_type": {
+            "response": 0,
+            "response_batch": 5,
+            "reward_batch": 3,
+        },
+    }
+
+
+def test_qwen25vl_token_usage_snapshot_is_detached_and_resettable():
+    model = object.__new__(base_models.Qwen2_VL_Model)
+    model.reset_token_usage()
+    model._record_output_tokens(
+        [
+            SimpleNamespace(
+                outputs=[SimpleNamespace(text="answer", token_ids=[1, 2, 3])]
+            )
+        ],
+        "response",
+    )
+
+    snapshot = model.get_token_usage()
+    snapshot["by_call_type"]["response"] = 999
+
+    assert model.get_token_usage()["by_call_type"]["response"] == 3
+    model.reset_token_usage()
+    assert model.get_token_usage() == {
+        "output_tokens": 0,
+        "llm_calls": 0,
+        "generated_sequences": 0,
+        "by_call_type": {
+            "response": 0,
+            "response_batch": 0,
+            "reward_batch": 0,
+        },
+    }
 
 
 def test_three_mcts_experiment_configs_form_the_expected_ablation():

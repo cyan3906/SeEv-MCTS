@@ -271,6 +271,232 @@ def mathvision_rollout8_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
     ]
 
 
+def mathvista_rollout6_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
+    rollout_override = ("prompt_method.mcts_rollouts=6",)
+    return [
+        Task(
+            name="mathvista_mctsv8_baseline_rollout6",
+            data_config="mathvista",
+            prompt_method="mctsv8",
+            input_override="data.input_file=testmini.json",
+            extra_overrides=rollout_override,
+            desc="mathvista_qwen25vl_mctsv8_baseline_rollout6",
+            log_name="mathvista_qwen25vl_mctsv8_baseline_rollout6.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root / "newoutput" / "baseline_rollout6" / "mathvista"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvista_mctsv8_vpw_rollout6",
+            data_config="mathvista",
+            prompt_method="mctsv8_vpw",
+            input_override="data.input_file=testmini.json",
+            extra_overrides=rollout_override,
+            desc="mathvista_qwen25vl_mctsv8_vpw_rollout6",
+            log_name="mathvista_qwen25vl_mctsv8_vpw_rollout6.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_rollout6"
+                / "mathvista"
+            ),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def unpruned_baseline_recovery_tasks(project_root=PROJECT_ROOT):
+    rollout_eight = ("prompt_method.mcts_rollouts=8",)
+    return [
+        Task(
+            name="mathvista_mctsv8a_unpruned_rollout6",
+            data_config="mathvista",
+            prompt_method="mctsv8_a",
+            input_override="data.input_file=testmini.json",
+            extra_overrides=("prompt_method.mcts_rollouts=6",),
+            desc="mathvista_qwen25vl_mctsv8a_unpruned_rollout6",
+            log_name="mathvista_qwen25vl_mctsv8a_unpruned_rollout6.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_unpruned_rollout6"
+                / "mathvista"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="gsm8khard_mctsv8a_unpruned_rollout8_seed42_n300",
+            data_config="math500",
+            prompt_method="mctsv8_a",
+            input_override=(
+                "data.input_file=/home/jncsnlp4/SSD2/ZJJ/rStar/data/"
+                "GSM8KHARD/test_seed42_n300.json"
+            ),
+            extra_overrides=rollout_eight,
+            desc=(
+                "gsm8khard_seed42_n300_qwen25_7b_"
+                "mctsv8a_unpruned_rollout8"
+            ),
+            log_name=(
+                "gsm8khard_seed42_n300_qwen25_7b_"
+                "mctsv8a_unpruned_rollout8.log"
+            ),
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_unpruned_rollout8"
+                / "GSM8KHARD_seed42_n300"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvision_mctsv8a_unpruned_rollout8",
+            data_config="mathvision",
+            prompt_method="mctsv8_a",
+            input_override="data.input_file=testmini.jsonl",
+            extra_overrides=rollout_eight,
+            desc="mathvision_qwen25vl_mctsv8a_unpruned_rollout8",
+            log_name="mathvision_qwen25vl_mctsv8a_unpruned_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_unpruned_rollout8"
+                / "mathvision"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="math500_mctsv8a_unpruned_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_a",
+            input_override=(
+                "data.input_file=/home/jncsnlp4/SSD2/ZJJ/rStar/data/"
+                "MATH/test_all.json"
+            ),
+            extra_overrides=rollout_eight,
+            desc="math500_qwen25_7b_mctsv8a_unpruned_rollout8",
+            log_name="math500_qwen25_7b_mctsv8a_unpruned_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_unpruned_rollout8"
+                / "math500"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="charxiv_mctsv8a_unpruned_rollout8",
+            data_config="charxiv",
+            prompt_method="mctsv8_a",
+            input_override="data.split=val",
+            extra_overrides=rollout_eight,
+            desc="charxiv_qwen25vl_mctsv8a_unpruned_rollout8",
+            log_name="charxiv_qwen25vl_mctsv8a_unpruned_rollout8.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_unpruned_rollout8"
+                / "charxiv"
+            ),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def math500_level4_v3_then_charxiv_tasks(project_root=PROJECT_ROOT):
+    pending_charxiv = unpruned_baseline_recovery_tasks(project_root)[-1]
+    return [
+        Task(
+            name="math500_level4_mctsv8_vpw_v3_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v3",
+            input_override=(
+                f"data.input_file={project_root}/data/MATH/"
+                "math500_level4.json"
+            ),
+            extra_overrides=("prompt_method.mcts_rollouts=8",),
+            desc="math500_level4_qwen25_7b_mctsv8_vpw_v3_rollout8",
+            log_name="math500_level4_qwen25_7b_mctsv8_vpw_v3_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_v3_rollout8"
+                / "math500_level4"
+            ),
+            require_empty_output_dir=True,
+        ),
+        pending_charxiv,
+    ]
+
+
+def math500_level4_v4_groups_tasks(project_root=PROJECT_ROOT):
+    base = project_root / "newoutput" / "mctsv8_vpw_v4_rollout8"
+    dataset_root = project_root / "data" / "MATH"
+    rollout = ("prompt_method.mcts_rollouts=8",)
+    return [
+        Task(name="math500_level4_v4_missing27", data_config="math500", prompt_method="mctsv8_vpw_v4", input_override=f"data.input_file={dataset_root}/math500_level4_missing27.json", extra_overrides=rollout, desc="math500_level4_missing27_qwen25_7b_mctsv8_vpw_v4_rollout8", log_name="math500_level4_missing27_qwen25_7b_mctsv8_vpw_v4_rollout8.log", llm_config="qwen25_7b", output_dir=str(base / "math500_level4_missing27"), require_empty_output_dir=True),
+        Task(name="math500_level4_v4_present29", data_config="math500", prompt_method="mctsv8_vpw_v4", input_override=f"data.input_file={dataset_root}/math500_level4_present29.json", extra_overrides=rollout, desc="math500_level4_present29_qwen25_7b_mctsv8_vpw_v4_rollout8", log_name="math500_level4_present29_qwen25_7b_mctsv8_vpw_v4_rollout8.log", llm_config="qwen25_7b", output_dir=str(base / "math500_level4_present29"), require_empty_output_dir=True),
+    ]
+
+
+def math500_level4_v4_groups_then_charxiv_tasks(project_root=PROJECT_ROOT):
+    pending_charxiv = unpruned_baseline_recovery_tasks(project_root)[-1]
+    pending_charxiv = Task(**{**pending_charxiv.__dict__, "require_empty_output_dir": False})
+    return math500_level4_v4_groups_tasks(project_root) + [pending_charxiv]
+
+
+def math500_level4_v41_full_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="math500_level4_v41_full_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v4_1",
+            input_override=f"data.input_file={project_root}/data/MATH/math500_level4.json",
+            extra_overrides=("prompt_method.mcts_rollouts=8",),
+            desc="math500_level4_qwen25_7b_mctsv8_vpw_v4_1_rollout8",
+            log_name="math500_level4_qwen25_7b_mctsv8_vpw_v4_1_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "mctsv8_vpw_v4_1_rollout8" / "math500_level4"),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def math500_level4_present_then_v41_full_then_charxiv_tasks(project_root=PROJECT_ROOT):
+    present29 = math500_level4_v4_groups_tasks(project_root)[1]
+    v41_full = math500_level4_v41_full_tasks(project_root)[0]
+    pending_charxiv = unpruned_baseline_recovery_tasks(project_root)[-1]
+    pending_charxiv = Task(**{**pending_charxiv.__dict__, "require_empty_output_dir": False})
+    return [present29, v41_full, pending_charxiv]
+
+
+def mathvision_v41_then_charxiv_tasks(project_root=PROJECT_ROOT):
+    pending_charxiv = unpruned_baseline_recovery_tasks(project_root)[-1]
+    pending_charxiv = Task(**{**pending_charxiv.__dict__, "require_empty_output_dir": False})
+    mathvision = Task(
+        name="mathvision_mctsv8_vpw_v4_1_rollout8",
+        data_config="mathvision",
+        prompt_method="mctsv8_vpw_v4_1",
+        input_override="data.input_file=testmini.jsonl",
+        extra_overrides=("prompt_method.mcts_rollouts=8",),
+        desc="mathvision_qwen25vl_mctsv8_vpw_v4_1_rollout8",
+        log_name="mathvision_qwen25vl_mctsv8_vpw_v4_1_rollout8.log",
+        llm_config="qwen25vl_7b",
+        output_dir=str(project_root / "newoutput" / "mctsv8_vpw_v4_1_rollout8" / "mathvision"),
+        require_empty_output_dir=True,
+    )
+    return [mathvision, pending_charxiv]
+
+
 def aime2025_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
     dataset = "/home/jncsnlp4/SSD2/ZJJ/rStar/data/AIME2025/test_all.json"
     rollout_override = ("prompt_method.mcts_rollouts=8",)
@@ -298,6 +524,54 @@ def aime2025_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
             llm_config="qwen25_7b",
             output_dir=str(
                 project_root / "newoutput" / "mctsv8_vpw" / "AIME2025"
+            ),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def gsm8khard_rollout8_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
+    dataset = (
+        "/home/jncsnlp4/SSD2/ZJJ/rStar/data/GSM8KHARD/"
+        "test_seed42_n300.json"
+    )
+    rollout_override = ("prompt_method.mcts_rollouts=8",)
+    return [
+        Task(
+            name="gsm8khard_mctsv8_baseline_rollout8_seed42_n300",
+            data_config="math500",
+            prompt_method="mctsv8",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="gsm8khard_seed42_n300_qwen25_7b_mctsv8_baseline_rollout8",
+            log_name=(
+                "gsm8khard_seed42_n300_qwen25_7b_mctsv8_baseline_rollout8.log"
+            ),
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "baseline_rollout8"
+                / "GSM8KHARD_seed42_n300"
+            ),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="gsm8khard_mctsv8_vpw_rollout8_seed42_n300",
+            data_config="math500",
+            prompt_method="mctsv8_vpw",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="gsm8khard_seed42_n300_qwen25_7b_mctsv8_vpw_rollout8",
+            log_name=(
+                "gsm8khard_seed42_n300_qwen25_7b_mctsv8_vpw_rollout8.log"
+            ),
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_rollout8"
+                / "GSM8KHARD_seed42_n300"
             ),
             require_empty_output_dir=True,
         ),
@@ -681,7 +955,15 @@ def main():
             "gpu1_vpw_rescoring_v2_priority_then_cantor",
             "charxiv_baseline_then_vpw",
             "mathvision_rollout8_baseline_then_vpw",
+            "mathvista_rollout6_baseline_then_vpw",
+            "unpruned_baseline_recovery",
+            "math500_level4_v3_then_charxiv",
+            "math500_level4_v4_groups",
+            "math500_level4_v4_groups_then_charxiv",
+            "math500_level4_present_then_v41_full_then_charxiv",
+            "mathvision_v41_then_charxiv",
             "aime2025_baseline_then_vpw",
+            "gsm8khard_rollout8_baseline_then_vpw",
             "charxiv_baseline_then_vpw_then_full_tot",
             "supplemental_tot_and_cantor",
             "tot_experiments",
@@ -705,7 +987,21 @@ def main():
         "mathvision_rollout8_baseline_then_vpw": (
             mathvision_rollout8_baseline_then_vpw_tasks
         ),
+        "mathvista_rollout6_baseline_then_vpw": (
+            mathvista_rollout6_baseline_then_vpw_tasks
+        ),
+        "unpruned_baseline_recovery": unpruned_baseline_recovery_tasks,
+        "math500_level4_v3_then_charxiv": (
+            math500_level4_v3_then_charxiv_tasks
+        ),
+        "math500_level4_v4_groups": math500_level4_v4_groups_tasks,
+        "math500_level4_v4_groups_then_charxiv": math500_level4_v4_groups_then_charxiv_tasks,
+        "math500_level4_present_then_v41_full_then_charxiv": math500_level4_present_then_v41_full_then_charxiv_tasks,
+        "mathvision_v41_then_charxiv": mathvision_v41_then_charxiv_tasks,
         "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
+        "gsm8khard_rollout8_baseline_then_vpw": (
+            gsm8khard_rollout8_baseline_then_vpw_tasks
+        ),
         "charxiv_baseline_then_vpw_then_full_tot": (
             charxiv_baseline_then_vpw_then_full_tot_tasks
         ),

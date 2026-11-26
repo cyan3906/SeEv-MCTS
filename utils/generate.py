@@ -375,6 +375,7 @@ def gen_mathvista(cfg, model, is_custom=False):
                 is_pkl = True
             
         try:
+            model.reset_token_usage()
             time_start = time.time()
             printblue(f"{query}")
             response = model.get_response(query, image_path, is_pkl, tree_save_path)
@@ -401,6 +402,7 @@ def gen_mathvista(cfg, model, is_custom=False):
                 results[pid]['answer_extract_status'] = response.get(
                     "answer_extract_status", "not_applicable"
                 )
+                results[pid]["token_usage"] = model.get_token_usage()
                 results[pid]["time"] = time.time() - time_start
                 # if results[pid]["question_type"] == "multi_choice":
                 #     for i in range(len(line['choices'])):
@@ -414,6 +416,7 @@ def gen_mathvista(cfg, model, is_custom=False):
                 results[pid]['query'] = query
                 results[pid]['error'] = str(e)
                 results[pid]['response'] = "Failed to generate response!"
+                results[pid]["token_usage"] = model.get_token_usage()
             if is_out_of_memory_exception(e):
                 raise
         
