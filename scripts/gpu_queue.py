@@ -497,6 +497,61 @@ def mathvision_v41_then_charxiv_tasks(project_root=PROJECT_ROOT):
     return [mathvision, pending_charxiv]
 
 
+def gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks(project_root=PROJECT_ROOT):
+    dataset = project_root / "data" / "GSM8KHARD" / "test_seed42_n300_correct50_incorrect50.json"
+    mathvision, pending_charxiv = mathvision_v41_then_charxiv_tasks(project_root)
+    mathvision = Task(**{**mathvision.__dict__, "require_empty_output_dir": False})
+    gsm = Task(
+        name="gsm8khard_mctsv8_vpw_v4_1_correct50_incorrect50_rollout8",
+        data_config="math500",
+        prompt_method="mctsv8_vpw_v4_1",
+        input_override=f"data.input_file={dataset}",
+        extra_overrides=("prompt_method.mcts_rollouts=8",),
+        desc="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_7b_mctsv8_vpw_v4_1_rollout8",
+        log_name="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_7b_mctsv8_vpw_v4_1_rollout8.log",
+        llm_config="qwen25_7b",
+        output_dir=str(project_root / "newoutput" / "mctsv8_vpw_v4_1_rollout8" / "GSM8KHARD_seed42_n300_correct50_incorrect50"),
+        require_empty_output_dir=True,
+    )
+    return [gsm, mathvision, pending_charxiv]
+
+
+def aime2026_baseline_then_v41_then_mathvision_tasks(project_root=PROJECT_ROOT):
+    dataset = project_root / "data" / "AIME2026" / "test_all.json"
+    rollout_override = ("prompt_method.mcts_rollouts=8",)
+    mathvision, pending_charxiv = mathvision_v41_then_charxiv_tasks(project_root)
+    # Resume any partial MathVision output after the two AIME2026 jobs.
+    mathvision = Task(**{**mathvision.__dict__, "require_empty_output_dir": False})
+    return [
+        Task(
+            name="aime2026_mctsv8a_baseline_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_a",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="aime2026_qwen25_7b_mctsv8a_baseline_rollout8",
+            log_name="aime2026_qwen25_7b_mctsv8a_baseline_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "baseline_unpruned_rollout8" / "AIME2026"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="aime2026_mctsv8_vpw_v4_1_rollout8",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v4_1",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=rollout_override,
+            desc="aime2026_qwen25_7b_mctsv8_vpw_v4_1_rollout8",
+            log_name="aime2026_qwen25_7b_mctsv8_vpw_v4_1_rollout8.log",
+            llm_config="qwen25_7b",
+            output_dir=str(project_root / "newoutput" / "mctsv8_vpw_v4_1_rollout8" / "AIME2026"),
+            require_empty_output_dir=True,
+        ),
+        mathvision,
+        pending_charxiv,
+    ]
+
+
 def aime2025_baseline_then_vpw_tasks(project_root=PROJECT_ROOT):
     dataset = "/home/jncsnlp4/SSD2/ZJJ/rStar/data/AIME2025/test_all.json"
     rollout_override = ("prompt_method.mcts_rollouts=8",)
@@ -962,6 +1017,8 @@ def main():
             "math500_level4_v4_groups_then_charxiv",
             "math500_level4_present_then_v41_full_then_charxiv",
             "mathvision_v41_then_charxiv",
+            "gsm8khard_v41_correct50_incorrect50_then_mathvision",
+            "aime2026_baseline_then_v41_then_mathvision",
             "aime2025_baseline_then_vpw",
             "gsm8khard_rollout8_baseline_then_vpw",
             "charxiv_baseline_then_vpw_then_full_tot",
@@ -998,6 +1055,10 @@ def main():
         "math500_level4_v4_groups_then_charxiv": math500_level4_v4_groups_then_charxiv_tasks,
         "math500_level4_present_then_v41_full_then_charxiv": math500_level4_present_then_v41_full_then_charxiv_tasks,
         "mathvision_v41_then_charxiv": mathvision_v41_then_charxiv_tasks,
+        "gsm8khard_v41_correct50_incorrect50_then_mathvision": (
+            gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks
+        ),
+        "aime2026_baseline_then_v41_then_mathvision": aime2026_baseline_then_v41_then_mathvision_tasks,
         "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
         "gsm8khard_rollout8_baseline_then_vpw": (
             gsm8khard_rollout8_baseline_then_vpw_tasks

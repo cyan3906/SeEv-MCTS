@@ -42,6 +42,7 @@ from prompt_methods.mctsv8_vpw.chartqa_mcts import mcts_forward_vpw
 from prompt_methods.mctsv8_vpw_v3.chartqa_mcts import mcts_forward_vpw_v3
 from prompt_methods.mctsv8_vpw_v4.chartqa_mcts import mcts_forward_vpw_v4
 from prompt_methods.mctsv8_vpw_v4_1.chartqa_mcts import mcts_forward_vpw_v4_1
+from prompt_methods.mctsv8_vpw_v5.chartqa_mcts import mcts_forward_vpw_v5
 from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
     mcts_forward_vpw_rescoring,
 )
@@ -1411,6 +1412,7 @@ model_name_map = {
     "Qwen2.5-VL-3B-Instruct": Qwen2_VL_Model,
     "Qwen2.5-VL-7B-Instruct": Qwen2_VL_Model,
     "Qwen2.5-7B-Instruct": Qwen25_Model,
+    "Qwen2.5-1.5B-Instruct": Qwen25_Model,
     "Qwen2.5-14B-Instruct": Qwen25_Model,
     "qwen25": Qwen25_Model,
     "Qwen3-8B": Qwen3_Model,
@@ -1509,6 +1511,17 @@ class Model():
 
             elif self.prompt_cfg.name == "mctsv8_vpw_v4_1":
                 return mcts_forward_vpw_v4_1(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v5":
+                return mcts_forward_vpw_v5(
                     input_text,
                     image_path,
                     is_pkl,
