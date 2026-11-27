@@ -516,6 +516,59 @@ def gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks(project_root=PROJE
     return [gsm, mathvision, pending_charxiv]
 
 
+def mctsv8_vpw_v5_rollout2_tasks(project_root=PROJECT_ROOT):
+    """Run the text-only Qwen2.5 v5 jobs after the active GPU1 queue."""
+    model_path = "/home/jncsnlp4/SSD2/model/Qwen2.5-1.5B-Instruct"
+    model_overrides = (
+        "llm.name=Qwen2.5-1.5B-Instruct",
+        f"llm.path={model_path}",
+        "llm.text_only=true",
+    )
+    rollout = ("prompt_method.mcts_rollouts=2",)
+    output_root = project_root / "newoutput" / "mctsv8_vpw_v5_rollout2"
+    return [
+        Task(
+            name="aime2026_mctsv8_vpw_v5_rollout2",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v5",
+            input_override=f"data.input_file={project_root}/data/AIME2026/test_all.json",
+            extra_overrides=model_overrides + rollout,
+            desc="aime2026_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
+            log_name="aime2026_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            llm_config="qwen25_7b",
+            output_dir=str(output_root / "AIME2026"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="math500_level4_mctsv8_vpw_v5_rollout2",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v5",
+            input_override=f"data.input_file={project_root}/data/MATH/math500_level4.json",
+            extra_overrides=model_overrides + rollout,
+            desc="math500_level4_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
+            log_name="math500_level4_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            llm_config="qwen25_7b",
+            output_dir=str(output_root / "math500_level4"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="gsm8khard_100_mctsv8_vpw_v5_rollout2",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v5",
+            input_override=(
+                "data.input_file="
+                f"{project_root}/data/GSM8KHARD/test_seed42_n300_correct50_incorrect50.json"
+            ),
+            extra_overrides=model_overrides + rollout,
+            desc="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
+            log_name="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            llm_config="qwen25_7b",
+            output_dir=str(output_root / "GSM8KHARD_seed42_n300_correct50_incorrect50"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
 def aime2026_baseline_then_v41_then_mathvision_tasks(project_root=PROJECT_ROOT):
     dataset = project_root / "data" / "AIME2026" / "test_all.json"
     rollout_override = ("prompt_method.mcts_rollouts=8",)
@@ -1018,6 +1071,7 @@ def main():
             "math500_level4_present_then_v41_full_then_charxiv",
             "mathvision_v41_then_charxiv",
             "gsm8khard_v41_correct50_incorrect50_then_mathvision",
+            "mctsv8_vpw_v5_rollout2",
             "aime2026_baseline_then_v41_then_mathvision",
             "aime2025_baseline_then_vpw",
             "gsm8khard_rollout8_baseline_then_vpw",
@@ -1058,6 +1112,7 @@ def main():
         "gsm8khard_v41_correct50_incorrect50_then_mathvision": (
             gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks
         ),
+        "mctsv8_vpw_v5_rollout2": mctsv8_vpw_v5_rollout2_tasks,
         "aime2026_baseline_then_v41_then_mathvision": aime2026_baseline_then_v41_then_mathvision_tasks,
         "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
         "gsm8khard_rollout8_baseline_then_vpw": (
