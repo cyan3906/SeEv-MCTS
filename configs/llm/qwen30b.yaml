@@ -1,14 +1,15 @@
-# Qwen3-30B 配置文件（基于 DeepSeek 配置改编）
-# 使用飞书 MaaS 网关访问 Qwen3-30B
-name: qwen30b
-text_only: true
+# Qwen3-30B via the iFlytek MaaS gateway. Credentials/endpoint/model id come from .env
+# (QWEN30B_API_KEY, QWEN30B_API_URL, QWEN30B_MODEL); nothing secret lives in this file.
+name: qwen30b            # key in mllms/base_models.py model_name_map
+text_only: true          # single-modality: no image in the prompts, assistant prefix is kept
 call_method: api
+api_model: xop3qwen30b   # Qwen3-30B model ID (matches QWEN30B_MODEL in .env)
 temperature: 0.7
 top_p: 0.95
-max_output_len: 1288
-reward_max_tokens: 16
-max_workers: 16
+max_output_len: 1288     # generation max_tokens
+reward_max_tokens: 16    # Yes/No judgements only need the first words
+max_workers: 16          # parallel HTTP requests (the gateway has no n>1, so n samples = n requests)
 timeout: 90
-retries: 10
+retries: 10              # attempts per request; waits 2s, 4s, 8s, 8s, ... between them
 max_concurrency: 16
 max_rps: 0

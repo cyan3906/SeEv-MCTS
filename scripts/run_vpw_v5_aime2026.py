@@ -34,19 +34,23 @@ from prompt_methods.mctsv8_vpw_v5 import chartqa_mcts as v5_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_code import chartqa_mcts as v5code_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_1 import chartqa_mcts as v51_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_2 import chartqa_mcts as v52_entry  # noqa: E402
+from prompt_methods.mctsv8_vpw_v5_2_qwen30b import chartqa_mcts as qwen30b_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_3 import chartqa_mcts as v53_entry  # noqa: E402
 import math500_grade  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5.mcts import AdaptiveGapVPWMCTS  # noqa: E402
 
 PROMPT_METHOD = "mctsv8_vpw_v5"  # set from --method in main()
 _ENTRY = lambda *a, **k: v5_entry.mcts_forward_vpw_v5(*a, **k)  # noqa: E731
+# METHODS: (prompt_method_name, entry_function, output_suffix, llm_config_name)
 METHODS = {
-    "v5": ("mctsv8_vpw_v5", lambda *a, **k: v5_entry.mcts_forward_vpw_v5(*a, **k), "aime2026_vpw_v5"),
+    "v5": ("mctsv8_vpw_v5", lambda *a, **k: v5_entry.mcts_forward_vpw_v5(*a, **k), "aime2026_vpw_v5", "deepseek"),
     "v5_code": ("mctsv8_vpw_v5_code", lambda *a, **k: v5code_entry.mcts_forward_vpw_v5_code(*a, **k),
-                "aime2026_vpw_v5_code"),
-    "v5_1": ("mctsv8_vpw_v5_1", lambda *a, **k: v51_entry.mcts_forward_vpw_v5_1(*a, **k), "vpw_v5_1"),
-    "v5_2": ("mctsv8_vpw_v5_2", lambda *a, **k: v52_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_2"),
-    "v5_3": ("mctsv8_vpw_v5_3", lambda *a, **k: v53_entry.mcts_forward_vpw_v5_3(*a, **k), "vpw_v5_3"),
+                "aime2026_vpw_v5_code", "deepseek"),
+    "v5_1": ("mctsv8_vpw_v5_1", lambda *a, **k: v51_entry.mcts_forward_vpw_v5_1(*a, **k), "vpw_v5_1", "deepseek"),
+    "v5_2": ("mctsv8_vpw_v5_2", lambda *a, **k: v52_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_2", "deepseek"),
+    "v5_2_qwen30b": ("mctsv8_vpw_v5_2_qwen30b", lambda *a, **k: qwen30b_entry.mcts_forward_vpw_v5_2(*a, **k),
+                     "aime2026_vpw_v5_2_qwen30b", "qwen30b"),
+    "v5_3": ("mctsv8_vpw_v5_3", lambda *a, **k: v53_entry.mcts_forward_vpw_v5_3(*a, **k), "vpw_v5_3", "deepseek"),
 }
 DATASETS = {
     "aime2026": ROOT / "data" / "AIME2026" / "aime2026.jsonl",
@@ -208,7 +212,7 @@ def main():
     p.add_argument("--use-system-proxy", action="store_true")
     args = p.parse_args()
     global PROMPT_METHOD, _ENTRY
-    PROMPT_METHOD, _ENTRY, default_out = METHODS[args.method]
+    PROMPT_METHOD, _ENTRY, default_out, llm_config = METHODS[args.method]
     if args.data is None:
         args.data = str(DATASETS[args.dataset])
     if args.out is None:
@@ -229,7 +233,7 @@ def main():
         records = [r for r in records if str(r["id"]) in wanted]
     else:
         records = records[: args.n]
-    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / "deepseek.yaml")
+    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / f"{llm_config}.yaml")
     llm_cfg.max_concurrency = args.max_concurrency
     llm_cfg.max_rps = args.max_rps
     llm_cfg.max_workers = max(llm_cfg.max_workers, args.max_concurrency)

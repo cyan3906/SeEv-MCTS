@@ -30,6 +30,22 @@ from pathlib import Path
 _YES_NO = re.compile(r"^[\W_]*(yes|no)\b", re.IGNORECASE)
 _NON_RETRYABLE = (400, 401, 403, 404, 422)
 
+# Qwen30B often uses LaTeX \boxed{} format, convert to standard format
+_BOXED_PATTERN = re.compile(r'\$*\\boxed\{(\d+)\}\$*')
+
+def _convert_boxed_to_standard(text):
+    """Convert LaTeX \boxed{N} format to 'The final answer is N.' format."""
+    if not text:
+        return text
+    # Find \boxed{number} and convert it
+    match = _BOXED_PATTERN.search(text)
+    if match:
+        number = match.group(1)
+        # Add standard format at the end if not already there
+        if "The final answer is" not in text:
+            text = text + f"\n\nThe final answer is {number}."
+    return text
+
 # Counters tracked per call kind ("generation" = sub-question/answer text, "reward" = Yes/No judge).
 USAGE_KINDS = ("generation", "reward")
 _USAGE_FIELDS = ("requests", "failed", "retries", "prompt_tokens", "completion_tokens")
@@ -290,7 +306,8 @@ class Qwen30B_Model:
         grouped = self._sample(
             messages_batch, n, self.max_output_len, stop=stop_token, temperature=temperature
         )
-        return [[t.strip() for t in texts if t is not None] for texts in grouped]
+        # Convert Qwen30B's \boxed{} format to standard format for MCTS compatibility
+        return [[_convert_boxed_to_standard(t.strip()) for t in texts if t is not None] for texts in grouped]
 
     def get_response(
         self,
