@@ -1,0 +1,73 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+Baseline Experiment: mctsv8_vpw_v5_2 + Qwen3-30B + rollouts=10
+Output: aime2026_vpw_v5_2_r10_qwen30b
+"""
+
+import subprocess
+import sys
+import os
+
+# Set UTF-8 encoding for Windows
+if sys.platform == 'win32':
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
+output_name = "aime2026_vpw_v5_2_r10_qwen30b"
+
+print("=" * 80)
+print(">>> Baseline Experiment Starting")
+print("=" * 80)
+print()
+print("Configuration:")
+print("  Method:    mctsv8_vpw_v5_2")
+print("  Model:     Qwen3-30B (xop3qwen30b)")
+print("  Temp:      0.7")
+print("  Rollouts:  10")
+print("  Dataset:   AIME 2026 (30 problems)")
+print("  Output:    newoutputs/%s/" % output_name)
+print()
+print("=" * 80)
+print()
+
+# Run command
+cmd = [
+    'python', 'inference.py',
+    'data=aime2026',
+    'prompt_method=mctsv8_vpw_v5_2',
+    'llm=qwen30b',
+    'llm.temperature=0.7',
+    'prompt_method.mcts_rollouts=10',
+    'mode=generate',
+]
+
+print(">>> Running command:")
+print("   " + " \\\n      ".join(cmd))
+print()
+print("=" * 80)
+print(">>> Experiment running...")
+print("=" * 80)
+print()
+
+result = subprocess.run(cmd)
+
+if result.returncode == 0:
+    print()
+    print("=" * 80)
+    print(">>> Experiment completed successfully!")
+    print()
+    print("Results saved to:")
+    print("   D:\\New_AS_project_latest\\SeEv-MCTS-dev\\SeEv-MCTS-dev\\newoutputs\\%s\\" % output_name)
+    print()
+    print("Key files:")
+    print("   - summary.json: Overall statistics")
+    print("   - results.jsonl: Detailed results per problem")
+    print("   - config.json: Experiment configuration")
+    print("   - trees/: Search trees (if saved)")
+    print("=" * 80)
+else:
+    print()
+    print(">>> Experiment failed with exit code: %d" % result.returncode)
+    sys.exit(1)

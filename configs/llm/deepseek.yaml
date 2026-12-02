@@ -1,0 +1,13 @@
+# DeepSeek via the iFlytek MaaS gateway. Credentials/endpoint/model id come from .env
+# (DEEPSEEK_API_KEY, DEEPSEEK_API_URL, DEEPSEEK_MODEL); nothing secret lives in this file.
+name: deepseek            # key in mllms/base_models.py model_name_map
+text_only: true           # single-modality: no image in the prompts, assistant prefix is kept
+call_method: api
+# api_model: xopdeepseekv4flash0731   # optional override of DEEPSEEK_MODEL
+temperature: 0.7
+top_p: 0.95
+max_output_len: 1288      # generation max_tokens
+reward_max_tokens: 16     # Yes/No judgements only need the first words
+max_workers: 16           # parallel HTTP requests (the gateway has no n>1, so n samples = n requests)
+timeout: 90
+retries: 10                # attempts per request; waits 2s, 4s, 8s, 8s, ... between them

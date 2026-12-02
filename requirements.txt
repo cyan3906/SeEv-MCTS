@@ -1,0 +1,24 @@
+# Core dependencies: API mode (DeepSeek etc.), config loading, LiteSearch demo, tests.
+# Installs on Windows and Linux.   Python 3.11 tested.
+# Local-GPU inference deps (vllm/torch/...) are in requirements-local.txt.
+
+hydra-core>=1.3,<1.4        # inference.py (@hydra.main)
+omegaconf>=2.3,<2.4         # required by hydra-core 1.3.x; 2.4 conflicts
+openai>=1.40,<2             # mllms/base_models.py uses OpenAI / AsyncOpenAI (1.x API)
+pydantic>=2,<3              # base_models.py calls model_json_schema() (v2 API)
+numpy
+pillow                      # PIL, imported in 34 files
+tqdm
+aiofiles                    # utils/generate.py
+sympy                       # utils/mathvision_utils.py
+jsonlines                   # litesearch/LiteSearch/search_batch.py
+pytest                      # tests/
+
+# Optional, only for peripheral scripts (uncomment if needed):
+# matplotlib                # get_paper.py, get_paper2.py
+# pandas                    # utils/merge.py
+# ipython                   # prompt_methods/cantor/utils/*
+# requests                  # original litesearch/LiteSearch/call_joint_service.py (my demo uses urllib)
+
+# NOT needed because the trained Llama value network is replaced by an LLM judge:
+# fastapi, datasets, accelerate   (litesearch/Value/* training and serving)

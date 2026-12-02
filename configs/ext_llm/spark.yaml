@@ -1,0 +1,10 @@
+name: Qwen2.5-7B-Instruct
+path: none  # API mode, no local path needed
+n: 10
+temperature: 0.7
+top_p: 0.95
+max_input_len: 4096
+max_output_len: 713
+call_method: api
+base_url: https://maas-api.cn-huabei-1.xf-yun.com/v2
+api_key: ${oc.env:SPARK_API_KEY}

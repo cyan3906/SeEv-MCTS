@@ -1,0 +1,18 @@
+# Local-GPU / model-loading dependencies. LINUX + NVIDIA GPU only (vllm has no Windows wheels).
+# mllms/base_models.py imports all of these at module top level, so they are needed to
+# `import mllms.base_models` (and therefore to run inference.py / VPW) even when the model is
+# called through an API, until those imports are made lazy.
+#
+# The repo records no versions. base_models.py uses `from vllm.utils import FlexibleArgumentParser`
+# and `from vllm.assets.image import ImageAsset`; newer vllm releases may have moved these.
+# Pin to the versions installed on your working server:
+#     pip freeze | grep -i -E "^(vllm|torch|transformers|sentence-transformers|qwen-vl-utils)=="
+# and replace the lines below with those exact pins.
+
+-r requirements.txt
+
+torch
+transformers
+vllm
+sentence-transformers
+qwen-vl-utils

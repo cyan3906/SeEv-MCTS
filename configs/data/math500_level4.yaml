@@ -1,0 +1,5 @@
+name: math500_level4
+# Build with: python tools/build_math500_level5.py 4  (relative paths resolve from the repo root)
+input_file: data/math500_level4.json
+id_file: prompt_methods/bg-mcts/benchmarks/Math500/math500_level4.txt
+max_samples: null
