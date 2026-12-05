@@ -30,12 +30,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from omegaconf import OmegaConf  # noqa: E402
 
 from mllms.deepseek_model import DeepSeek_Model  # noqa: E402
+from mllms.qwen30b_model import Qwen30B_Model  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5 import chartqa_mcts as v5_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_code import chartqa_mcts as v5code_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_1 import chartqa_mcts as v51_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_2 import chartqa_mcts as v52_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_2_qwen30b import chartqa_mcts as qwen30b_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_3 import chartqa_mcts as v53_entry  # noqa: E402
+from prompt_methods.mctsv8_vpw_v5_4 import chartqa_mcts as v54_entry  # noqa: E402
 import math500_grade  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5.mcts import AdaptiveGapVPWMCTS  # noqa: E402
 
@@ -51,6 +53,8 @@ METHODS = {
     "v5_2_qwen30b": ("mctsv8_vpw_v5_2_qwen30b", lambda *a, **k: qwen30b_entry.mcts_forward_vpw_v5_2(*a, **k),
                      "aime2026_vpw_v5_2_qwen30b", "qwen30b"),
     "v5_3": ("mctsv8_vpw_v5_3", lambda *a, **k: v53_entry.mcts_forward_vpw_v5_3(*a, **k), "vpw_v5_3", "deepseek"),
+    "v5_4": ("mctsv8_vpw_v5_4", lambda *a, **k: v54_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_4", "deepseek"),
+    "v5_4_qwen30b": ("mctsv8_vpw_v5_4", lambda *a, **k: v54_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_4_qwen30b", "qwen30b"),
 }
 DATASETS = {
     "aime2026": ROOT / "data" / "AIME2026" / "aime2026.jsonl",
@@ -244,7 +248,11 @@ def main():
     if pm_cfg.prune_low_reward_nodes:
         raise SystemExit("prune_low_reward_nodes must be False")
     cfg = OmegaConf.create({"llm": llm_cfg, "prompt_method": pm_cfg, "reward_method": "self_consistency"})
-    model = DeepSeek_Model(cfg.llm, cfg)
+    # Select model class based on llm_config
+    if llm_config == "qwen30b":
+        model = Qwen30B_Model(cfg.llm, cfg)
+    else:
+        model = DeepSeek_Model(cfg.llm, cfg)
 
     (out / "config.json").write_text(json.dumps({
         "method": PROMPT_METHOD, "dataset": args.dataset, "data_file": args.data, "n_questions": len(records),

@@ -158,6 +158,7 @@ def main():
     parser.add_argument("--no-trace", action="store_true",
                         help="do not record the search tree (default: write <out>/trees/<id>.trace.jsonl/.tree.json/.tree.pkl)")
     parser.add_argument("--question-workers", type=int, default=1, help="questions solved in parallel")
+    parser.add_argument("--llm-config", default="deepseek", help="LLM config name (deepseek, qwen30b, etc.)")
     args = parser.parse_args()
     if not args.use_system_proxy:
         urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
@@ -169,7 +170,7 @@ def main():
         tracing.install(v8_module)
 
     records = load_records(args.data)[: args.n]
-    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / "deepseek.yaml")
+    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / f"{args.llm_config}.yaml")
     llm_cfg.max_concurrency = args.max_concurrency
     llm_cfg.max_rps = args.max_rps
     llm_cfg.max_workers = max(llm_cfg.max_workers, args.max_concurrency)

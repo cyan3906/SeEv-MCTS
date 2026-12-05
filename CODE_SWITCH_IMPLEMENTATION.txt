@@ -1,0 +1,179 @@
+"""
+代码开关实现方案总结
+====================
+
+## 已创建的文件
+
+1. ✅ configs/prompt_method/mctsv8_vpw_v5_4_no_code.yaml
+   - v5.4的无代码版本配置
+   - code_exec_enabled: False
+
+2. ✅ unclear_task_ids.txt
+   - 48个"不明确"任务的ID列表
+   - 这些任务之前触发了代码（准确率39.6%）
+
+3. ✅ scripts/test_unclear_tasks_no_code.py
+   - 测试脚本框架（需要修改运行脚本配合）
+
+
+## 实现方案
+
+### 方案A：直接使用现有脚本 + 手动过滤（最快）
+
+**步骤1：修改配置文件**
+```bash
+# 临时使用 no_code 配置
+cp configs/prompt_method/mctsv8_vpw_v5_4_no_code.yaml \
+   configs/prompt_method/mctsv8_vpw_v5_4.yaml.backup
+
+cp configs/prompt_method/mctsv8_vpw_v5_4_no_code.yaml \
+   configs/prompt_method/mctsv8_vpw_v5_4.yaml
+```
+
+**步骤2：手动创建48题的数据文件**
+```python
+# 读取 unclear_task_ids.txt
+# 从 math500_level5.json 提取这48题
+# 保存为 unclear_tasks_48.json
+```
+
+**步骤3：运行测试**
+```bash
+python scripts/run_v5_4_math500_level5_full.py \
+    --model qwen30b \
+    --rollouts 6 \
+    --workers 4 \
+    --data unclear_tasks_48.json \
+    --out newoutputs/unclear_tasks_no_code_qwen30b
+```
+
+**步骤4：恢复配置**
+```bash
+mv configs/prompt_method/mctsv8_vpw_v5_4.yaml.backup \
+   configs/prompt_method/mctsv8_vpw_v5_4.yaml
+```
+
+
+### 方案B：修改运行脚本添加参数（推荐）
+
+**需要修改 `scripts/run_v5_4_math500_level5_full.py`：**
+
+#### 修改1：添加参数（第191行后）
+```python
+p.add_argument("--skip-wrong60", action="store_true")
+# 🆕 添加以下两行
+p.add_argument("--no-code", action="store_true",
+               help="disable code verification (use pure reasoning)")
+p.add_argument("--filter-ids", default=None,
+               help="file containing problem IDs to test (one per line)")
+```
+
+#### 修改2：选择配置（第230-238行）
+```python
+if args.model == "deepseek":
+    # 🆕 根据 --no-code 选择配置
+    PROMPT_METHOD = "mctsv8_vpw_v5_4_no_code" if args.no_code else "mctsv8_vpw_v5_4"
+    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / "deepseek.yaml")
+    model_class = DeepSeek_Model
+    entry_func = lambda *a, **k: v54_deepseek.mcts_forward_vpw_v5_3(*a, **k)
+else:  # qwen30b
+    # 🆕 根据 --no-code 选择配置
+    PROMPT_METHOD = "mctsv8_vpw_v5_4_no_code" if args.no_code else "mctsv8_vpw_v5_4"
+    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / "qwen30b.yaml")
+    model_class = Qwen30B_Model
+    entry_func = lambda *a, **k: v54_qwen.mcts_forward_vpw_v5_3(*a, **k)
+```
+
+#### 修改3：过滤ID（第206行后）
+```python
+# Load all problems
+records = load_records(args.data)
+
+# 🆕 Filter by IDs if specified
+if args.filter_ids:
+    filter_ids_file = Path(args.filter_ids)
+    if filter_ids_file.exists():
+        with open(filter_ids_file, 'r') as f:
+            filter_ids = {line.strip() for line in f if line.strip()}
+        records = [r for r in records if str(r['id']) in filter_ids]
+        print(f"Filtered to {len(records)} problems from {args.filter_ids}")
+    else:
+        print(f"Warning: filter file {args.filter_ids} not found")
+```
+
+#### 修改4：输出目录（第197行）
+```python
+if args.out is None:
+    # 🆕 根据参数自动生成目录名
+    suffix = "_no_code" if args.no_code else ""
+    if args.filter_ids:
+        suffix += "_filtered"
+    args.out = str(ROOT / "newoutputs" / f"math500_level5_vpw_v5_4_{args.model}{suffix}")
+```
+
+
+## 使用方式（修改后）
+
+### 测试48个不明确任务（无代码）
+```bash
+python scripts/run_v5_4_math500_level5_full.py \
+    --model qwen30b \
+    --rollouts 6 \
+    --workers 4 \
+    --no-code \
+    --filter-ids unclear_task_ids.txt
+```
+
+### 测试全部134题（无代码）
+```bash
+python scripts/run_v5_4_math500_level5_full.py \
+    --model qwen30b \
+    --rollouts 6 \
+    --workers 4 \
+    --no-code
+```
+
+### 正常运行（有代码）
+```bash
+python scripts/run_v5_4_math500_level5_full.py \
+    --model qwen30b \
+    --rollouts 6 \
+    --workers 4
+```
+
+
+## 预期结果
+
+### 测试：48个不明确任务
+- **有代码（已知）**：39.6% (19/48)
+- **无代码（预测）**：> 45% ?
+
+如果无代码显著更好 → 证明这些任务不应该触发代码
+
+### 测试：全部134题
+- **有代码（已知）**：41% (55/134)
+- **无代码（预测）**：~48%
+
+如果无代码显著更好 → 证明应该完全禁用代码验证
+
+
+## 下一步
+
+请确认你想用哪个方案：
+
+**方案A（快速）**：
+- 我帮你创建 unclear_tasks_48.json
+- 临时修改配置
+- 立即可以测试
+- 10分钟实施
+
+**方案B（规范）**：
+- 我修改运行脚本添加参数
+- 以后可以方便地开关代码
+- 20分钟实施
+- 更灵活
+
+你想用哪个方案？
+"""
+
+print(__doc__)
