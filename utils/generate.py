@@ -258,6 +258,14 @@ def gen_charxiv(cfg, model ,is_custom=False):
 import sys
 # sys.path.insert(0,"/home/jncsnlp4/SSD2/ZJJ/VReST")
 from data.MathVista.evaluation.build_query import create_query_data
+
+
+def limit_mapping_records(records, max_samples=None):
+    if max_samples is None:
+        return records
+    return dict(list(records.items())[: int(max_samples)])
+
+
 def gen_mathvista(cfg, model, is_custom=False):
     data_cfg = cfg.data
     
@@ -273,6 +281,10 @@ def gen_mathvista(cfg, model, is_custom=False):
     print(f"Reading {input_file}...")
     with open(input_file) as f:
         data = json.load(f)
+    data = limit_mapping_records(
+        data,
+        getattr(data_cfg, "max_samples", None),
+    )
     
     # 是否进行问题重塑
     if cfg.prompt_method.is_rephrasing_question:
@@ -534,6 +546,11 @@ def gen_mathvision(cfg, model, is_custom = False):
                     
             else:
                 questions[line['id']] = line
+
+    questions = limit_mapping_records(
+        questions,
+        getattr(data_cfg, "max_samples", None),
+    )
     
     print(output_file)
     

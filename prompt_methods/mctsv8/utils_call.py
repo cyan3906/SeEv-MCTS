@@ -276,6 +276,23 @@ def extract_final_answer_word(response):
 _EXPLICIT_ANSWER_MARKER = re.compile(r"\banswer\s+is\b\s*[:：\-]?\s*", re.IGNORECASE)
 
 
+_CODE_EXECUTED_MARKER = re.compile(
+    r"^\s*\[PYTHON_EXECUTED\]\s*$", re.MULTILINE
+)
+
+
+def _extract_code_execution_answer(raw_response):
+    match = _CODE_EXECUTED_MARKER.search(raw_response)
+    if not match:
+        return ""
+    lines = [
+        line.strip()
+        for line in raw_response[match.end():].splitlines()
+        if line.strip()
+    ]
+    return lines[-1] if lines else ""
+
+
 def _clean_explicit_answer_segment(segment):
     """Return the answer immediately following an ``answer is`` marker."""
     segment = segment.strip()
@@ -288,6 +305,26 @@ def _clean_explicit_answer_segment(segment):
     return segment.strip(" \t\r\n.,;:：")
 
 
+def _extract_boxed_answers(raw_response):
+    """Extract balanced ``\\boxed{...}`` expressions, including nested braces."""
+    answers = []
+    for match in re.finditer(r"\\+boxed\s*\{", raw_response, re.IGNORECASE):
+        start = match.end()
+        depth = 1
+        index = start
+        while index < len(raw_response) and depth:
+            if raw_response[index] == "{":
+                depth += 1
+            elif raw_response[index] == "}":
+                depth -= 1
+            index += 1
+        if depth == 0:
+            answer = raw_response[start:index - 1].strip()
+            if answer:
+                answers.append(answer)
+    return answers
+
+
 def extract_explicit_answer(response):
     """Extract case-insensitive ``answer is`` clauses without guessing.
 
@@ -297,6 +334,39 @@ def extract_explicit_answer(response):
     raw_response = "" if response is None else str(response)
     markers = list(_EXPLICIT_ANSWER_MARKER.finditer(raw_response))
     if not markers:
+        code_answer = _extract_code_execution_answer(raw_response)
+        if code_answer:
+            return {
+                "raw_response": raw_response,
+                "extracted_answer": code_answer,
+                "answer_extract_status": "ok",
+                "matches": [code_answer],
+            }
+        boxed_answers = _extract_boxed_answers(raw_response)
+        if len(boxed_answers) == 1:
+            return {
+                "raw_response": raw_response,
+                "extracted_answer": boxed_answers[0],
+                "answer_extract_status": "ok",
+                "matches": boxed_answers,
+                "answer_source": "boxed",
+            }
+        if len(boxed_answers) > 1:
+            if len({answer.casefold() for answer in boxed_answers}) == 1:
+                return {
+                    "raw_response": raw_response,
+                    "extracted_answer": boxed_answers[-1],
+                    "answer_extract_status": "ok",
+                    "matches": boxed_answers,
+                    "answer_source": "boxed",
+                }
+            return {
+                "raw_response": raw_response,
+                "extracted_answer": None,
+                "answer_extract_status": "ambiguous_multiple_boxed",
+                "matches": boxed_answers,
+                "answer_source": "boxed",
+            }
         return {
             "raw_response": raw_response,
             "extracted_answer": None,

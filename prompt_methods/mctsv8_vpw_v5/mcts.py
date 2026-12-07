@@ -1,4 +1,6 @@
+import json
 import math
+from pathlib import Path
 
 from prompt_methods.mctsv8_vpw_v3.mcts import StandardUCTVPWMCTS
 
@@ -13,6 +15,52 @@ class AdaptiveGapVPWMCTS(StandardUCTVPWMCTS):
 
     def _ranking_score(self, node):
         return self.Q[node] / self.N[node] if self.N[node] else node.reward
+
+    def _node_snapshot(self, node, log_n):
+        snapshot = super()._node_snapshot(node, log_n)
+        snapshot["code_execution"] = getattr(node, "code_execution", None)
+        return snapshot
+
+    def _write_rollout_trace(self, path, decisions):
+        if not self.trace_jsonl_path or not self.trace_text_path:
+            return
+        record = {
+            "rollout": self.trace_rollout_count,
+            "path_node_ids": [self._node_id(node) for node in path],
+            "path": [
+                {
+                    "node_id": self._node_id(node),
+                    "depth": getattr(node, "depth", None),
+                    "generation_source": getattr(node, "generation_source", None),
+                    "sub_question": self._last(getattr(node, "sub_questions", [])),
+                    "sub_answer": self._last(getattr(node, "sub_answers", [])),
+                    "reward": getattr(node, "reward", None),
+                    "code_execution": getattr(node, "code_execution", None),
+                }
+                for node in path
+            ],
+            "decisions": decisions,
+            "post_backprop": [
+                self._post_backprop_snapshot(node) for node in path
+            ],
+        }
+        Path(self.trace_jsonl_path).parent.mkdir(parents=True, exist_ok=True)
+        with open(self.trace_jsonl_path, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+            handle.flush()
+        node_ids = record["path_node_ids"]
+        selected_steps = [
+            f"{decision['parent_node_id']} -> {decision['selected_node_id']}"
+            for decision in decisions
+        ]
+        with open(self.trace_text_path, "a", encoding="utf-8") as handle:
+            handle.write(f"rollout {self.trace_rollout_count}: {' -> '.join(node_ids)}\n")
+            for step, node in zip(selected_steps, record["path"][1:]):
+                handle.write(
+                    f"  {step} | source={node['generation_source']} "
+                    f"| question={node['sub_question']} | answer={node['sub_answer']}\n"
+                )
+            handle.flush()
 
     def _normal_gap(self, parent):
         normal = [

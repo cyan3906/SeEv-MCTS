@@ -145,6 +145,47 @@ def test_qwen25vl_get_response_uses_assistant_prefix_continuation(monkeypatch):
     assert model.get_token_usage()["by_call_type"]["response"] == 4
 
 
+def test_qwen25vl_get_response_honors_per_request_temperature(monkeypatch):
+    captured = {}
+
+    def fake_prepare(messages, processor, continue_final_message=False):
+        return {"prompt": "rendered", "multi_modal_data": {}}
+
+    class FakeLLM:
+        def generate(self, inputs, sampling_params):
+            captured["temperature"] = sampling_params.temperature
+            output = SimpleNamespace(text="answer", token_ids=[1])
+            return [
+                SimpleNamespace(
+                    outputs=[output],
+                    prompt_token_ids=[1],
+                    num_cached_tokens=0,
+                )
+            ]
+
+    monkeypatch.setattr(base_models, "prepare_inputs_for_vllm", fake_prepare)
+    monkeypatch.setattr("builtins.open", mock_open(read_data="-1"))
+
+    model = object.__new__(base_models.Qwen2_VL_Model)
+    model.llm_cfg = SimpleNamespace(
+        name="Qwen2.5-VL-7B-Instruct",
+        temperature=0.7,
+        max_output_len=64,
+        top_p=0.95,
+    )
+    model.processor = object()
+    model.llm = FakeLLM()
+    model.reset_token_usage()
+
+    response = model.get_response(
+        messages=[{"role": "user", "content": "question"}],
+        temperature=0.1,
+    )
+
+    assert response == {"response": ["answer"]}
+    assert captured["temperature"] == 0.1
+
+
 def test_qwen25vl_get_reward_batch_submits_all_prompts_once(monkeypatch):
     prepared_messages = []
 

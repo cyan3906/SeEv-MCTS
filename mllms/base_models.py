@@ -43,6 +43,8 @@ from prompt_methods.mctsv8_vpw_v3.chartqa_mcts import mcts_forward_vpw_v3
 from prompt_methods.mctsv8_vpw_v4.chartqa_mcts import mcts_forward_vpw_v4
 from prompt_methods.mctsv8_vpw_v4_1.chartqa_mcts import mcts_forward_vpw_v4_1
 from prompt_methods.mctsv8_vpw_v5.chartqa_mcts import mcts_forward_vpw_v5
+from prompt_methods.mctsv8_vpw_v5_1.chartqa_mcts import mcts_forward_vpw_v5_1
+from prompt_methods.mctsv8_vpw_v5_5.chartqa_mcts import mcts_forward_vpw_v5_5
 from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
     mcts_forward_vpw_rescoring,
 )
@@ -335,6 +337,7 @@ class Qwen25_Model():
         n=1,
         continue_final_message=False,
         stop_token=None,
+        temperature=None,
     ):
         if not messages_batch:
             return []
@@ -350,7 +353,7 @@ class Qwen25_Model():
             ]
 
         sampling_params = SamplingParams(
-            temperature=self.llm_cfg.temperature,
+            temperature=self.llm_cfg.temperature if temperature is None else temperature,
             top_p=self.llm_cfg.top_p,
             max_tokens=self.llm_cfg.max_output_len,
             stop_token_ids=[],
@@ -471,6 +474,7 @@ class Qwen25_Model():
         continue_final_message=False,
         top_logprobs=0,
         stop_token=None,
+        temperature=None,
         **kwargs,
     ):
 
@@ -547,6 +551,7 @@ class Qwen25_Model():
                     n=n,
                     continue_final_message=continue_final_message,
                     stop_token=stop_token,
+                    temperature=temperature,
                 )[0]
             }
             
@@ -1322,7 +1327,7 @@ class Qwen2_VL_Model():
         ]
 
     def get_response(self, messages=None, json_format: Optional[BaseModel] = None, n=1, continue_final_message=False, top_logprobs=0, stop_token=None,
-                     is_deduplicatev2 = False
+                     is_deduplicatev2=False, temperature=None
                      ):
         
         if is_deduplicatev2:
@@ -1337,7 +1342,11 @@ class Qwen2_VL_Model():
         
         else:
             sampling_params = SamplingParams(
-                temperature=self.llm_cfg.temperature,
+                temperature=(
+                    self.llm_cfg.temperature
+                    if temperature is None
+                    else temperature
+                ),
                 max_tokens=self.llm_cfg.max_output_len,
                 top_p=self.llm_cfg.top_p,
                 stop_token_ids=[],
@@ -1528,6 +1537,18 @@ class Model():
                     tree_save_path,
                     self.model,
                     self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v5_1":
+                return mcts_forward_vpw_v5_1(
+                    input_text, image_path, is_pkl, tree_save_path, self.model, self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v5_5":
+                return mcts_forward_vpw_v5_5(
+                    input_text, image_path, is_pkl, tree_save_path, self.model, self.cfg,
                     embedding_model=self.embedding_model,
                 )
 

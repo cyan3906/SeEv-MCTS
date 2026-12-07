@@ -28,3 +28,5 @@ mcts_rollouts: 8
 is_rephrasing_question: False
 data_id: -1
 file_introduction: "MCTSv8 VPW v5 with explicit A/B/C sub-question solver types"
+code_assist: true
+code_timeout_seconds: 8

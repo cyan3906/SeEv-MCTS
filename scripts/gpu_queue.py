@@ -518,9 +518,9 @@ def gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks(project_root=PROJE
 
 def mctsv8_vpw_v5_rollout2_tasks(project_root=PROJECT_ROOT):
     """Run the text-only Qwen2.5 v5 jobs after the active GPU1 queue."""
-    model_path = "/home/jncsnlp4/SSD2/model/Qwen2.5-1.5B-Instruct"
+    model_path = "/home/jncsnlp4/SSD2/model/Qwen2.5-7b-Instruct"
     model_overrides = (
-        "llm.name=Qwen2.5-1.5B-Instruct",
+        "llm.name=Qwen2.5-7B-Instruct",
         f"llm.path={model_path}",
         "llm.text_only=true",
     )
@@ -533,8 +533,8 @@ def mctsv8_vpw_v5_rollout2_tasks(project_root=PROJECT_ROOT):
             prompt_method="mctsv8_vpw_v5",
             input_override=f"data.input_file={project_root}/data/AIME2026/test_all.json",
             extra_overrides=model_overrides + rollout,
-            desc="aime2026_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
-            log_name="aime2026_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            desc="aime2026_qwen25_7b_mctsv8_vpw_v5_rollout2",
+            log_name="aime2026_qwen25_7b_mctsv8_vpw_v5_rollout2.log",
             llm_config="qwen25_7b",
             output_dir=str(output_root / "AIME2026"),
             require_empty_output_dir=True,
@@ -545,8 +545,8 @@ def mctsv8_vpw_v5_rollout2_tasks(project_root=PROJECT_ROOT):
             prompt_method="mctsv8_vpw_v5",
             input_override=f"data.input_file={project_root}/data/MATH/math500_level4.json",
             extra_overrides=model_overrides + rollout,
-            desc="math500_level4_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
-            log_name="math500_level4_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            desc="math500_level4_qwen25_7b_mctsv8_vpw_v5_rollout2",
+            log_name="math500_level4_qwen25_7b_mctsv8_vpw_v5_rollout2.log",
             llm_config="qwen25_7b",
             output_dir=str(output_root / "math500_level4"),
             require_empty_output_dir=True,
@@ -560,13 +560,250 @@ def mctsv8_vpw_v5_rollout2_tasks(project_root=PROJECT_ROOT):
                 f"{project_root}/data/GSM8KHARD/test_seed42_n300_correct50_incorrect50.json"
             ),
             extra_overrides=model_overrides + rollout,
-            desc="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_1_5b_mctsv8_vpw_v5_rollout2",
-            log_name="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_1_5b_mctsv8_vpw_v5_rollout2.log",
+            desc="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_7b_mctsv8_vpw_v5_rollout2",
+            log_name="gsm8khard_seed42_n300_correct50_incorrect50_qwen25_7b_mctsv8_vpw_v5_rollout2.log",
             llm_config="qwen25_7b",
             output_dir=str(output_root / "GSM8KHARD_seed42_n300_correct50_incorrect50"),
             require_empty_output_dir=True,
         ),
     ]
+
+
+def aime2026_mctsv8_vpw_v5_5_rollout6_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="aime2026_mctsv8_vpw_v5_5_rollout6",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override=(
+                f"data.input_file={project_root}/data/AIME2026/test_all.json"
+            ),
+            extra_overrides=("prompt_method.mcts_rollouts=6",),
+            desc="aime2026_qwen25_7b_mctsv8_vpw_v5_5_rollout6",
+            log_name="aime2026_qwen25_7b_mctsv8_vpw_v5_5_rollout6.log",
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_v5_5_rollout6"
+                / "AIME2026"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def gsm8khard_mctsv8_vpw_v5_5_rollout6_tasks(project_root=PROJECT_ROOT):
+    dataset = (
+        "/home/jncsnlp4/SSD2/ZJJ/rStar/data/GSM8KHARD/"
+        "test_seed42_n300.json"
+    )
+    return [
+        Task(
+            name="gsm8khard_mctsv8_vpw_v5_5_rollout6_seed42_n300",
+            data_config="math500",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=("prompt_method.mcts_rollouts=6",),
+            desc=(
+                "gsm8khard_seed42_n300_qwen25_7b_"
+                "mctsv8_vpw_v5_5_rollout6"
+            ),
+            log_name=(
+                "gsm8khard_seed42_n300_qwen25_7b_"
+                "mctsv8_vpw_v5_5_rollout6.log"
+            ),
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_vpw_v5_5_rollout6"
+                / "GSM8KHARD_seed42_n300"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def v55_qwen25vl_multimodal_smoke_tasks(project_root=PROJECT_ROOT):
+    output_root = (
+        project_root
+        / "newoutput"
+        / "mctsv8_vpw_v5_5_qwen25vl_rollout6_smoke"
+    )
+    common_overrides = (
+        "prompt_method.mcts_rollouts=6",
+        "+data.max_samples=1",
+    )
+    return [
+        Task(
+            name="mathvision_mctsv8_vpw_v5_5_qwen25vl_rollout6_smoke",
+            data_config="mathvision",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override="data.input_file=testmini.jsonl",
+            extra_overrides=common_overrides,
+            desc="mathvision_qwen25vl_mctsv8_vpw_v5_5_rollout6_smoke",
+            log_name=(
+                "mathvision_qwen25vl_mctsv8_vpw_v5_5_"
+                "rollout6_smoke.log"
+            ),
+            llm_config="qwen25vl_7b",
+            output_dir=str(output_root / "mathvision"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvista_mctsv8_vpw_v5_5_qwen25vl_rollout6_smoke",
+            data_config="mathvista",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override="data.input_file=testmini.json",
+            extra_overrides=common_overrides,
+            desc="mathvista_qwen25vl_mctsv8_vpw_v5_5_rollout6_smoke",
+            log_name=(
+                "mathvista_qwen25vl_mctsv8_vpw_v5_5_"
+                "rollout6_smoke.log"
+            ),
+            llm_config="qwen25vl_7b",
+            output_dir=str(output_root / "mathvista"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def v55_qwen25vl_multimodal_full_tasks(project_root=PROJECT_ROOT):
+    output_root = (
+        project_root / "newoutput" / "mctsv8_vpw_v5_5_qwen25vl_rollout6"
+    )
+    rollout = ("prompt_method.mcts_rollouts=6",)
+    return [
+        Task(
+            name="mathvision_mctsv8_vpw_v5_5_qwen25vl_rollout6",
+            data_config="mathvision",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override="data.input_file=testmini.jsonl",
+            extra_overrides=rollout,
+            desc="mathvision_qwen25vl_mctsv8_vpw_v5_5_rollout6",
+            log_name="mathvision_qwen25vl_mctsv8_vpw_v5_5_rollout6.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(output_root / "mathvision"),
+            require_empty_output_dir=True,
+        ),
+        Task(
+            name="mathvista_mctsv8_vpw_v5_5_qwen25vl_rollout6",
+            data_config="mathvista",
+            prompt_method="mctsv8_vpw_v5_5",
+            input_override="data.input_file=testmini.json",
+            extra_overrides=rollout,
+            desc="mathvista_qwen25vl_mctsv8_vpw_v5_5_rollout6",
+            log_name="mathvista_qwen25vl_mctsv8_vpw_v5_5_rollout6.log",
+            llm_config="qwen25vl_7b",
+            output_dir=str(output_root / "mathvista"),
+            require_empty_output_dir=True,
+        ),
+    ]
+
+
+def gpu0_mctsv8a_mathvision_then_v55_mathvista_tasks(
+    project_root=PROJECT_ROOT,
+):
+    mathvista = v55_qwen25vl_multimodal_full_tasks(project_root)[1]
+    mathvision = Task(
+        name="mathvision_mctsv8a_qwen25vl_rollout6",
+        data_config="mathvision",
+        prompt_method="mctsv8_a",
+        input_override="data.input_file=testmini.jsonl",
+        extra_overrides=("prompt_method.mcts_rollouts=6",),
+        desc="mathvision_qwen25vl_mctsv8a_rollout6",
+        log_name="mathvision_qwen25vl_mctsv8a_rollout6.log",
+        llm_config="qwen25vl_7b",
+        output_dir=str(
+            project_root
+            / "newoutput"
+            / "mctsv8_a_qwen25vl_rollout6"
+            / "mathvision"
+        ),
+        require_empty_output_dir=True,
+    )
+    return [mathvision, mathvista]
+
+
+def aime2026_mctsv8a_rollout6_tasks(project_root=PROJECT_ROOT):
+    return [
+        Task(
+            name="aime2026_mctsv8a_rollout6",
+            data_config="math500",
+            prompt_method="mctsv8_a",
+            input_override=(
+                f"data.input_file={project_root}/data/AIME2026/test_all.json"
+            ),
+            extra_overrides=("prompt_method.mcts_rollouts=6",),
+            desc="aime2026_qwen25_7b_mctsv8a_rollout6",
+            log_name="aime2026_qwen25_7b_mctsv8a_rollout6.log",
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_a_qwen25_rollout6"
+                / "AIME2026"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def gsm8khard_mctsv8a_rollout6_tasks(project_root=PROJECT_ROOT):
+    dataset = (
+        "/home/jncsnlp4/SSD2/ZJJ/rStar/data/GSM8KHARD/"
+        "test_seed42_n300.json"
+    )
+    return [
+        Task(
+            name="gsm8khard_mctsv8a_rollout6_seed42_n300",
+            data_config="math500",
+            prompt_method="mctsv8_a",
+            input_override=f"data.input_file={dataset}",
+            extra_overrides=("prompt_method.mcts_rollouts=6",),
+            desc="gsm8khard_seed42_n300_qwen25_7b_mctsv8a_rollout6",
+            log_name=(
+                "gsm8khard_seed42_n300_qwen25_7b_"
+                "mctsv8a_rollout6.log"
+            ),
+            llm_config="qwen25_7b",
+            output_dir=str(
+                project_root
+                / "newoutput"
+                / "mctsv8_a_qwen25_rollout6"
+                / "GSM8KHARD_seed42_n300"
+            ),
+            require_empty_output_dir=True,
+        )
+    ]
+
+
+def mctsv8_vpw_v5_rollout2_then_current_tasks(project_root=PROJECT_ROOT):
+    """Put v5 first, then resume the interrupted current queue."""
+    mathvision, pending_charxiv = mathvision_v41_then_charxiv_tasks(project_root)
+    mathvision = Task(**{**mathvision.__dict__, "require_empty_output_dir": False})
+    return mctsv8_vpw_v5_rollout2_tasks(project_root) + [mathvision, pending_charxiv]
+
+
+def mctsv8_vpw_v5_codeassist_rollout2_tasks(project_root=PROJECT_ROOT):
+    """Fresh AIME/Math500/GSM run after enabling A/B code execution."""
+    output_root = project_root / "newoutput" / "mctsv8_vpw_v5_codeassist_rollout2"
+    fresh = []
+    for task in mctsv8_vpw_v5_rollout2_tasks(project_root):
+        dataset_name = Path(task.output_dir).name
+        fresh.append(
+            Task(
+                **{
+                    **task.__dict__,
+                    "name": task.name.replace("_mctsv8_vpw_v5_", "_codeassist_mctsv8_vpw_v5_"),
+                    "desc": task.desc.replace("mctsv8_vpw_v5", "codeassist_mctsv8_vpw_v5"),
+                    "log_name": task.log_name.replace("mctsv8_vpw_v5", "codeassist_mctsv8_vpw_v5"),
+                    "output_dir": str(output_root / dataset_name),
+                }
+            )
+        )
+    return fresh
 
 
 def aime2026_baseline_then_v41_then_mathvision_tasks(project_root=PROJECT_ROOT):
@@ -1072,6 +1309,15 @@ def main():
             "mathvision_v41_then_charxiv",
             "gsm8khard_v41_correct50_incorrect50_then_mathvision",
             "mctsv8_vpw_v5_rollout2",
+            "mctsv8_vpw_v5_rollout2_then_current",
+            "mctsv8_vpw_v5_codeassist_rollout2",
+            "aime2026_mctsv8_vpw_v5_5_rollout6",
+            "gsm8khard_mctsv8_vpw_v5_5_rollout6",
+            "v55_qwen25vl_multimodal_smoke",
+            "v55_qwen25vl_multimodal_full",
+            "gpu0_mctsv8a_mathvision_then_v55_mathvista",
+            "aime2026_mctsv8a_rollout6",
+            "gsm8khard_mctsv8a_rollout6",
             "aime2026_baseline_then_v41_then_mathvision",
             "aime2025_baseline_then_vpw",
             "gsm8khard_rollout8_baseline_then_vpw",
@@ -1081,7 +1327,8 @@ def main():
             "math500_vpw_then_baseline",
             "math500_baseline_then_tot",
         ),
-        default="default",
+        action="append",
+        default=None,
     )
     args = parser.parse_args()
     task_sets = {
@@ -1113,6 +1360,27 @@ def main():
             gsm8khard_v41_correct50_incorrect50_then_mathvision_tasks
         ),
         "mctsv8_vpw_v5_rollout2": mctsv8_vpw_v5_rollout2_tasks,
+        "mctsv8_vpw_v5_rollout2_then_current": mctsv8_vpw_v5_rollout2_then_current_tasks,
+        "mctsv8_vpw_v5_codeassist_rollout2": mctsv8_vpw_v5_codeassist_rollout2_tasks,
+        "aime2026_mctsv8_vpw_v5_5_rollout6": (
+            aime2026_mctsv8_vpw_v5_5_rollout6_tasks
+        ),
+        "gsm8khard_mctsv8_vpw_v5_5_rollout6": (
+            gsm8khard_mctsv8_vpw_v5_5_rollout6_tasks
+        ),
+        "v55_qwen25vl_multimodal_smoke": (
+            v55_qwen25vl_multimodal_smoke_tasks
+        ),
+        "v55_qwen25vl_multimodal_full": (
+            v55_qwen25vl_multimodal_full_tasks
+        ),
+        "gpu0_mctsv8a_mathvision_then_v55_mathvista": (
+            gpu0_mctsv8a_mathvision_then_v55_mathvista_tasks
+        ),
+        "aime2026_mctsv8a_rollout6": aime2026_mctsv8a_rollout6_tasks,
+        "gsm8khard_mctsv8a_rollout6": (
+            gsm8khard_mctsv8a_rollout6_tasks
+        ),
         "aime2026_baseline_then_v41_then_mathvision": aime2026_baseline_then_v41_then_mathvision_tasks,
         "aime2025_baseline_then_vpw": aime2025_baseline_then_vpw_tasks,
         "gsm8khard_rollout8_baseline_then_vpw": (
@@ -1126,7 +1394,12 @@ def main():
         "math500_vpw_then_baseline": math500_vpw_then_baseline_tasks,
         "math500_baseline_then_tot": math500_baseline_then_tot_tasks,
     }
-    tasks = task_sets[args.task_set]()
+    selected_task_sets = args.task_set or ["default"]
+    tasks = [
+        task
+        for task_set_name in selected_task_sets
+        for task in task_sets[task_set_name]()
+    ]
     raise SystemExit(
         run_queue(
             poll_seconds=args.poll_seconds,

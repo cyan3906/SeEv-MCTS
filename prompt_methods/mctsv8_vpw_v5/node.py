@@ -31,7 +31,7 @@ class AdaptiveVPWReasoningNode(VPWReasoningNode):
         )
 
     def _build_child(self, candidate, reward, generation_source):
-        question, answer, solver_type = candidate
+        question, answer, solver_type, *metadata = candidate
         child = self._child_node(
             self.question,
             self.sub_questions + [question],
@@ -41,11 +41,17 @@ class AdaptiveVPWReasoningNode(VPWReasoningNode):
             generation_source=generation_source,
         )
         child.sub_question_types = self.sub_question_types + [solver_type]
+        child.code_execution = metadata[0] if metadata else {
+            "solver_type": solver_type,
+            "code_assist_attempted": False,
+            "code_execution": None,
+        }
         return child
 
     def __getstate__(self):
         state = super().__getstate__()
         state["sub_question_types"] = list(self.sub_question_types)
+        state["code_execution"] = getattr(self, "code_execution", None)
         for name, default in (
             ("v41_previous_normal_gap", None),
             ("v41_normal_gap", None),

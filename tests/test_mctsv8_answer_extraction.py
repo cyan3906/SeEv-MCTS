@@ -100,3 +100,33 @@ def test_vote_marks_parse_failed_when_every_candidate_is_excluded():
     assert result["valid_vote_count"] == 0
     assert result["excluded_vote_count"] == 2
     assert result["excluded_candidate_indices"] == [0, 1]
+
+
+
+def test_boxed_answer_is_extracted_when_explicit_marker_is_missing():
+    result = extract_explicit_answer(
+        r"Derivation complete. Therefore, \\boxed{\\frac{\\pi}{2}}."
+    )
+
+    assert result["answer_extract_status"] == "ok"
+    assert result["extracted_answer"] == r"\\frac{\\pi}{2}"
+    assert result["answer_source"] == "boxed"
+
+
+def test_conflicting_boxed_answers_are_ambiguous():
+    result = extract_explicit_answer(
+        r"One route gives \\boxed{7}, but the corrected route gives \\boxed{8}."
+    )
+
+    assert result["answer_extract_status"] == "ambiguous_multiple_boxed"
+    assert result["extracted_answer"] is None
+
+
+
+def test_repeated_identical_boxed_answers_remain_valid():
+    result = extract_explicit_answer(
+        r"First check: \\boxed{7}. Final check: \\boxed{7}."
+    )
+
+    assert result["answer_extract_status"] == "ok"
+    assert result["extracted_answer"] == "7"

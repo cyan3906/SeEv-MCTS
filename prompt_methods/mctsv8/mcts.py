@@ -1,7 +1,9 @@
 import math
 import random
+import json
 from collections import defaultdict
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Optional
 
 from .color_print import printred, printgreen, printblue, printcyan, printpurple, printyellow
@@ -42,6 +44,153 @@ class MCTS:
         self.prior = prior # 是否使用已存在的路径 节约时间
         self.aggr_reward = aggr_reward
         self.aggr_child = aggr_child
+        self.trace_jsonl_path = None
+        self.trace_text_path = None
+        self.trace_rollout_count = 0
+        self._trace_node_ids = {}
+
+    def configure_trace(self, jsonl_path, text_path, reset=False):
+        self.trace_jsonl_path = str(jsonl_path)
+        self.trace_text_path = str(text_path)
+        for path in (Path(self.trace_jsonl_path), Path(self.trace_text_path)):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if reset:
+                path.write_text("", encoding="utf-8")
+        if reset:
+            self.trace_rollout_count = 0
+            self._trace_node_ids = {}
+
+    def _trace_enabled(self):
+        return bool(self.trace_jsonl_path and self.trace_text_path)
+
+    def _node_id(self, node):
+        if node not in self._trace_node_ids:
+            self._trace_node_ids[node] = (
+                "0"
+                if not self._trace_node_ids
+                else f"orphan-{len(self._trace_node_ids)}"
+            )
+        return self._trace_node_ids[node]
+
+    def _assign_child_ids(self, parent):
+        parent_id = self._node_id(parent)
+        for index, child in enumerate(self.children.get(parent, [])):
+            self._trace_node_ids.setdefault(child, f"{parent_id}.{index}")
+
+    @staticmethod
+    def _last(items):
+        return items[-1] if items else None
+
+    def _node_snapshot(self, node, log_n):
+        visits = self.N[node]
+        mean = self.Q[node] / visits if visits else None
+        if visits:
+            exploration = self.w_exp * math.sqrt(
+                max(0.0, log_n) / visits
+            )
+            uct = mean + exploration
+        else:
+            exploration = None
+            uct = "inf"
+        return {
+            "node_id": self._node_id(node),
+            "depth": getattr(node, "depth", None),
+            "generation_source": getattr(node, "generation_source", None),
+            "sub_question": self._last(getattr(node, "sub_questions", [])),
+            "sub_answer": self._last(getattr(node, "sub_answers", [])),
+            "original_reward": getattr(node, "reward", None),
+            "q": self.Q[node],
+            "n": visits,
+            "mean": mean,
+            "exploration": exploration,
+            "uct": uct,
+        }
+
+    def _trace_decisions(self, path):
+        decisions = []
+        self._node_id(path[0])
+        for parent, selected in zip(path, path[1:]):
+            self._assign_child_ids(parent)
+            log_n = math.log(self.N[parent]) if self.N[parent] else 0.0
+            decisions.append(
+                {
+                    "parent_node_id": self._node_id(parent),
+                    "parent_q": self.Q[parent],
+                    "parent_n": self.N[parent],
+                    "parent_mean": (
+                        self.Q[parent] / self.N[parent]
+                        if self.N[parent]
+                        else None
+                    ),
+                    "log_parent_n": log_n,
+                    "candidates": [
+                        self._node_snapshot(child, log_n)
+                        for child in self.children.get(parent, [])
+                    ],
+                    "selected_node_id": self._node_id(selected),
+                }
+            )
+        return decisions
+
+    def _post_backprop_snapshot(self, node):
+        visits = self.N[node]
+        return {
+            "node_id": self._node_id(node),
+            "q": self.Q[node],
+            "n": visits,
+            "mean": self.Q[node] / visits if visits else None,
+        }
+
+    def _write_rollout_trace(self, path, decisions):
+        record = {
+            "rollout": self.trace_rollout_count,
+            "path_node_ids": [self._node_id(node) for node in path],
+            "path": [
+                {
+                    "node_id": self._node_id(node),
+                    "depth": getattr(node, "depth", None),
+                    "generation_source": getattr(
+                        node, "generation_source", None
+                    ),
+                    "sub_question": self._last(
+                        getattr(node, "sub_questions", [])
+                    ),
+                    "sub_answer": self._last(
+                        getattr(node, "sub_answers", [])
+                    ),
+                    "reward": getattr(node, "reward", None),
+                }
+                for node in path
+            ],
+            "decisions": decisions,
+            "post_backprop": [
+                self._post_backprop_snapshot(node) for node in path
+            ],
+        }
+        with open(self.trace_jsonl_path, "a", encoding="utf-8") as handle:
+            handle.write(
+                json.dumps(record, ensure_ascii=False, allow_nan=False)
+            )
+            handle.write("\n")
+            handle.flush()
+
+        selected_steps = [
+            f"{decision['parent_node_id']} -> "
+            f"{decision['selected_node_id']}"
+            for decision in decisions
+        ]
+        with open(self.trace_text_path, "a", encoding="utf-8") as handle:
+            handle.write(
+                f"rollout {self.trace_rollout_count}: "
+                f"{' -> '.join(record['path_node_ids'])}\n"
+            )
+            for step, node in zip(selected_steps, record["path"][1:]):
+                handle.write(
+                    f"  {step} | source={node['generation_source']} "
+                    f"| question={node['sub_question']} "
+                    f"| answer={node['sub_answer']}\n"
+                )
+            handle.flush()
 
     def rollout(self, node: MCTSNode):
         if self.prior:
@@ -50,7 +199,11 @@ class MCTS:
             path = self._select(node)
             self._expand(path[-1])
             self._simulate(path)
+        decisions = self._trace_decisions(path) if self._trace_enabled() else []
         self._back_propagate(path)
+        if self._trace_enabled():
+            self.trace_rollout_count += 1
+            self._write_rollout_trace(path, decisions)
 
     def _select_prior(self, node: MCTSNode):
         path = [node]

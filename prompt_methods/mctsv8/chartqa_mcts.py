@@ -254,6 +254,19 @@ def _best_pruned_fallback(root, mcts):
     return best
 
 
+def _configure_rollout_trace(mcts, cfg, tree_save_path):
+    if not getattr(cfg.prompt_method, "save_rollout_trace", False):
+        return
+    if not tree_save_path:
+        return
+    stem = os.path.splitext(str(tree_save_path))[0]
+    mcts.configure_trace(
+        f"{stem}.trace.jsonl",
+        f"{stem}.trace.txt",
+        reset=True,
+    )
+
+
 def mcts_forward_v8(query, img_path, is_pkl, tree_save_path, model, cfg=None, embedding_model=None):
     
     
@@ -289,6 +302,7 @@ def mcts_forward_v8(query, img_path, is_pkl, tree_save_path, model, cfg=None, em
         image_url = img_path # 直接用路径
         
         root = ReasoningMCTSNode(question = query, sub_questions=[], sub_answers=[], depth=1, cfg=cfg, model=model, embedding_model=embedding_model, image_url=image_url) # 加入step by step action
+        _configure_rollout_trace(mcts, cfg, tree_save_path)
         
         print("MCTS初始化完毕")
         for _ in trange(cfg.prompt_method.mcts_rollouts,desc="MCTS rollouts"):

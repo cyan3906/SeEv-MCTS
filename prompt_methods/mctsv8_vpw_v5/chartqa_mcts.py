@@ -4,6 +4,7 @@ import pickle
 from tqdm import trange
 
 from prompt_methods.mctsv8.chartqa_mcts import select_explicit_answer_vote
+from prompt_methods.mctsv8.utils_call import default_call, generate_message
 from prompt_methods.mctsv8_vpw import chartqa_mcts as _base
 from .generation import (
     generate_diverse_candidates,
@@ -38,6 +39,54 @@ def _tree_audit_v41(root, mcts):
         )
         stack.extend(mcts.children.get(node, []))
     return audit
+
+
+def _terminal_fallback(query, root, mcts, model, cfg, image_url):
+    """Turn the deepest searched leaf into a final-answer node when needed."""
+    leaves = []
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        children = mcts.children.get(node, [])
+        if not children:
+            leaves.append(node)
+        else:
+            stack.extend(children)
+    if not leaves:
+        return []
+    leaf = max(leaves, key=lambda node: (getattr(node, "depth", 0), getattr(node, "reward", 0.0)))
+    history = "\n".join(
+        f"Step {i}: {q}\nAnswer: {a}"
+        for i, (q, a) in enumerate(zip(leaf.sub_questions, leaf.sub_answers), 1)
+    )
+    prompt = (
+        "The search reached a leaf before producing a final marker. Solve the original "
+        "problem now using the verified history. Return the final answer and reasoning; "
+        "do not generate another sub-question.\n\nOriginal problem:\n"
+        f"{query}\n\nVerified history:\n{history}"
+    )
+    messages = generate_message(cfg, prompt, image_url, text_only=True, step=0)
+    if not messages:
+        return []
+    responses = default_call(cfg, messages, model, [], "terminal fallback", n=1)
+    if not responses or not responses[0].strip():
+        return []
+    terminal_q = f"Now we can answer the question: {query}"
+    terminal = leaf._child_node(
+        leaf.question,
+        leaf.sub_questions + [terminal_q],
+        leaf.sub_answers + [responses[0].strip()],
+        0.0,
+        0.0,
+        generation_source="terminal_fallback",
+    )
+    terminal.code_execution = {
+        "solver_type": "fallback",
+        "code_assist_attempted": False,
+        "code_execution": None,
+    }
+    mcts.children.setdefault(leaf, []).append(terminal)
+    return [(terminal, 0.0)]
 
 
 def mcts_forward_vpw_v5(
@@ -80,6 +129,8 @@ def mcts_forward_vpw_v5(
                 mcts.rollout(root)
 
         terminal_nodes = mcts.max_vote_terminal(root)
+        if not terminal_nodes and not is_pkl:
+            terminal_nodes = _terminal_fallback(query, root, mcts, model, cfg, img_path)
         if not terminal_nodes:
             raise RuntimeError("VPW v5 MCTS produced no terminal answer")
         final_answers = [node.sub_answers[-1] for node, _ in terminal_nodes]

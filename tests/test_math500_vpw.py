@@ -45,6 +45,18 @@ def test_load_math500_records_uses_problem_ids_and_honors_limit(tmp_path):
     assert list(one_record) == ["first"]
 
 
+def test_limit_mapping_records_supports_multimodal_smoke_selection():
+    records = {
+        "first": {"image": "first.png"},
+        "second": {"image": "second.png"},
+    }
+
+    assert generate_module.limit_mapping_records(records) == records
+    assert generate_module.limit_mapping_records(records, max_samples=1) == {
+        "first": {"image": "first.png"}
+    }
+
+
 def test_gen_math500_persists_result_and_removes_pickle_objects(tmp_path):
     dataset = tmp_path / "math500.json"
     _write_dataset(dataset)

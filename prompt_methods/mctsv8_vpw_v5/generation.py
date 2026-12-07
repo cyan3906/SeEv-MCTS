@@ -1,5 +1,7 @@
 """V5 candidate generation with explicit A/B/C solver-type tags."""
 
+import re
+
 from prompt_methods.mctsv8_vpw.generation import (
     _format_candidates,
     _format_history,
@@ -13,7 +15,8 @@ from prompt_methods.mctsv8.prompts import (
     question_prefix,
     subquestion_prefix,
 )
-from .prompts import V5_DIVERSITY_PROMPT, V5_DIVERSITY_ROLES
+from .prompts import V5_DIVERSITY_PROMPT, V5_DIVERSITY_ROLES, V5_PLAN_PROMPT
+from .code_exec import CODE_ASSIST_PROMPT, execute_code_response
 
 
 def _fallback_type(question):
@@ -26,27 +29,58 @@ def _fallback_type(question):
 
 
 def _parse_candidate_response(response, depth):
-    marker = f"Sub-question {depth}:"
-    answer_marker = f"Answer {depth}:"
-    start = response.rfind(marker)
-    if start < 0:
+    marker_re = re.compile(
+        rf"Sub-question\s*{depth}\s*(?:\[\s*Type\s*([ABC])\s*\])?\s*:\s*",
+        re.I,
+    )
+    matches = list(marker_re.finditer(response or ""))
+    if not matches:
         return "", "", ""
-    answer_start = response.find(answer_marker, start)
-    if answer_start < 0:
+    marker = matches[-1]
+    answer_re = re.compile(rf"Answer\s*{depth}\s*:\s*", re.I)
+    answer_match = answer_re.search(response, marker.end())
+    if answer_match is None:
         return "", "", ""
-    question = response[start + len(marker):answer_start].strip()
-    answer = response[answer_start + len(answer_marker):].strip()
-    solver_type = ""
-    if question.startswith("[Type ") and "]" in question:
-        prefix, question = question.split("]", 1)
-        solver_type = prefix.replace("[Type ", "").strip().upper()
+    question = response[marker.end():answer_match.start()].strip()
+    answer = response[answer_match.end():].strip()
+    solver_type = (marker.group(1) or "").upper()
+    tag = re.match(r"^\[\s*Type\s*([ABC])\s*\]\s*", question, re.I)
+    if tag:
+        solver_type = tag.group(1).upper()
+        question = question[tag.end():].strip()
     if solver_type not in {"A", "B", "C"}:
         solver_type = _fallback_type(question)
     return question.strip(), answer, solver_type
 
 
+def _code_assist_candidate(cfg, image_url, model, question, answer, solver_type):
+    """Try executable solving for A/B; return the original answer on fallback."""
+    metadata = {
+        "solver_type": solver_type,
+        "code_assist_attempted": False,
+        "code_execution": None,
+    }
+    if solver_type not in {"A", "B"} or not getattr(cfg.prompt_method, "code_assist", True):
+        return answer, metadata
+    metadata["code_assist_attempted"] = True
+    prompt = CODE_ASSIST_PROMPT.format(question=question, answer=answer)
+    messages = generate_message(cfg, prompt, image_url, text_only=True, step=0)
+    if not messages:
+        metadata["code_execution"] = {"success": False, "error": "message construction failed"}
+        return answer, metadata
+    responses = default_call(cfg, messages, model, [], "code assist", n=1)
+    raw = responses[0] if responses else ""
+    execution = execute_code_response(raw, getattr(cfg.prompt_method, "code_timeout_seconds", 8.0))
+    execution["model_response"] = raw[-4000:]
+    metadata["code_execution"] = execution
+    if execution.get("success"):
+        enriched = "[PYTHON_EXECUTED]\n" + execution["final_answer"]
+        return enriched, metadata
+    return answer, metadata
+
+
 def generate_normal_candidates(cfg, image_url, model, question, sub_questions, sub_answers, depth, width):
-    user_prompt = plan_prompt + question_prefix.format(question=question)
+    user_prompt = V5_PLAN_PROMPT.format(depth=depth) + "\n" + question_prefix.format(question=question)
     assistant_prompt = ""
     for index, sub_question in enumerate(sub_questions, start=1):
         assistant_prompt += f"{subquestion_prefix.format(step=index, subquestion=sub_question)}\n"
@@ -61,10 +95,35 @@ def generate_normal_candidates(cfg, image_url, model, question, sub_questions, s
     messages[-1]["content"] = messages[-1]["content"] + type_instruction
     responses = default_call(cfg, messages, model, "", "decompose question", n=width, continue_final_message=True, stop_token=stop_token)
     candidates = []
-    for response in responses:
-        q, a, t = _parse_candidate_response(assistant_prompt + response, depth)
-        if q and a:
-            candidates.append((q, a, t))
+
+    def parse_responses(raw_responses):
+        parsed = []
+        for response in raw_responses or []:
+            q, a, t = _parse_candidate_response(assistant_prompt + response, depth)
+            if q and a:
+                a, metadata = _code_assist_candidate(cfg, image_url, model, q, a, t)
+                parsed.append((q, a, t, metadata))
+        return parsed
+
+    candidates = parse_responses(responses)
+    if not candidates:
+        repair = (
+            "FORMAT REPAIR: Your previous output was not parseable. "
+            f"Output exactly one pair: Sub-question {depth}: [Type A/B/C] ... "
+            f"then Answer {depth}: ... . Do not add any other text."
+        )
+        repair_messages = generate_message(
+            cfg, user_prompt + "\n" + repair, image_url,
+            assistant_prompt=assistant_prompt, step=depth,
+        )
+        if not repair_messages:
+            return candidates
+        repair_messages[-1]["content"] = repair_messages[-1]["content"] + "\n" + repair
+        repaired = default_call(
+            cfg, repair_messages, model, [], "decompose question format repair",
+            n=width, continue_final_message=True, stop_token=stop_token,
+        )
+        candidates = parse_responses(repaired)
     return candidates
 
 
@@ -78,7 +137,8 @@ def generate_diverse_candidates(cfg, image_url, model, question, sub_questions, 
         if responses:
             q, a, t = _parse_candidate_response(responses[0], depth)
             if q and a:
-                result.append((q, a, t))
+                a, metadata = _code_assist_candidate(cfg, image_url, model, q, a, t)
+                result.append((q, a, t, metadata))
     return result
 
 
