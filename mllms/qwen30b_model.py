@@ -27,7 +27,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-_YES_NO = re.compile(r"^[\W_]*(yes|no)\b", re.IGNORECASE)
+_YES_NO = re.compile(r"\b(yes|no)\b", re.IGNORECASE)  # Match first yes/no word anywhere in response
 _NON_RETRYABLE = (400, 401, 403, 404, 422)
 
 # Qwen30B often uses LaTeX \boxed{} format, convert to standard format
@@ -347,7 +347,7 @@ class Qwen30B_Model:
                 )
             yes = no = 0
             for text in valid:
-                match = _YES_NO.match(text)
+                match = _YES_NO.search(text)  # search() finds first occurrence anywhere in text
                 if match is None:
                     with self._lock:
                         self.stats["unparsed_rewards"] += 1

@@ -1,0 +1,52 @@
+name: mctsv8_vpw_v5_6
+
+is_kv_cache: True
+is_p3: False
+is_p3pro: False
+use_p3pro_for_low_answer: False
+p3pro_question_threshold: 0.8
+p3pro_answer_threshold: 0.8
+prune_low_reward_nodes: False
+prune_reward_threshold: 0.8
+is_deduplicate: False
+is_deduplicatev2: False
+deduplicate_multiple: 7
+shallow_progress_threshold: 0.375
+deep_progress_threshold: 0.75
+reserve_activation_threshold: 0.8
+normal_tree_width: 2
+reserve_tree_width: 1
+deep_tree_width: 2
+diversity_gap_threshold: 0.10
+diversity_gap_improvement_threshold: 0.02
+diversity_score_threshold: 0.55
+candidate_gen_retries: 2
+attempt_num: 3
+decompose_question_num: 8
+return_num: 10
+tree_width: 5
+reward_prompt_batch_size: 32
+mcts_rollouts: 6
+is_rephrasing_question: False
+data_id: -1
+file_introduction: "MCTSv8 VPW v5.6: v5.5 with strengthened boost (1.10x, up from 1.02x), stricter code filtering (0.6, up from 0.4), and sqrt-compressed gap to prevent over-exploration"
+
+# Python-solved sub-answers (prompt_methods/mctsv8_vpw_v5_code/code_exec.py)
+code_exec_enabled: True
+code_exec_types: [A, B]
+code_exec_max_retries: 3
+code_exec_timeout: 20
+code_exec_workers: 8
+
+# v5.2 Quality-Guided Search Parameters (inherited)
+quality_guided_search: True
+exploration_constant: 1.414
+gap_high_threshold: 0.15
+gap_low_threshold: 0.05
+quality_alpha: 2.0
+use_continuous_weight: True
+
+# v5.6 New Parameters: Strengthened boost and stricter filtering with sqrt gap compression
+verified_boost_multiplier: 1.10      # Up from 1.02 in v5.5 (stronger verification reward)
+code_quality_threshold: 0.6          # Up from 0.4 in v5.5 (stricter code filtering)
+# Note: gap calculation uses sqrt compression (gap = sqrt(top1 - top2)) to prevent over-exploration

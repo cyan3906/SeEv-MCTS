@@ -1,0 +1,323 @@
+{
+    "test_incremental_rollout": {
+        "id": "test_incremental_rollout",
+        "problem": "If a rectangle has a length of 8 cm and a width of 5 cm, what is its area in square centimeters?",
+        "answer": "40",
+        "level": "Level 1",
+        "type": "Geometry",
+        "query": "If a rectangle has a length of 8 cm and a width of 5 cm, what is its area in square centimeters?",
+        "decision": {
+            "memory": {
+                "max_vote_terminal": {
+                    "sub_questions": [
+                        "Now we can answer the question: What is the area of the rectangle?",
+                        "Now we can answer the question: What is the area of the rectangle?",
+                        "Now we can answer the question: What is the area of the rectangle?",
+                        "Now we can answer the question: What is the area of the rectangle?",
+                        "Now we can answer the question: What is the area of the rectangle in square centimeters?"
+                    ],
+                    "sub_answers": [
+                        "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+                        "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+                        "The area of the rectangle is calculated as 8 cm × 5 cm = 40 cm². The answer is 40.",
+                        "The area of the rectangle is calculated as length multiplied by width, which is 8 cm × 5 cm = 40 cm². The answer is 40.",
+                        "The area of the rectangle is 8 cm × 5 cm = 40 cm². The answer is 40."
+                    ],
+                    "answer_extractions": [
+                        {
+                            "raw_response": "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+                            "extracted_answer": "40",
+                            "answer_extract_status": "ok",
+                            "matches": [
+                                "40"
+                            ]
+                        },
+                        {
+                            "raw_response": "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+                            "extracted_answer": "40",
+                            "answer_extract_status": "ok",
+                            "matches": [
+                                "40"
+                            ]
+                        },
+                        {
+                            "raw_response": "The area of the rectangle is calculated as 8 cm × 5 cm = 40 cm². The answer is 40.",
+                            "extracted_answer": "40",
+                            "answer_extract_status": "ok",
+                            "matches": [
+                                "40"
+                            ]
+                        },
+                        {
+                            "raw_response": "The area of the rectangle is calculated as length multiplied by width, which is 8 cm × 5 cm = 40 cm². The answer is 40.",
+                            "extracted_answer": "40",
+                            "answer_extract_status": "ok",
+                            "matches": [
+                                "40"
+                            ]
+                        },
+                        {
+                            "raw_response": "The area of the rectangle is 8 cm × 5 cm = 40 cm². The answer is 40.",
+                            "extracted_answer": "40",
+                            "answer_extract_status": "ok",
+                            "matches": [
+                                "40"
+                            ]
+                        }
+                    ],
+                    "valid_vote_count": 5,
+                    "excluded_vote_count": 0,
+                    "excluded_candidate_indices": []
+                },
+                "vpw_v5_tree_audit": [
+                    {
+                        "depth": 1,
+                        "generation_source": "normal",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": 0.0,
+                        "gap_delta": 0.0,
+                        "diversity_forced": true,
+                        "forced_selection_count": 2,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 1,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 2,
+                        "generation_source": "divgen",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": 0.0,
+                        "gap_delta": 0.0,
+                        "diversity_forced": true,
+                        "forced_selection_count": 1,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 1,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 3,
+                        "generation_source": "divgen",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 1
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 5,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 3,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 3,
+                        "generation_source": "normal",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 1
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 2,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 2,
+                        "generation_source": "normal",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 1
+                    },
+                    {
+                        "depth": 3,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 3,
+                        "generation_source": "normal",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 1,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 1
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 4,
+                        "generation_source": "normal",
+                        "normal_gap": 0.0,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 5,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    },
+                    {
+                        "depth": 5,
+                        "generation_source": "normal",
+                        "normal_gap": null,
+                        "previous_normal_gap": null,
+                        "gap_delta": null,
+                        "diversity_forced": false,
+                        "forced_selection_count": 0,
+                        "reserve_generated_count": 0,
+                        "reserve_opened_count": 0,
+                        "reserve_remaining_count": 0
+                    }
+                ]
+            },
+            "response": "40",
+            "raw_response": "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+            "answer_extract_status": "ok"
+        },
+        "response": "40",
+        "raw_response": "The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.",
+        "answer_extract_status": "ok",
+        "time": 53.692641735076904,
+        "token_usage": {
+            "requests": 213,
+            "failed": 0,
+            "retries": 0,
+            "prompt_tokens": 101011,
+            "completion_tokens": 3389,
+            "by_kind": {
+                "generation": {
+                    "requests": 13,
+                    "failed": 0,
+                    "retries": 0,
+                    "prompt_tokens": 7021,
+                    "completion_tokens": 1571
+                },
+                "reward": {
+                    "requests": 200,
+                    "failed": 0,
+                    "retries": 0,
+                    "prompt_tokens": 93990,
+                    "completion_tokens": 1818
+                }
+            }
+        }
+    }
+}

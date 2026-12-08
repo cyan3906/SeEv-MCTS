@@ -58,22 +58,27 @@ def main(cfg):
     output_dir = HydraConfig.get().runtime.output_dir
     # 添加新的键
     cfg.output_dir = output_dir
-    
+
     # # 写入一些运行中记录的PK信息
     # PK_logger = get_logger("PK",os.path.join(output_dir,cfg.desc))
-    
-    extract_result_dir = os.path.join(output_dir, f"ext_llm={cfg.ext_llm.name}")
-    extract_result_dir = os.path.join(extract_result_dir, f"method={cfg.extract_method}")
+
+    # 🔥 v5.6: 使用扁平目录结构（参考 v5.5）
+    # extract_result_dir 直接使用 output_dir，不创建嵌套子目录
+    extract_result_dir = output_dir
+
+    # 注释掉原来的嵌套目录结构
+    # extract_result_dir = os.path.join(output_dir, f"ext_llm={cfg.ext_llm.name}")
+    # extract_result_dir = os.path.join(extract_result_dir, f"method={cfg.extract_method}")
+    # # extract_result_dir = os.path.join(extract_result_dir, f"reward_method={cfg.reward_method}")
+    # printgreen(extract_result_dir)
+    #
+    # if hasattr(cfg, "extract_field"): # 是否有这样的属性
+    #     extract_result_dir = os.path.join(extract_result_dir, f"field={cfg.extract_field}")
+    # extract_result_dir = os.path.join(extract_result_dir, f"n={cfg.ext_llm.n}")
     # extract_result_dir = os.path.join(extract_result_dir, f"reward_method={cfg.reward_method}")
-    printgreen(extract_result_dir)
-    
-    if hasattr(cfg, "extract_field"): # 是否有这样的属性
-        extract_result_dir = os.path.join(extract_result_dir, f"field={cfg.extract_field}")
-    extract_result_dir = os.path.join(extract_result_dir, f"n={cfg.ext_llm.n}")
-    extract_result_dir = os.path.join(extract_result_dir, f"reward_method={cfg.reward_method}")
-    # extract_result_dir = os.path.join(extract_result_dir, f"rollout={cfg.prompt_method.rollout_num}")
-    printblue(f"{extract_result_dir}")
-    
+    # # extract_result_dir = os.path.join(extract_result_dir, f"rollout={cfg.prompt_method.rollout_num}")
+    # printblue(f"{extract_result_dir}")
+
     cfg.extract_result_dir = extract_result_dir
     Path(output_dir, "config.yaml").write_text(
         OmegaConf.to_yaml(cfg, resolve=True), encoding="utf-8"

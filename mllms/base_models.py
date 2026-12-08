@@ -83,6 +83,8 @@ from prompt_methods.mctsv8_vpw_rescoring.chartqa_mcts import (
 from prompt_methods.mctsv8_vpw_rescoring_v2.chartqa_mcts import (
     mcts_forward_vpw_rescoring_v2,
 )
+# v5 series imports
+from prompt_methods.mctsv8_vpw_v5_5.chartqa_mcts import mcts_forward_vpw_v5_5
 # from prompt_methods.mctsv8v2.chartqa_mcts import mcts_forward_v8v2
 # from prompt_methods.mctsv8v3.chartqa_mcts import mcts_forward_v8v3
 
@@ -1513,6 +1515,18 @@ class Model():
 
             elif self.prompt_cfg.name == "mctsv8_vpw_v3":
                 return mcts_forward_vpw_v3(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif "v5_5" in self.prompt_cfg.name or self.prompt_cfg.name.startswith("mctsv8_vpw_v5"):
+                # Support both mctsv8_vpw_v5_5 and mctsv8_vpw_v5_5_qwen30b
+                return mcts_forward_vpw_v5_5(
                     input_text,
                     image_path,
                     is_pkl,

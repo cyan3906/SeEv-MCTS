@@ -1,0 +1,50 @@
+{
+    "total": {
+        "requests": 213,
+        "failed": 0,
+        "retries": 0,
+        "prompt_tokens": 101011,
+        "completion_tokens": 3389,
+        "by_kind": {
+            "generation": {
+                "requests": 13,
+                "failed": 0,
+                "retries": 0,
+                "prompt_tokens": 7021,
+                "completion_tokens": 1571
+            },
+            "reward": {
+                "requests": 200,
+                "failed": 0,
+                "retries": 0,
+                "prompt_tokens": 93990,
+                "completion_tokens": 1818
+            }
+        }
+    },
+    "per_problem": {
+        "test_incremental_rollout": {
+            "requests": 213,
+            "failed": 0,
+            "retries": 0,
+            "prompt_tokens": 101011,
+            "completion_tokens": 3389,
+            "by_kind": {
+                "generation": {
+                    "requests": 13,
+                    "failed": 0,
+                    "retries": 0,
+                    "prompt_tokens": 7021,
+                    "completion_tokens": 1571
+                },
+                "reward": {
+                    "requests": 200,
+                    "failed": 0,
+                    "retries": 0,
+                    "prompt_tokens": 93990,
+                    "completion_tokens": 1818
+                }
+            }
+        }
+    }
+}

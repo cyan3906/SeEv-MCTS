@@ -1,0 +1,24 @@
+rollout 1: 0 -> 0.0 -> 0.0.0 -> 0.0.0.0 -> 0.0.0.0.0
+  0 -> 0.0 | source=normal | question=What is the formula for the area of a rectangle? | answer=The formula for the area of a rectangle is length multiplied by width. The answer is length × width.  
+
+[Type A]
+  0.0 -> 0.0.0 | source=normal | question=What is the length of the rectangle? | answer=The length of the rectangle is 8 cm. The answer is 8 cm.  
+
+[Type A]
+  0.0.0 -> 0.0.0.0 | source=normal | question=What is the width of the rectangle? | answer=The width of the rectangle is 5 cm. The answer is 5 cm.  
+
+[Type A]
+  0.0.0.0 -> 0.0.0.0.0 | source=normal | question=Now we can answer the question: What is the area of the rectangle? | answer=The area of the rectangle is 8 cm × 5 cm = 40 square centimeters. The answer is 40.
+rollout 2: 0 -> 0.2 -> 0.2.0 -> 0.2.0.0
+  0 -> 0.2 | source=divgen | question=What is the area of the rectangle if the length is represented as 8 cm and the width as 5 cm using algebraic notation? | answer=The area of the rectangle is calculated as 8 cm × 5 cm, which equals 40 cm². The answer is 40.
+  0.2 -> 0.2.0 | source=normal | question=What is the length of the rectangle? | answer=The length of the rectangle is 8 cm. The answer is 8 cm.
+
+[Type A]
+  0.2.0 -> 0.2.0.0 | source=normal | question=Now we can answer the question: What is the area of the rectangle? | answer=The area of the rectangle is calculated as 8 cm × 5 cm = 40 cm². The answer is 40.
+rollout 3: 0 -> 0.2 -> 0.2.2 -> 0.2.2.0 -> 0.2.2.0.0
+  0 -> 0.2 | source=divgen | question=What is the area of the rectangle if the length is represented as 8 cm and the width as 5 cm using algebraic notation? | answer=The area of the rectangle is calculated as 8 cm × 5 cm, which equals 40 cm². The answer is 40.
+  0.2 -> 0.2.2 | source=divgen | question=What is the area of the rectangle if the length is represented as $ l $ and the width as $ w $, and $ l = 8 $ cm, $ w = 5 $ cm? | answer=The area of the rectangle is calculated as $ l \times w = 8 \, \text{cm} \times 5 \, \text{cm} = 40 \, \text{cm}^2 $. The answer is 40.
+  0.2.2 -> 0.2.2.0 | source=normal | question=What is the width of the rectangle? | answer=The width of the rectangle is 5 cm. The answer is 5 cm.
+
+[Type A]
+  0.2.2.0 -> 0.2.2.0.0 | source=normal | question=Now we can answer the question: What is the area of the rectangle in square centimeters? | answer=The area of the rectangle is 8 cm × 5 cm = 40 cm². The answer is 40.

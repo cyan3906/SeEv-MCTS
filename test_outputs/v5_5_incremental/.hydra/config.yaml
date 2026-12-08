@@ -1,0 +1,88 @@
+data:
+  name: math500
+  input_file: data/test_v5_5_incremental.json
+  max_samples: null
+prompt_method:
+  name: mctsv8_vpw_v5_5_qwen30b
+  is_kv_cache: true
+  is_p3: false
+  is_p3pro: false
+  use_p3pro_for_low_answer: false
+  p3pro_question_threshold: 0.8
+  p3pro_answer_threshold: 0.8
+  prune_low_reward_nodes: false
+  prune_reward_threshold: 0.8
+  is_deduplicate: false
+  is_deduplicatev2: false
+  deduplicate_multiple: 7
+  shallow_progress_threshold: 0.375
+  deep_progress_threshold: 0.75
+  reserve_activation_threshold: 0.8
+  normal_tree_width: 2
+  reserve_tree_width: 1
+  deep_tree_width: 2
+  diversity_gap_threshold: 0.1
+  diversity_gap_improvement_threshold: 0.02
+  diversity_score_threshold: 0.55
+  candidate_gen_retries: 2
+  attempt_num: 3
+  decompose_question_num: 8
+  return_num: 10
+  tree_width: 5
+  reward_prompt_batch_size: 32
+  mcts_rollouts: 3
+  is_rephrasing_question: false
+  data_id: -1
+  file_introduction: 'MCTSv8 VPW v5.5 (Qwen30B): v5.4 with adjusted parameters - verified
+    boost 1.02x, code quality threshold 0.4'
+  code_exec_enabled: true
+  code_exec_types:
+  - A
+  - B
+  code_exec_max_retries: 3
+  code_exec_timeout: 20
+  code_exec_workers: 8
+  quality_guided_search: true
+  exploration_constant: 1.414
+  gap_high_threshold: 0.15
+  gap_low_threshold: 0.05
+  quality_alpha: 2.0
+  use_continuous_weight: true
+  verified_boost_multiplier: 1.02
+  code_quality_threshold: 0.4
+llm:
+  name: qwen30b
+  text_only: true
+  call_method: api
+  api_model: xop3qwen30b
+  temperature: 0.7
+  top_p: 0.95
+  max_output_len: 1288
+  reward_max_tokens: 16
+  max_workers: 16
+  timeout: 90
+  retries: 10
+  max_concurrency: 16
+  max_rps: 0
+ext_llm:
+  name: qwen25
+  path: /home/jncsnlp4/SSD2/model/Qwen2.5-7b-Instruct
+  'n': 10
+  temperature: 0.7
+  top_p: 0.95
+  max_input_len: 4096
+  max_output_len: 713
+  call_method: local
+  base_url:
+  - http://localhost:8001/v1
+  api_key: EMPTY
+mode: generate
+desc: test_v5_5_final
+desc_detail: ''
+embedding_model_path: none
+reward_method: self_consistency
+worker_num: 30
+save_steps: 1
+extract_method: ans_and_score
+extract_field: max_vote_terminal
+output_root: D:/New_AS_project_latest/SeEv-MCTS-dev/SeEv-MCTS-dev/newoutputs

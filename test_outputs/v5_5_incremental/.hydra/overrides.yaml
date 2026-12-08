@@ -1,0 +1,7 @@
+- data=math500
+- data.input_file=data/test_v5_5_incremental.json
+- llm=qwen30b
+- prompt_method=mctsv8_vpw_v5_5_qwen30b
+- prompt_method.mcts_rollouts=3
+- desc=test_v5_5_final
+- mode=generate
