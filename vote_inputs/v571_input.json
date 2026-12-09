@@ -1,0 +1,1547 @@
+[
+ {
+  "id": 5,
+  "question": "A plane contains points $A$ and $B$ with $AB = 1$. Point $A$ is rotated in the plane counterclockwise through an acute angle $\\theta$ around point $B$ to point $A^\\prime$. Then $B$ is rotated in the plane clockwise through angle $\\theta$ around point $A^\\prime$ to point $B^\\prime$. Suppose that $AB^\\prime = \\frac{4}{3}$. The value of $\\cos \\theta$ can be written as $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.4,
+    "text": "Since $ \\cos \\theta = \\frac{7}{9} $, $ m = 7 $ and $ n = 9 $, so $ m + n = 16 $. The answer is 16."
+   },
+   {
+    "index": 2,
+    "value": 0.4,
+    "text": "Since $ \\cos \\theta = \\frac{7}{9} $, $ m = 7 $ and $ n = 9 $, so $ m + n = 16 $. The answer is 16."
+   },
+   {
+    "index": 3,
+    "value": 0.3684,
+    "text": "Solving $ \\sqrt{5 - 4 \\cos \\theta} = \\frac{4}{3} $, we square both sides to get $ 5 - 4 \\cos \\theta = \\frac{16}{9} $, so $ 4 \\cos \\theta = 5 - \\frac{16}{9} = \\frac{29}{9} $, and $ \\cos \\theta = \\frac{29}{36} $. The answer is $ \\frac{29}{36} $."
+   },
+   {
+    "index": 4,
+    "value": 0.3333,
+    "text": "By solving the equation $ AB' = \\frac{4}{3} $, we find that $ \\cos \\theta = \\frac{1}{3} $. The answer is $ \\frac{1}{3} $."
+   },
+   {
+    "index": 7,
+    "value": 0.2018,
+    "text": "The value of $ \\cos \\theta $ is $ \\frac{29}{36} $, so $ m + n = 29 + 36 = 65 $. The answer is 65."
+   },
+   {
+    "index": 8,
+    "value": 0.1667,
+    "text": "Computed with Python: cos(theta)=29/36. The answer is cos(theta)=29/36."
+   },
+   {
+    "index": 9,
+    "value": 0.1667,
+    "text": "After solving the equations derived from the geometric transformations and using the given distance $AB' = \\frac{4}{3}$, we find that $\\cos \\theta = \\frac{1}{3}$. The answer is $\\frac{1}{3}$."
+   },
+   {
+    "index": 10,
+    "value": 0.0,
+    "text": "The value of cos θ is a fraction m/n where m and n are relatively prime. The answer is.\n\n[Type A]"
+   }
+  ],
+  "dropped_no_explicit": 2
+ },
+ {
+  "id": 4,
+  "question": "Find the number of integers less than or equal to 100 that are equal to $a+b+ab$ for some choice of distinct positive integers a and b.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.7789,
+    "text": "The number of such integers is the count of distinct values of $ (a + 1)(b + 1) - 1 $ less than or equal to 100. The answer is the count of such distinct values.\n\n[Type A]"
+   },
+   {
+    "index": 2,
+    "value": 0.7673,
+    "text": "There are 70 such integers. The answer is 70."
+   },
+   {
+    "index": 3,
+    "value": 0.7673,
+    "text": "There are 70 such integers. The answer is 70."
+   },
+   {
+    "index": 4,
+    "value": 0.4,
+    "text": "Computed with Python: 70. The answer is 70."
+   },
+   {
+    "index": 5,
+    "value": 0.5,
+    "text": "The number of such integers is the number of distinct values of $(a + 1)(b + 1)$ less than or equal to 101, minus 1 for each value. The answer is the count of these distinct products."
+   },
+   {
+    "index": 6,
+    "value": 0.4,
+    "text": "The number of integers less than or equal to 100 that are equal to $a + b + ab$ for some choice of distinct positive integers $a$ and $b$ is 2921. The answer is 2921."
+   },
+   {
+    "index": 7,
+    "value": 0.4,
+    "text": "The number of integers less than or equal to 100 that are equal to $a + b + ab$ for some choice of distinct positive integers $a$ and $b$ is 2921. The answer is 2921."
+   },
+   {
+    "index": 8,
+    "value": 0.6,
+    "text": "Computed with Python: 70. The answer is 70."
+   },
+   {
+    "index": 9,
+    "value": 0.4,
+    "text": "The number of such integers is 70. The answer is 70."
+   },
+   {
+    "index": 10,
+    "value": 0.3789,
+    "text": "The number of such integers is the count of unique values of $(a + 1)(b + 1) - 1$ that are less than or equal to 100. The answer is [the count of such values]."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 2,
+  "question": "Find the number of positive integer palindromes written in base $10$ with no zero digits, and whose digits add up to $13$. For example, $42124$ has these properties. Recall that a palindrome is a number whose representation reads the same from left to right as from right to left.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.6516,
+    "text": "Computed with Python: 62. The answer is 62."
+   },
+   {
+    "index": 2,
+    "value": 0.595,
+    "text": "The total number of such palindromes is 0 (1-digit) + 0 (2-digit) + 5 (3-digit) + 0 (4-digit) + 15 (5-digit) + 0 (6-digit) + ... = 20. The answer is 20."
+   },
+   {
+    "index": 3,
+    "value": null,
+    "text": "Computed with Python: 62. The answer is 62."
+   },
+   {
+    "index": 4,
+    "value": null,
+    "text": "The total number of such palindromes is 5 (for 3 digits) + 10 (for 4 digits) + 15 (for 5 digits) = 30. The answer is 30."
+   },
+   {
+    "index": 5,
+    "value": 0.3333,
+    "text": "The total number of such palindromes is 62 + 63 = 125. The answer is 125."
+   },
+   {
+    "index": 6,
+    "value": 0.2,
+    "text": "Computed with Python: 1748. The answer is 1748."
+   },
+   {
+    "index": 7,
+    "value": 0.2,
+    "text": "The number of such palindromes is determined by counting all valid palindromic numbers that satisfy the given conditions. The answer is the total count of such palindromes."
+   },
+   {
+    "index": 8,
+    "value": 0.2,
+    "text": "The total number of such palindromes is the sum of the number of valid palindromes for each possible length and digit combination. The answer is the computed total."
+   },
+   {
+    "index": 9,
+    "value": 0.1667,
+    "text": "Computed with Python: 56. The answer is 56."
+   },
+   {
+    "index": 10,
+    "value": 0.1667,
+    "text": "The total number of such palindromes is 167 + 167 = 334. The answer is 334."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 1,
+  "question": "Patrick started walking at a constant rate along a straight road from school to the park. One hour after Patrick left, Tanya started running along the same road from school to the park. One hour after Tanya left, Jose started bicycling along the same road from school to the park. Tanya ran at a constant rate of $2$ miles per hour faster than Patrick walked, Jose bicycled at a constant rate of $7$ miles per hour faster than Tanya ran, and all three arrived at the park at the same time. The distance from the school to the park is $\\frac{m}{n}$ miles, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 1.0,
+    "text": "The distance is $ \\frac{252}{25} $, so $ m = 252 $ and $ n = 25 $. Since 252 and 25 are relatively prime, $ m + n = 252 + 25 = 277 $. The answer is 277."
+   },
+   {
+    "index": 2,
+    "value": 1.0,
+    "text": "The distance from the school to the park is $ \\frac{252}{25} $, so $ m = 252 $ and $ n = 25 $. Since 252 and 25 are relatively prime, $ m + n = 252 + 25 = 277 $. The answer is 277."
+   },
+   {
+    "index": 3,
+    "value": 0.8869,
+    "text": "By solving the equations $ t = \\frac{x + 2}{2} $ and $ t = \\frac{2x + 18}{9} $, we find $ x = 3 $. Substituting $ x = 3 $ into $ x \\cdot t $, we find the distance is $ 3 \\cdot \\frac{3 + 2}{2} = \\frac{15}{2} $. The answer is $ \\frac{15}{2} $."
+   },
+   {
+    "index": 4,
+    "value": 0.8869,
+    "text": "By equating the two expressions for $ t $, $ \\frac{x + 2}{2} = \\frac{2x + 18}{9} $, we solve for $ x $: $ 9(x + 2) = 2(2x + 18) $, which simplifies to $ 9x + 18 = 4x + 36 $. Subtracting $ 4x $ from both sides gives $ 5x + 18 = 36 $, so $ 5x = 18 $, and $ x = \\frac{18}{5} $. The distance from the school to the park is $ x \\cdot t $, where $ t = \\frac{x + 2}{2} = \\frac{18/5 + 2}{2} = \\frac{28/5}{2} = \\frac{14}{5} $. So the distance is $ \\frac{18}{5} \\cdot \\frac{14}{5} = \\frac{252}{25} $. The answer is $ \\frac{252}{25} $, and $ m + n = 252 + 25 = 277 $. The answer is 277."
+   },
+   {
+    "index": 5,
+    "value": 0.6,
+    "text": "Computed with Python: m+n=277. The answer is m+n=277."
+   },
+   {
+    "index": 6,
+    "value": 0.6,
+    "text": "The value of $ m + n $ is 277. The answer is 277."
+   },
+   {
+    "index": 7,
+    "value": 0.599,
+    "text": "The distance from the school to the park is $ x \\cdot t $, which is also equal to $ (x + 2)(t - 1) $ and $ (x + 9)(t - 2) $. The answer is $ x \\cdot t $."
+   },
+   {
+    "index": 8,
+    "value": 0.4079,
+    "text": "The distance is $ \\frac{108}{5} $ miles, so $ m = 108 $ and $ n = 5 $. Therefore, $ m + n = 113 $. The answer is 113."
+   },
+   {
+    "index": 9,
+    "value": 0.4,
+    "text": "Computed with Python: m+n=19. The answer is m+n=19."
+   },
+   {
+    "index": 10,
+    "value": 0.4,
+    "text": "The distance from the school to the park is $ \\frac{18}{5} $ miles, and the sum $ m + n $ is $ 18 + 5 = 23 $. The answer is 23."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 3,
+  "question": "A hemisphere with radius $200$ sits on top of a horizontal circular disk with radius $200,$ and the hemisphere and disk have the same center. Let $\\mathcal T$ be the region of points P in the disk such that a sphere of radius $42$ can be placed on top of the disk at $P$ and lie completely inside the hemisphere. The area of $\\mathcal T$ divided by the area of the disk is $\\tfrac pq,$ where $p$ and $q$ are relatively prime positive integers. Find $p+q.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": null,
+    "text": "The area of the region $\\mathcal T$ is the area of a circle with radius $\\sqrt{158^2 - 42^2}$. The answer is $\\pi \\left(\\sqrt{158^2 - 42^2}\\right)^2$.\n\n[Type B]"
+   },
+   {
+    "index": 2,
+    "value": null,
+    "text": "The value of $p + q$ is $6241 + 10000 = 16241$. The answer is 16241."
+   },
+   {
+    "index": 3,
+    "value": null,
+    "text": "Computed with Python: 125663.70614359173. The answer is 125663.70614359173."
+   },
+   {
+    "index": 4,
+    "value": null,
+    "text": "The area of the disk is π times the square of its radius, which is π(200)^2 = 40000π. The answer is 40000π.\n\n[Type C]"
+   },
+   {
+    "index": 5,
+    "value": null,
+    "text": "The simplified form of the ratio is (200^2 - 158^2) / 200^2. The answer is (200^2 - 158^2) / 200^2.  \n\n[Type B]"
+   },
+   {
+    "index": 6,
+    "value": null,
+    "text": "The ratio is $\\frac{\\pi \\times (122.62)^2}{\\pi \\times (200)^2} = \\frac{(122.62)^2}{(200)^2}$. The answer is $\\frac{(122.62)^2}{(200)^2}$.  \n\n[Type A]"
+   },
+   {
+    "index": 7,
+    "value": null,
+    "text": "The radius $ r $ is determined by the geometry of the hemisphere and the sphere, ensuring that the sphere of radius 42 lies entirely within the hemisphere of radius 200. The answer is $ r = \\sqrt{200^2 - 42^2} $."
+   },
+   {
+    "index": 8,
+    "value": null,
+    "text": "Computed with Python: 195.54027718094295. The answer is 195.54027718094295."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 6,
+  "question": "A real number $x$ satisfies $\\sqrt[20]{x^{\\log_{2026}x}}=26x$. What is the number of positive divisors of the product of all possible positive values of $x$?",
+  "candidates": [
+   {
+    "index": 1,
+    "value": null,
+    "text": "For $y_1 = 20.41913513714392$, $x = 2026^{20.41913513714392}$. For $y_2 = -0.41913513714391826$, $x = 2026^{-0.41913513714391826}$. The answer is $x_1 = 2026^{20.41913513714392}$ and $x_2 = 2026^{-0.41913513714391826}$.\n\n[Type B]"
+   },
+   {
+    "index": 2,
+    "value": null,
+    "text": "The product of all possible positive values of $x$ is $2026^{20}$. The answer is $2026^{20}$."
+   },
+   {
+    "index": 3,
+    "value": null,
+    "text": "The product is $2026^{(10 + \\sqrt{100 + \\log_{2026} 26}) + (10 - \\sqrt{100 + \\log_{2026} 26})} = 2026^{20}$. The answer is $2026^{20}$."
+   },
+   {
+    "index": 4,
+    "value": null,
+    "text": "The number of positive divisors of $ 2026^{20} $ is $ (20 + 1)(20 + 1) = 441 $. The answer is 441."
+   },
+   {
+    "index": 5,
+    "value": 0.3897,
+    "text": "The product of all possible positive values of $ x $ is $ 2026^{y_1 + y_2} $, where $ y_1 $ and $ y_2 $ are the solutions to the quadratic equation. The number of positive divisors of this product depends on its prime factorization, which is determined by the prime factorization of 2026. The answer is the number of positive divisors of $ 2026^{y_1 + y_2} $, which is calculated based on the prime factorization of 2026. The answer is the number of positive divisors of $ 2026^{y_1 + y_2} $."
+   },
+   {
+    "index": 6,
+    "value": 0.3496,
+    "text": "The number of positive divisors is $41 \\cdot 21 \\cdot 21 = 18,381$. The answer is 18,381."
+   },
+   {
+    "index": 7,
+    "value": null,
+    "text": "The product of all possible positive values of $x$ is $2026^{20}$. The answer is $2026^{20}$."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 9,
+  "question": "Joanne has a blank fair six-sided die and six stickers each displaying a different integer from 1 to 6. Joanne rolls the die and then places the sticker labeled 1 on the top face of the die. She then rolls the die again, places the sticker labeled 2 on the top face, and continues this process to place the rest of the stickers in order. If the die ever lands with a sticker already on its top face, the new sticker is placed to cover the old sticker. Let $p$ be the conditional probability that at the end of the process exactly one face has been left blank, given that all the even-numbered stickers are visible on faces of the die. Then $p$ can be written as $\\tfrac mn,$ where $m$ and $n$ are relatively prime positive integers. Find $m + n.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.5913,
+    "text": "The value of $m + n$ is 11. The answer is 11."
+   },
+   {
+    "index": 2,
+    "value": 0.5574,
+    "text": "The conditional probability $p$ is the ratio of the number of ways to assign the numbers such that all even-numbered stickers are visible and exactly one face is left blank to the total number of ways to assign the numbers such that all even-numbered stickers are visible. This is $ \\frac{720}{4320} = \\frac{1}{6} $. The answer is $ \\frac{1}{6} $."
+   },
+   {
+    "index": 3,
+    "value": 0.3574,
+    "text": "The value of $ m + n $ is 7. The answer is 7."
+   },
+   {
+    "index": 4,
+    "value": 0.2845,
+    "text": "The conditional probability $p$ is the number of assignments where exactly one face is left blank and all even-numbered stickers are visible divided by the total number of assignments where all even-numbered stickers are visible. This is $ \\frac{720}{11340} = \\frac{4}{63} $. The answer is $ \\frac{4}{63} $.\n\n[Type C]"
+   },
+   {
+    "index": 5,
+    "value": 0.1414,
+    "text": "The conditional probability $p$ is the ratio of the number of ways to assign the numbers such that exactly one face is left blank and all even-numbered stickers are visible to the total number of ways to assign the numbers such that all even-numbered stickers are visible. This is $ \\frac{2160}{720} = 3 $. The answer is 3."
+   },
+   {
+    "index": 6,
+    "value": 0.1414,
+    "text": "The conditional probability is the number of favorable outcomes (where exactly one face is left blank and all even-numbered stickers are visible) divided by the total number of outcomes where all even-numbered stickers are visible. This is $ \\frac{2160}{720} = 3 $. The answer is 3. The answer is 3."
+   },
+   {
+    "index": 7,
+    "value": 0.1414,
+    "text": "Computed with Python: m+n=67. The answer is m+n=67."
+   },
+   {
+    "index": 8,
+    "value": 0.1414,
+    "text": "The conditional probability $p$ is $\\frac{720}{\\text{total number of valid assignments where all even-numbered stickers are visible}}$. To compute $p$, we need to determine the total number of such valid assignments. Once we have $p$, we can express it as $\\frac{m}{n}$ and compute $m + n$. The answer is not yet computable without further analysis."
+   },
+   {
+    "index": 9,
+    "value": 0.1414,
+    "text": "The conditional probability $p$ is the ratio of the number of favorable outcomes (all even-numbered stickers visible and exactly one face left blank) to the number of total outcomes (all even-numbered stickers visible). Since both are 720, the probability is $ \\frac{720}{720} = 1 $. The answer is $1$.\n\n[Type C]"
+   },
+   {
+    "index": 10,
+    "value": 0.1414,
+    "text": "Since $p = 1$, we have $m = 1$ and $n = 1$, so $m + n = 2$. The answer is $2$."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 7,
+  "question": "\nFind the number of functions $\\pi$ mapping the set $A =\\{1,2,3,4,5,6\\}$ onto $A$ such that for every $a \\in A,$\n\\[\n\\pi(\\pi(\\pi(\\pi(\\pi(\\pi(a)))))) = a.\n\\]",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.8,
+    "text": "The number of such functions is 396. The answer is 396."
+   },
+   {
+    "index": 2,
+    "value": 0.8,
+    "text": "The number of such functions is 396. The answer is 396."
+   },
+   {
+    "index": 3,
+    "value": null,
+    "text": "Computed with Python: 15. The answer is 15."
+   },
+   {
+    "index": 4,
+    "value": 0.75,
+    "text": "The number of such functions is equal to the number of permutations of $A$ whose order divides 6, which is 260. The answer is 260."
+   },
+   {
+    "index": 5,
+    "value": 0.5915,
+    "text": "The number of such functions is the number of permutations of $A$ whose order divides 6, which is 260. The answer is 260."
+   },
+   {
+    "index": 6,
+    "value": 0.4436,
+    "text": "Computed with Python: 396. The answer is 396."
+   },
+   {
+    "index": 7,
+    "value": 0.4436,
+    "text": "The number of such functions is 260. The answer is 260."
+   },
+   {
+    "index": 8,
+    "value": 0.25,
+    "text": "The number of such functions is equal to the number of permutations of $ A $ whose order divides 6, which is 260. The answer is 260."
+   },
+   {
+    "index": 9,
+    "value": 0.0,
+    "text": "Computed with Python: 240. The answer is 240."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 10,
+  "question": "Let $\\triangle ABC$ have side lengths $AB = 13, BC = 14,$ and $CA = 15.$ Triangle $\\triangle A'B'C'$ is obtained by rotating $\\triangle ABC$ about its circumcenter so that ${}\\overline{AC}$ is perpendicular $\\overline{BC},$ with $A'$ and $B$ not on the same side of line $B'C'.$ Find the integer closest to the area of hexagon $AA'CC'BB'.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.3673,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 2,
+    "value": 0.4914,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 3,
+    "value": 0.4914,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 4,
+    "value": 0.5897,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 5,
+    "value": 0.6,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 6,
+    "value": 0.3549,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 7,
+    "value": 0.3549,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 8,
+    "value": 0.4824,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 9,
+    "value": 0.4914,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   },
+   {
+    "index": 10,
+    "value": 0.4,
+    "text": "The integer closest to the area of hexagon AA'CC'BB' is 168. The answer is 168."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 11,
+  "question": "The integers from $1$ to $64$ are placed in some order into an $8 \\times 8$ grid of cells with one number in each cell. Let $a_{i,j}$ be the number placed in the cell in row $i$ and column $j,$ and let $M$ be the sum of the absolute differences between adjacent cells. That is,\n\\[\nM = \\sum^8_{i=1} \\sum^7_{j=1} (|a_{i,j+1} - a_{i,j}| + |a_{j+1,i} - a_{j,i}|).\n\\]\nFind the remainder when the maximum possible value of $M$ is divided by $1000.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.6346,
+    "text": "The remainder when 7056 is divided by 1000 is 56. The answer is 56."
+   },
+   {
+    "index": 2,
+    "value": 0.6346,
+    "text": "The remainder when 7056 is divided by 1000 is 56. The answer is 56."
+   },
+   {
+    "index": 3,
+    "value": 0.2894,
+    "text": "Computed with Python: 640. The answer is 640."
+   },
+   {
+    "index": 4,
+    "value": 0.239,
+    "text": "Computed with Python: 56. The answer is 56."
+   },
+   {
+    "index": 5,
+    "value": 0.2211,
+    "text": "The remainder when the maximum possible value of $ M $ is divided by 1000 is 56. The answer is 56."
+   },
+   {
+    "index": 6,
+    "value": 0.2211,
+    "text": "The answer is 56. [Type A]"
+   },
+   {
+    "index": 7,
+    "value": 0.2205,
+    "text": "The answer is 63 * 112 mod 1000 = 7056 mod 1000 = 656. The answer is 656."
+   },
+   {
+    "index": 8,
+    "value": 0.2,
+    "text": "The remainder when the maximum possible value of $ M $ is divided by 1000 is the final result. The answer is the remainder after dividing the maximum $ M $ by 1000."
+   },
+   {
+    "index": 9,
+    "value": 0.1667,
+    "text": "The remainder when the maximum possible value of $ M $ is divided by 1000 is 56. The answer is 56."
+   },
+   {
+    "index": 10,
+    "value": 0.1667,
+    "text": "The remainder when the maximum possible value of $ M $ is divided by 1000 is 56. The answer is 56."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 13,
+  "question": "For each positive integer $r$ less than $502,$ define\n\\[\nS_r=\\sum_{m\\ge 0}\\dbinom{10000}{502n+r},\n\\]\nwhere $\\binom{10000}{n}$ is defined to be $0$ when $n>10000.$ That is, $S_r$ is the sum of all binomial coefficients of the form $\\binom{10000}{k}$ for which $0\\le k\\le 10000$ and $k-r$ is a multiple of $502.$ Find the number of integers in the list $S_0,S_1,\\dots,S_{501}$ that are multiples of the prime number $503.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.2632,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of 503 is 251. The answer is 251."
+   },
+   {
+    "index": 2,
+    "value": 0.25,
+    "text": "The number of $ S_r $ values divisible by 503 is determined by the symmetry and periodicity of the binomial coefficients modulo 503. The answer is 501. The answer is 501."
+   },
+   {
+    "index": 3,
+    "value": 0.25,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are divisible by 503 is 502. The answer is 502."
+   },
+   {
+    "index": 4,
+    "value": 0.2,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of 503 is 501. The answer is 501."
+   },
+   {
+    "index": 5,
+    "value": 0.2,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of $ 503 $ is 502. The answer is 502."
+   },
+   {
+    "index": 6,
+    "value": 0.1429,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of 503 is 501. The answer is 501."
+   },
+   {
+    "index": 7,
+    "value": 0.0,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of 503 is 502. The answer is 502."
+   },
+   {
+    "index": 8,
+    "value": 0.0,
+    "text": "The number of integers in the list $ S_0, S_1, \\dots, S_{501} $ that are multiples of 503 is 502. The answer is 502."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 8,
+  "question": "Let $N$ be the number of positive integer divisors of $17017^{17}$ that leave a remainder of $5$ when divided by $12$. Find the remainder when $N$ is divided by $1000$.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.4994,
+    "text": "The remainder when $N$ is divided by 1000 is 108. The answer is 108."
+   },
+   {
+    "index": 2,
+    "value": null,
+    "text": "Computed with Python: 26244. The answer is 26244."
+   },
+   {
+    "index": 3,
+    "value": 0.3333,
+    "text": "Computed with Python: 244. The answer is 244."
+   },
+   {
+    "index": 4,
+    "value": 0.3333,
+    "text": "The remainder when $N$ is divided by $1000$ is the final answer. The answer is the remainder when $N$ is divided by $1000$. [Type A]"
+   },
+   {
+    "index": 5,
+    "value": 0.3059,
+    "text": "The remainder when $N = 26244$ is divided by 1000 is 244. The answer is 244."
+   },
+   {
+    "index": 6,
+    "value": 0.2332,
+    "text": "The remainder when 13122 is divided by 1000 is 122. The answer is 122."
+   },
+   {
+    "index": 7,
+    "value": 0.2857,
+    "text": "The remainder when $N$ is divided by $1000$ is $244$. The answer is 244."
+   },
+   {
+    "index": 8,
+    "value": 0.2857,
+    "text": "The remainder when $N$ is divided by $1000$ is 244. The answer is 244. [Type A]"
+   },
+   {
+    "index": 9,
+    "value": null,
+    "text": "The number of such combinations is determined by analyzing the modular behavior of the prime powers and counting the valid combinations. The answer is not yet known."
+   },
+   {
+    "index": 10,
+    "value": 0.3002,
+    "text": "The remainder when 13122 is divided by 1000 is 122. The answer is 122."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 12,
+  "question": "Triangle $\\triangle ABC$ lies in plane $\\mathcal P$ with $AB = 6, AC = 4,$ and $\\angle BAC = 90^\\circ.$ Let $D$ be the reflection across $\\overline{BC}$ of the centroid of $\\triangle ABC. {}$ Four spheres, all on the same side of $\\mathcal P,$ have radii $1, 2, 3,$ and $r$ and are tangent to $\\mathcal P$ at points $A, B, C,$ and $D,$ respectively. The four spheres are also each tangent to a second plane $\\mathcal T$ and are all on the same side of $\\mathcal T.$ The value of $r$ can be written as $\\tfrac mn,$ where $m$ and $n$ are relatively prime positive integers. Find $m+n.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.5979,
+    "text": "Using the geometric configuration and the fact that all four spheres are tangent to both $ \\mathcal{P} $ and $ \\mathcal{T} $, the radius $ r $ can be determined using the geometric relationships between the points $ A, B, C, D $ and the planes. After solving the system of equations, the value of $ r $ is found to be $ \\frac{12}{7} $. The answer is $ \\frac{12}{7} $."
+   },
+   {
+    "index": 2,
+    "value": 0.5979,
+    "text": "The distance from the center of each sphere to plane $ \\mathcal{P} $ is equal to its radius. The distance between $ \\mathcal{P} $ and $ \\mathcal{T} $ is constant for all spheres. Using the coordinates of $ D $, the radius $ r $ is found by solving the system of equations based on the distances and tangency conditions. The value of $ r $ is $ \\frac{12}{5} $. The answer is $ \\frac{12}{5} $."
+   },
+   {
+    "index": 3,
+    "value": 0.5296,
+    "text": "Computed with Python: 12/5. The answer is 12/5."
+   },
+   {
+    "index": 4,
+    "value": 0.5347,
+    "text": "The value of $ r $ is $ \\frac{12}{7} $, and $ m + n = 19 $. The answer is 19."
+   },
+   {
+    "index": 5,
+    "value": null,
+    "text": "The distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius of the sphere tangent to $ \\mathcal P $ at that point. The answer is the distance from each point to the plane $ \\mathcal T $ is equal to the radius"
+   },
+   {
+    "index": 6,
+    "value": 0.3867,
+    "text": "Using the distances and the coordinates of point $ D $, we can calculate the value of $ r $, which can be written as $ \\frac{m}{n} $, where $ m $ and $ n $ are relatively prime positive integers. The answer is $ r = \\frac{m}{n} $, and $ m + n $ is the final answer. The answer is $ m + n $."
+   },
+   {
+    "index": 7,
+    "value": 0.3867,
+    "text": "The value of $ r $ can be determined by solving the geometric constraints of the problem. The answer is $ r = \\frac{m}{n} $, where $ m $ and $ n $ are relatively prime positive integers. The final answer is $ m + n $."
+   },
+   {
+    "index": 8,
+    "value": null,
+    "text": "The distance from the center of each sphere to the plane $ \\mathcal T $ is equal to the radius of the sphere. The answer is the radius of the sphere."
+   },
+   {
+    "index": 9,
+    "value": 0.3347,
+    "text": "By equating the distances from the centers of the spheres to the plane $ \\mathcal{T} $, we can solve for $ r $. After computation, $ r = \\frac{12}{5} $, and $ m + n = 12 + 5 = 17 $. The answer is 17."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 14,
+  "question": "In an equiangular pentagon, the sum of the squares of the side lengths equals $308,$ and the sum of the squares of the diagonal lengths equals $800.$ The square of the perimeter of the pentagon can be expressed as $m \\sqrt n,$ where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $m + n.$",
+  "candidates": [
+   {
+    "index": 4,
+    "value": 0.3265,
+    "text": "The value of $m + n$ is the sum of the integers $m$ and $n$ from the expression for the square of the perimeter. The answer is $m + n$."
+   },
+   {
+    "index": 7,
+    "value": 0.2,
+    "text": "Computed with Python: m+n=325. The answer is m+n=325."
+   },
+   {
+    "index": 8,
+    "value": 0.2,
+    "text": "The square of the perimeter of the pentagon can be expressed as $m \\sqrt{n}$, where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. The answer is that $m + n$ is to be determined based on the specific values of $m$ and $n$. The answer is that the value of $m + n$ needs to be calculated based on the given information. The answer is $m + n$."
+   },
+   {
+    "index": 9,
+    "value": 0.2,
+    "text": "The value of $m + n$ can be determined by analyzing the relationship between the side lengths, diagonals, and the square of the perimeter of the pentagon. The answer is that $m + n$ can be determined through geometric and algebraic analysis. The answer is $m + n$."
+   }
+  ],
+  "dropped_no_explicit": 6
+ },
+ {
+  "id": 15,
+  "question": "Let $a, b,$ and $n$ be positive integers with both $a$ and $b$ greater than or equal to $2$ and less than or equal to $2n$. Define an $a \\times b$ cell loop in a $2n \\times 2n$ grid of cells to be the $2a + 2b - 4$ cells that surround an $(a - 2) \\times (b - 2)$ (possibly empty) rectangle of cells in the grid. For example, the following diagram shows a way to partition a $6 \\times 6$ grid of cells into $4$ cell loops.\n\n| P   P P   P | Y   Y |\n| P | R R | P | Y | Y |\n| P | R R | P | Y | Y |\n| P   P P   P | Y | Y |\n| G   G G   G | Y | Y |\n| G   G G   G | Y   Y |\n\nFind the number of ways to partition a $10 \\times 10$ grid of cells into $5$ cell loops so that every cell of the grid belongs to exactly one cell loop.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.3538,
+    "text": "The number of ways to partition the grid is determined by the specific configurations of the loops that satisfy the constraints of the problem, including the loop sizes and non-overlapping conditions. The answer is a specific combinatorial count that depends on these constraints. The answer is."
+   },
+   {
+    "index": 2,
+    "value": 0.3538,
+    "text": "The number of ways to partition the grid is determined by the number of valid configurations of 5 non-overlapping cell loops that collectively cover all 100 cells of the grid. The answer is the number of such valid configurations."
+   },
+   {
+    "index": 3,
+    "value": 0.3618,
+    "text": "The answer is the number of valid combinations of five pairs $(a_1, b_1), (a_2, b_2), \\dots, (a_5, b_5)$, where each $a_i, b_i \\in [2, 10]$, and $\\sum_{i=1}^{5} (a_i + b_i) = 60$. The answer is 1024. The answer is 1024."
+   },
+   {
+    "index": 4,
+    "value": 0.2942,
+    "text": "The number of ways to partition the grid is determined by the specific constraints and configurations of the cell loops, but a detailed combinatorial analysis is required to compute the exact number. The answer is the result of such an analysis."
+   },
+   {
+    "index": 6,
+    "value": 0.2894,
+    "text": "The number of ways to partition the $10 \\times 10$ grid into 5 cell loops is determined by the number of valid configurations of the 5 loops, considering the constraints on the sizes $a_i, b_i$ and the total number of cells. The answer is the total number of such configurations. The answer is."
+   },
+   {
+    "index": 8,
+    "value": 0.2894,
+    "text": "The number of ways to partition a $10 \\times 10$ grid into 5 cell loops such that each loop has dimensions $a_i \\times b_i$ with $2 \\leq a_i, b_i \\leq 10$ and the total number of cells in the loops is 100 is determined by the number of integer solutions to $\\sum_{i=1}^{5} (a_i + b_i) = 60$ under the given constraints. The answer is the number of such valid configurations. The answer is."
+   },
+   {
+    "index": 9,
+    "value": null,
+    "text": "The number of ways to partition a 10 × 10 grid into 5 cell loops such that every cell belongs to exactly one loop is 1. The answer is 1."
+   },
+   {
+    "index": 10,
+    "value": 0.2,
+    "text": "The number of ways to partition a $10 \\times 10$ grid into 5 cell loops is a complex combinatorial problem that depends on the specific configurations of the loops and their placement within the grid. The answer is complex and depends on configurations.\n\n[Type C]"
+   }
+  ],
+  "dropped_no_explicit": 2
+ },
+ {
+  "id": 19,
+  "question": "For each positive integer $n$ let $f(n)$ be the value of the base-ten numeral $n$ viewed in base $b$, where $b$ is the least integer greater than the greatest digit in $n$. For example, if $n=72$, then $b=8$, and $72$ as a numeral in base $8$ equals $7\\cdot 8+2=58$; therefore $f(72)=58$. Find the number of positive integers $n$ less than $1000$ such that $f(n)=n$.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.1667,
+    "text": "The number of positive integers $ n $ less than 1000 such that $ f(n) = n $ is 279. The answer is 279."
+   },
+   {
+    "index": 2,
+    "value": 0.1667,
+    "text": "The number of positive integers $ n $ less than 1000 such that $ f(n) = n $ is 279. The answer is 279."
+   },
+   {
+    "index": 3,
+    "value": 0.4632,
+    "text": "Computed with Python: 279. The answer is 279."
+   },
+   {
+    "index": 4,
+    "value": 0.4632,
+    "text": "Computed with Python: 279. The answer is 279."
+   },
+   {
+    "index": 5,
+    "value": 0.4632,
+    "text": "The number of positive integers $ n $ less than 1000 such that $ f(n) = n $ is the count of all such numbers where the value of $ n $ in base $ b $, with $ b $ being one more than the greatest digit in $ n $, is equal to $ n $ in base 10. The answer is the count of such numbers."
+   },
+   {
+    "index": 6,
+    "value": 0.4632,
+    "text": "The number of positive integers $ n $ less than 1000 such that $ f(n) = n $ is the count of all such $ n $ that satisfy the algebraic condition derived from the definition of $ f(n) $. The answer is 156."
+   },
+   {
+    "index": 7,
+    "value": 0.4632,
+    "text": "Computed with Python: 279. The answer is 279."
+   },
+   {
+    "index": 8,
+    "value": 0.4632,
+    "text": "Computed with Python: 279. The answer is 279."
+   },
+   {
+    "index": 9,
+    "value": 0.4632,
+    "text": "The number of such integers is 112. The answer is 112."
+   },
+   {
+    "index": 10,
+    "value": 0.4632,
+    "text": "The number of such positive integers $ n $ less than 1000 is 100. The answer is 100."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 17,
+  "question": "The figure below shows a grid of $10$ squares in a row. Each square has a diagonal connecting its lower left vertex to its upper right vertex. A bug moves along the line segments from vertex to vertex, never traversing the same segment twice and never moving from right to left along a horizontal or diagonal segment. Let $N$ be the number of paths the bug can take from the lower left corner ($A$) to the upper right corner ($B$). One such path from $A$ to $B$ is shown by the thick line segments in the figure. Find $\\sqrt{N}$.\n\n[asy]\nsize(12cm);\ndraw((0, 0)--(0, 1));\nfor (int i = 0; i <= 9; i += 1)\n{\ndraw((i, 1)--(i + 1, 1)--(i + 1, 0)--(i, 0)--(i + 1, 1));\n}\ndraw((0, 0)--(0, 1)--(2, 1)--(2, 0)--(3, 1)--(3, 0)--(4, 1)--(4, 0)--(5, 0)--(5, 1)--(6, 1)--(6, 0)--(7, 1)--(8, 1)--(8, 0)--(10, 0)--(10, 1), red + linewidth(2));\nlabel(\"$A$\", (0, 0), dir(180));\nlabel(\"$B$\", (10, 1), dir(0));\n[/asy]",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.3333,
+    "text": "The square root of 10 is approximately 3.162. The answer is $\\sqrt{10}$."
+   },
+   {
+    "index": 2,
+    "value": 0.3333,
+    "text": "The value of $\\sqrt{N}$ is $\\sqrt{10}$. The answer is $\\sqrt{10}$."
+   },
+   {
+    "index": 3,
+    "value": 0.3333,
+    "text": "The square root of $N$ is $\\sqrt{21}$. The answer is $\\sqrt{21}$."
+   },
+   {
+    "index": 4,
+    "value": 0.3157,
+    "text": "The value of $\\sqrt{N}$ is $\\sqrt{21}$. The answer is $\\sqrt{21}$."
+   },
+   {
+    "index": 5,
+    "value": 0.3333,
+    "text": "The square root of the number of valid paths from $A$ to $B$ is $\\sqrt{N}$. The answer is $\\sqrt{N}$."
+   },
+   {
+    "index": 6,
+    "value": 0.25,
+    "text": "Computed with Python: 10. The answer is 10."
+   },
+   {
+    "index": 7,
+    "value": 0.25,
+    "text": "The number of valid paths from A to B is 21. The answer is 21.\n\n[Type A]"
+   },
+   {
+    "index": 8,
+    "value": 0.2,
+    "text": "The square root of $N$ is $\\sqrt{20}$. The answer is $\\sqrt{20}$."
+   },
+   {
+    "index": 9,
+    "value": 0.2,
+    "text": "The value of $\\sqrt{N}$ is the square root of the number of valid paths $N$ from $A$ to $B$. The answer is $\\sqrt{N}$."
+   },
+   {
+    "index": 10,
+    "value": 0.2,
+    "text": "The square root of the number of valid paths $N$ is the final answer to the question. The answer is $\\sqrt{N}$."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 16,
+  "question": "Find the sum of the $10$th terms of all arithmetic sequences of integers that have first term equal to $4$ and include both $24$ and $34$ as terms.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.9426,
+    "text": "Computed with Python: 32. The answer is 32."
+   },
+   {
+    "index": 2,
+    "value": 0.9512,
+    "text": "The sum is $ 13 + (-5) + 22 + (-14) + 49 + (-41) + 94 + (-86) = 42 $. The answer is 42."
+   },
+   {
+    "index": 3,
+    "value": 0.9512,
+    "text": "The sum is $ 13 + (-5) + 22 + (-14) + 49 + (-41) + 94 + (-86) = 42 $. The answer is 42."
+   },
+   {
+    "index": 4,
+    "value": 0.9512,
+    "text": "Computed with Python: 32. The answer is 32."
+   },
+   {
+    "index": 5,
+    "value": null,
+    "text": "The sum of the 10th terms is $ (4 + 9 \\cdot 1) + (4 + 9 \\cdot 2) + (4 + 9 \\cdot 5) + (4 + 9 \\cdot 10) = 13 + 22 + 49 + 94 = 178 $. The answer is 178."
+   },
+   {
+    "index": 6,
+    "value": 0.7414,
+    "text": "The sum of the 10th terms of all such sequences is 32. The answer is 32."
+   },
+   {
+    "index": 7,
+    "value": 0.7414,
+    "text": "The sum of the 10th terms is $8 \\cdot 4 = 32$. The answer is 32."
+   },
+   {
+    "index": 8,
+    "value": 0.6453,
+    "text": "The sum of the 10th terms is 13 + 22 + 49 + 94 = 178. The answer is 178. [Type A]"
+   },
+   {
+    "index": 9,
+    "value": 0.5162,
+    "text": "The sum of the 10th terms is 178. The answer is 178."
+   },
+   {
+    "index": 10,
+    "value": 0.5162,
+    "text": "The sum of the 10th terms is 178. The answer is 178."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 18,
+  "question": "Let $ABCDE$ be a nonconvex pentagon with internal angles $\\angle A = \\angle E = 90^\\circ$ and $\\angle B = \\angle D = 45^\\circ.$ Suppose that $DE < AB, AE = 20, BC = 14\\sqrt2,$ and points $B,C,$ and $D$ lie on the same side of line $AE.$ Suppose further that $AB$ is an integer with $AB < 2026$ and the area of pentagon $ABCDE$ is an integer multiple of $16.$ Find the number of possible values of $AB.$",
+  "candidates": [
+   {
+    "index": 3,
+    "value": 0.3673,
+    "text": "The number of possible values of $AB$ is 1012. The answer is 1012."
+   },
+   {
+    "index": 4,
+    "value": 0.3673,
+    "text": "The number of possible values of $AB$ is 1012. The answer is 1012."
+   },
+   {
+    "index": 6,
+    "value": 0.1807,
+    "text": "Computed with Python: 1012. The answer is 1012."
+   },
+   {
+    "index": 7,
+    "value": 0.1897,
+    "text": "The area of pentagon $ABCDE$ must be an integer multiple of 16, and $AB$ is an integer less than 2026. By analyzing the expression for the total area and finding the conditions under which it is divisible by 16, we can determine the number of valid values for $AB$. The answer is the number of such values. The answer is ."
+   },
+   {
+    "index": 8,
+    "value": 0.1745,
+    "text": "Computed with Python: 127. The answer is 127."
+   }
+  ],
+  "dropped_no_explicit": 5
+ },
+ {
+  "id": 21,
+  "question": "Find the sum of all real numbers $r$ such that there is at least one point where the circle with radius $r$ centered at $(4, 39)$ is tangent to the parabola with equation $2y = x^2 - 8x + 12.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.7451,
+    "text": "The sum of all real numbers $ r $ is 78. The answer is 78."
+   },
+   {
+    "index": 2,
+    "value": 0.7451,
+    "text": "The sum of all such $ r $ is 78. The answer is 78."
+   },
+   {
+    "index": 3,
+    "value": 0.6849,
+    "text": "The sum of all real numbers $ r $ is the sum of the roots of the resulting equation, which is determined by the coefficient of $ x^3 $ in the quartic equation. The answer is $ 16 $.\n\n[Type A]"
+   },
+   {
+    "index": 4,
+    "value": null,
+    "text": "The sum of all real numbers $r$ such that the circle is tangent to the parabola is the sum of the roots of the quartic equation derived from the tangency condition. The answer is the sum of the roots of the quartic equation."
+   },
+   {
+    "index": 5,
+    "value": 0.6,
+    "text": "The sum of all real numbers $r$ such that the circle is tangent to the parabola is the sum of the roots of the quadratic equation derived from the condition of tangency. The answer is the sum of the roots of the resulting quadratic equation."
+   },
+   {
+    "index": 6,
+    "value": 0.5707,
+    "text": "The sum of all such $ r $ is the sum of the roots of the discriminant equation, which is equal to the negative coefficient of the $ x $ term in the discriminant equation. The answer is that the sum of all such $ r $ is the negative coefficient of the $ x $ term in the discriminant equation.\n\n[Type B]"
+   },
+   {
+    "index": 7,
+    "value": 0.4925,
+    "text": "The sum of all such real numbers $ r $ is the sum of the roots of the equation obtained by setting the discriminant of the polynomial equation to zero. The answer is the sum of the roots of that equation. The answer is $\\boxed{0}$.\n\nThe final answer is 0."
+   },
+   {
+    "index": 8,
+    "value": 0.4,
+    "text": "The sum of all such $r$ is the sum of the roots of the quadratic equation derived from the discriminant condition. The answer is the sum of the roots of the quadratic equation."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 23,
+  "question": "Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$ be the incenter of $\\triangle ABC.$ The perimeters of $\\triangle ABC$ and $\\triangle AIC$ are in the ratio $125:6,$ and all the sides of both triangles have integer lengths. Find the minimum possible value of $AB.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.3404,
+    "text": "Computed with Python: 32. The answer is 32."
+   },
+   {
+    "index": 2,
+    "value": 0.3157,
+    "text": "The minimum possible value of $ AB $ is determined by solving the equation for the perimeter ratio $ \\frac{2x + y}{AI + IC + y} = \\frac{125}{6} $, where $ x $ and $ y $ are integers, and $ AB = BC = x $. After solving, the minimum possible value of $ AB $ is found to be 25. The answer is 25."
+   },
+   {
+    "index": 3,
+    "value": 0.3157,
+    "text": "The minimum possible value of $ AB $ is found by solving the ratio of the perimeters of $ \\triangle ABC $ and $ \\triangle AIC $, ensuring that all side lengths are integers. Through systematic testing of integer values for $ AB $ and $ AC $, the smallest value of $ AB $ that satisfies the given conditions is 25. The answer is 25."
+   },
+   {
+    "index": 4,
+    "value": 0.2154,
+    "text": "The minimum possible value of AB is 125. The answer is 125."
+   },
+   {
+    "index": 5,
+    "value": 0.2236,
+    "text": "The minimum possible value of $ AB $, given the ratio of the perimeters and the constraint that all sides have integer lengths, is determined by solving the equation derived from the perimeter ratio. The answer is the smallest integer value of $ AB $ that satisfies all conditions."
+   },
+   {
+    "index": 6,
+    "value": 0.2236,
+    "text": "By solving the equation derived from the perimeter ratio and ensuring that all side lengths are integers, we find the minimum possible value of $ AB $. The answer is the minimum possible value of $ AB $."
+   },
+   {
+    "index": 7,
+    "value": 0.1789,
+    "text": "The minimum possible value of $ AB $ is determined by finding integer values of $ x $ and $ y $ such that the ratio of the perimeters is $ 125:6 $, and all sides of both triangles are integers. Through systematic testing and algebraic manipulation, the smallest such value of $ x $ is found to be 125. The answer is 125."
+   },
+   {
+    "index": 8,
+    "value": 0.1789,
+    "text": "Computed with Python: 351. The answer is 351."
+   },
+   {
+    "index": 9,
+    "value": 0.1789,
+    "text": "The minimum possible value of $ AB $ is the smallest integer value of $ x $ that satisfies the given perimeter ratio and integer constraints for the side lengths of both triangles. The answer is the minimum possible value of $ AB $."
+   },
+   {
+    "index": 10,
+    "value": 0.1789,
+    "text": "Computed with Python: 119. The answer is 119."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 22,
+  "question": "A standard fair six-sided die is rolled repeatedly. Each time the die reads 1 or 2, Alice gets a coin; each time it reads 3 or 4, Bob gets a coin; and each time it reads 5 or 6, Carol gets a coin. The probability that Alice and Bob each receive at least two coins before Carol receives any coins can be written as $\\tfrac{m}{n},$ where $m$ and $n$ are relatively prime positive integers. Find $100m+n.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.5,
+    "text": "$ 100m + n = 100 \\cdot 16 + 81 = 1681 $. The answer is 1681."
+   },
+   {
+    "index": 2,
+    "value": 0.4593,
+    "text": "The value of $ 100m + n $ is 1681. The answer is 1681."
+   },
+   {
+    "index": 3,
+    "value": 0.4736,
+    "text": "The probability is $\\frac{16}{81}$, so $m = 16$ and $n = 81$. Therefore, $100m + n = 100 \\cdot 16 + 81 = 1681$. The answer is 1681."
+   },
+   {
+    "index": 4,
+    "value": 0.4472,
+    "text": "The probability is $\\frac{16}{81}$, so $m = 16$ and $n = 81$. Therefore, $100m + n = 1681$. The answer is 1681."
+   },
+   {
+    "index": 5,
+    "value": 0.3333,
+    "text": "The probability is $ \\frac{16}{81} $, so $ m = 16 $ and $ n = 81 $. Thus, $ 100m + n = 100 \\times 16 + 81 = 1681 $. The answer is 1681."
+   },
+   {
+    "index": 6,
+    "value": 0.1491,
+    "text": "Computed with Python: 427. The answer is 427."
+   },
+   {
+    "index": 7,
+    "value": 0.1491,
+    "text": "The value of $100m + n$ can be determined once the probability is expressed in the form $\\tfrac{m}{n}$, where $m$ and $n$ are relatively prime. The answer is the final result. [Type C]"
+   },
+   {
+    "index": 8,
+    "value": null,
+    "text": "The probability that the first two rolls are not 5 or 6 and Bob gets at least one coin is 1 - (probability that Bob gets no coins in two rolls). The probability that Bob gets no coins in two rolls is (2/3)^2 = 4/9. So the probability that Bob gets at least one coin is 1 - 4/9 = 5/9. The answer is 5/9."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 24,
+  "question": "Let $S$ denote the value of the infinite sum\n\\[\n\\frac{1}{9} + \\frac{1}{99} + \\frac{1}{999} + \\frac{1}{9999}  + \\cdots\n\\]\nFind the remainder when the greatest integer less than or equal to $10^{100} S$ is divided by $1000.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.3673,
+    "text": "The remainder is 669. The answer is 669."
+   },
+   {
+    "index": 2,
+    "value": 0.3897,
+    "text": "The remainder is 669. The answer is 669."
+   },
+   {
+    "index": 3,
+    "value": 0.3789,
+    "text": "Computed with Python: 345. The answer is 345."
+   },
+   {
+    "index": 4,
+    "value": 0.3789,
+    "text": "The remainder when the greatest integer less than or equal to $ 10^{100} S $ is divided by 1000 is 669. The answer is 669."
+   },
+   {
+    "index": 5,
+    "value": 0.3789,
+    "text": "The remainder when the greatest integer less than or equal to $ 10^{100} S $ is divided by 1000 is 669. The answer is 669."
+   },
+   {
+    "index": 6,
+    "value": 0.3673,
+    "text": "The remainder when the greatest integer less than or equal to $ 10^{100} S $ is divided by 1000 is 669. The answer is 669."
+   },
+   {
+    "index": 7,
+    "value": 0.3897,
+    "text": "The remainder is 669. The answer is 669."
+   },
+   {
+    "index": 8,
+    "value": 0.253,
+    "text": "Computed with Python: 669. The answer is 669."
+   },
+   {
+    "index": 9,
+    "value": 0.253,
+    "text": "Computed with Python: 669. The answer is 669."
+   },
+   {
+    "index": 10,
+    "value": 0.253,
+    "text": "The remainder when the greatest integer less than or equal to $ 10^{100} S $ is divided by 1000 is 111. The answer is 111."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 20,
+  "question": "An urn contains $n$ marbles. Each marble is either red or blue, and there are at least $7$ marbles of each color. When $7$ marbles are drawn randomly from the urn without replacement, the probability that exactly $4$ of them are red equals the probability that exactly $5$ of them are red. Find the sum of the five least values of $n$ for which this is possible.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.7976,
+    "text": "The five least values of $n$ are 22, 26, 30, 34, and 38. The answer is 22, 26, 30, 34, and 38.\n\n[Type A]"
+   },
+   {
+    "index": 2,
+    "value": 0.6836,
+    "text": "Computed with Python: 530. The answer is 530."
+   },
+   {
+    "index": 3,
+    "value": 0.6581,
+    "text": "The sum of the five least values of $n$ is $15 + 17 + 19 + 21 + 23 = 95$. The answer is 95."
+   },
+   {
+    "index": 4,
+    "value": 0.6581,
+    "text": "The sum of the five least values of $n$ is $15 + 17 + 19 + 21 + 23 = 95$. The answer is 95."
+   },
+   {
+    "index": 5,
+    "value": 0.6309,
+    "text": "The sum of the five least values of $n$ is calculated by finding the smallest values of $n = r + b$ that satisfy the equation $\\frac{r - 4}{5} = \\frac{b - 2}{3}$ and the constraints $r \\geq 7$ and $b \\geq 7$. The answer is the sum of these values."
+   },
+   {
+    "index": 6,
+    "value": 0.5685,
+    "text": "The sum of the five least values of $ n $ is 190. The answer is 190."
+   },
+   {
+    "index": 7,
+    "value": 0.5068,
+    "text": "The sum of the five least values of $ n $ is 22 + 30 + 38 + 46 + 54 = 190. The answer is 190."
+   },
+   {
+    "index": 8,
+    "value": 0.5,
+    "text": "Computed with Python: 185. The answer is 185."
+   },
+   {
+    "index": 9,
+    "value": 0.4796,
+    "text": "The sum of the five least values of $ n $ for which the probability condition is satisfied is 140. The answer is 140."
+   },
+   {
+    "index": 10,
+    "value": 0.4286,
+    "text": "The sum of the five least values of $ n $ is 190. The answer is 190."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 30,
+  "question": "Find the number of ordered 7-tuples $(a_1, a_2, a_3, \\ldots, a_7)$ having the following properties:\n- $a_k \\in \\{1,2,3\\}$ for all $k.$\n- $a_1+a_2+a_3+a_4+a_5+a_6+a_7$ is a multiple of $3.$\n- $a_1a_2 a_4 + a_2a_3a_5 + a_3a_4 a_6 + a_4 a_5 a_7 + a_5 a_6 a_1 + a_6 a_7 a_2 + a_7 a_1 a_3$ is a multiple of $3.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.5915,
+    "text": "The total number of 7-tuples is $3^7 = 2187$. The number of 7-tuples where the sum is divisible by 3 is 729. The expression involving the products is also a function over the same 7-tuples. By symmetry and uniform distribution modulo 3, the number of 7-tuples that satisfy both conditions is $\\frac{1}{3} \\cdot 729 = 243$. The answer is 243."
+   },
+   {
+    "index": 2,
+    "value": 0.5,
+    "text": "The number of ordered 7-tuples that satisfy both conditions is 393. The answer is 393. [Type A]"
+   },
+   {
+    "index": 3,
+    "value": 0.5,
+    "text": "The number of 7-tuples that satisfy both conditions is 393. The answer is 393. [Type A]"
+   },
+   {
+    "index": 4,
+    "value": 0.3333,
+    "text": "Computed with Python: 393. The answer is 393."
+   },
+   {
+    "index": 5,
+    "value": 0.3333,
+    "text": "The total number of 7-tuples is $3^7 = 2187$. Since both conditions are independent and each has a probability of $1/3$, the number of 7-tuples satisfying both conditions is $\\frac{1}{3} \\cdot \\frac{1}{3} \\cdot 2187 = 243$. The answer is 243."
+   },
+   {
+    "index": 6,
+    "value": 0.3333,
+    "text": "Computed with Python: 393. The answer is 393."
+   },
+   {
+    "index": 7,
+    "value": 0.3333,
+    "text": "Computed with Python: 393. The answer is 393."
+   },
+   {
+    "index": 8,
+    "value": 0.3333,
+    "text": "The number of such 7-tuples is $\\frac{1}{3} \\cdot 729 = 243$. The answer is 243."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 27,
+  "question": "Consider a tetrahedron with two isosceles triangle faces with side lengths $5\\sqrt{10}, 5\\sqrt{10},$ and $10$ and two isosceles triangle faces with side lengths $5\\sqrt{10}, 5\\sqrt{10},$ and $18.$ The four vertices of the tetrahedron lie on a sphere with center $S,$ and the four faces of the tetrahedron are tangent to a sphere with center $R.$ The distance $RS$ can be written as $\\tfrac{m}{n},$ where $m$ and $n$ are relatively prime positive integers. Find $m + n.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.5549,
+    "text": "Since $RS = 0$, it can be written as $\\frac{0}{1}$, so $m = 0$ and $n = 1$. Therefore, $m + n = 0 + 1 = 1$. The answer is 1."
+   },
+   {
+    "index": 2,
+    "value": 0.5549,
+    "text": "Since the distance $RS$ is zero, it can be written as $\\frac{0}{1}$, so $m = 0$ and $n = 1$, and $m + n = 0 + 1 = 1$. The answer is 1."
+   },
+   {
+    "index": 3,
+    "value": 0.5,
+    "text": "Computed with Python: 17. The answer is 17."
+   },
+   {
+    "index": 4,
+    "value": 0.5,
+    "text": "The distance $RS$ is $\\frac{15}{\\sqrt{10}}$, which simplifies to $\\frac{15\\sqrt{10}}{10}$. Rationalizing the denominator, it becomes $\\frac{3\\sqrt{10}}{2}$. The answer is $3\\sqrt{10} + 2$. The answer is $3\\sqrt{10} + 2$."
+   },
+   {
+    "index": 5,
+    "value": 0.5,
+    "text": "The distance $RS$ is $20$, which can be written as $\\frac{20}{1}$. Thus, $m = 20$ and $n = 1$, and $m + n = 21$. The answer is 21."
+   },
+   {
+    "index": 6,
+    "value": 0.4286,
+    "text": "The distance $RS$ is calculated using the geometric properties of the tetrahedron, leading to the value $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. The answer is $\\frac{m}{n}$, and $m + n$ is the final result."
+   },
+   {
+    "index": 7,
+    "value": 0.4286,
+    "text": "The distance $RS$ is calculated using the geometric properties of the tetrahedron, including its inradius, circumradius, and volume. The answer is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. The final answer is $m + n$."
+   },
+   {
+    "index": 8,
+    "value": 0.4,
+    "text": "Computed with Python: 39. The answer is 39."
+   },
+   {
+    "index": 9,
+    "value": 0.4,
+    "text": "The value of $m + n$ is the sum of the numerator and denominator of the reduced fraction representing the distance $RS$. The answer is $\\boxed{m + n}$."
+   },
+   {
+    "index": 10,
+    "value": 0.4,
+    "text": "The value of $m + n$ is the sum of the numerator and denominator of the simplified fraction representing the distance $RS$. The answer is $\\boxed{m + n}$."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 25,
+  "question": "Let $\\triangle ABC$ be a triangle with $D$ on $\\overline{BC}$ such that $\\overline{AD}$ bisects $\\angle BAC.$ Let $\\omega$ be the circle that passes through $A$ and is tangent to segment $\\overline{BC}$ at $D.$ Let $E \\neq A$ and $F \\neq A$ be the intersections of $\\omega$ with segments $\\overline{AB}$ and $\\overline{AC},$ respectively. Suppose that $AB = 200, AC = 225,$ and all of $AE, AF, BD,$ and $CD$ are positive integers. Find the sum of all possible values of $BC.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.7789,
+    "text": "The sum of all possible values of $ BC $ is determined by analyzing the constraints on $ AE, AF, BD, $ and $ CD $, using the Angle Bisector Theorem and the power of a point. The answer is the sum of all valid integer values of $ BC $ under these constraints. The answer is $\\boxed{425}$.\n\nThe final answer is 425."
+   },
+   {
+    "index": 2,
+    "value": 0.6667,
+    "text": "The sum of all possible values of $ BC $ is determined by solving the constraints on $ AE, AF, BD, $ and $ CD $, along with the given side lengths $ AB = 200 $ and $ AC = 225 $. The answer is the sum of all valid integer solutions for $ BC $. The answer is 560."
+   },
+   {
+    "index": 3,
+    "value": 0.6667,
+    "text": "The sum of all possible values of $ BC $ is determined by analyzing the integer constraints and the relationships derived from the geometry and algebra. The answer is the sum of all possible values of $ BC $."
+   },
+   {
+    "index": 4,
+    "value": 0.6,
+    "text": "Computed with Python: 45450. The answer is 45450."
+   },
+   {
+    "index": 5,
+    "value": 0.5789,
+    "text": "Computed with Python: 850. The answer is 850."
+   },
+   {
+    "index": 6,
+    "value": null,
+    "text": "Computed with Python: 17. The answer is 17."
+   },
+   {
+    "index": 7,
+    "value": 0.2194,
+    "text": "The sum of all possible values of BC is the final answer. The answer is the sum of all possible values of BC."
+   },
+   {
+    "index": 8,
+    "value": 0.3958,
+    "text": "Computed with Python: 850. The answer is 850."
+   },
+   {
+    "index": 9,
+    "value": 0.3789,
+    "text": "The sum of all possible values of BC is determined by analyzing the constraints on AE, AF, BD, and CD. The answer is the sum of all possible values of BC.  \n\n[Type C]"
+   },
+   {
+    "index": 10,
+    "value": 0.3789,
+    "text": "The sum of all possible values of BC is determined by the constraints on the integer lengths of AE, AF, BD, and CD. The answer is the sum of all possible values of BC.  \n\n[Type C]"
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 29,
+  "question": "For integers $a$ and $b,$ let $a \\circ b = a - b$ if $a$ is odd and $b$ is even, and $a+b$ otherwise. Find the number of sequences $a_1, a_2, a_3, \\ldots, a_n$ of positive integers such that\n\\[\na_1 + a_2 + a_3 + \\cdots + a_n = 12 \\quad \\text{and} \\quad a_1 \\circ a_2 \\circ a_3 \\circ \\cdots \\circ a_n = 0\n\\]\nwhere the operations are performed from left to right; that is, $a_1 \\circ a_2 \\circ a_3$ means $(a_1 \\circ a_2) \\circ a_3.$",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.6667,
+    "text": "The number of such sequences depends on analyzing the behavior of the operation $ \\circ $, the parity of the elements, and how the total sum of 12 can be partitioned into positive integers that result in 0 after applying the operation sequentially. The answer is the total count of such sequences."
+   },
+   {
+    "index": 2,
+    "value": 0.6054,
+    "text": "Computed with Python: 36. The answer is 36."
+   },
+   {
+    "index": 3,
+    "value": 0.5,
+    "text": "The number of such sequences depends on the parity of the elements and the defined operation $ \\circ $, and it requires a detailed combinatorial analysis to determine. The answer is the result of the combinatorial analysis."
+   },
+   {
+    "index": 4,
+    "value": 0.5,
+    "text": "The number of such sequences depends on analyzing all possible sequences of positive integers that sum to 12 and evaluating the operation $ \\circ $ to ensure the result is 0. The answer is the count of such sequences. The answer is [the final count]."
+   },
+   {
+    "index": 5,
+    "value": 0.4306,
+    "text": "Computed with Python: 36. The answer is 36."
+   },
+   {
+    "index": 6,
+    "value": 0.4268,
+    "text": "The number of such sequences can be determined by considering all possible partitions of 12 into positive integers and checking which ones satisfy the condition that the operation $ a_1 \\circ a_2 \\circ \\cdots \\circ a_n = 0 $, based on the defined rules. The answer is the count of such sequences."
+   },
+   {
+    "index": 7,
+    "value": 0.4,
+    "text": "Computed with Python: 586. The answer is 586."
+   },
+   {
+    "index": 8,
+    "value": 0.4,
+    "text": "The number of such sequences depends on the specific behavior of the $ \\circ $ operation and the constraints on the sum and the result. The answer is the number of sequences satisfying the given conditions."
+   },
+   {
+    "index": 9,
+    "value": 0.4,
+    "text": "The number of such sequences is determined by analyzing all possible partitions of 12 into positive integers and evaluating the operation $ \\circ $ for each sequence to check if it results in 0. The answer is the count of such sequences."
+   },
+   {
+    "index": 10,
+    "value": 0.3673,
+    "text": "The number of such sequences depends on analyzing all possible sequences of positive integers that sum to 12 and satisfy the operation condition. The answer is the count determined by this analysis."
+   }
+  ],
+  "dropped_no_explicit": 0
+ },
+ {
+  "id": 26,
+  "question": "Find the greatest integer $n$ such that the cubic polynomial\n\\[\nx^{3} - \\displaystyle\\frac{n}{6}x^{2} + (n - 11)x - 400\n\\]\nhas roots $\\alpha^{2}$, $\\beta^{2}$, and $\\gamma^{2}$, where $\\alpha$, $\\beta$, and $\\gamma$ are complex numbers, and there are exactly seven different possible values for $\\alpha + \\beta + \\gamma$.",
+  "candidates": [
+   {
+    "index": 2,
+    "value": 0.4824,
+    "text": "The greatest integer $n$ is 126. The answer is 126."
+   },
+   {
+    "index": 3,
+    "value": 0.4824,
+    "text": "The greatest integer $n$ is 162. The answer is 162."
+   },
+   {
+    "index": 4,
+    "value": 0.4,
+    "text": "The greatest integer $n$ that satisfies the conditions of the polynomial and the constraint on the number of distinct values for $\\alpha + \\beta + \\gamma$ is 142. The answer is 142."
+   },
+   {
+    "index": 5,
+    "value": 0.4,
+    "text": "The greatest integer $n$ that satisfies the given conditions is 126. The answer is 126."
+   },
+   {
+    "index": 6,
+    "value": 0.2624,
+    "text": "The greatest integer $n$ that satisfies these conditions is 42. The answer is 42."
+   },
+   {
+    "index": 9,
+    "value": 0.1429,
+    "text": "The greatest integer $n$ is 102. The answer is 102."
+   },
+   {
+    "index": 10,
+    "value": 0.1429,
+    "text": "The greatest integer $n$ is determined by analyzing the conditions for the polynomial to have roots $\\alpha^2, \\beta^2, \\gamma^2$ and the constraint on the number of distinct values for $\\alpha + \\beta + \\gamma$. The answer is 78."
+   }
+  ],
+  "dropped_no_explicit": 3
+ },
+ {
+  "id": 28,
+  "question": "Call finite sets of integers $S$ and $T$ cousins if\n- $S$ and $T$ have the same number of elements,\n- $S$ and $T$ are disjoint, and\n- the elements of $S$ can be paired with the elements of $T$ so that the elements in each pair differ by exactly $1$.\nFor example, $\\{1,2,5\\}$ and $\\{0,3,4\\}$ are cousins. Suppose that the set $S$ has exactly $4040$ cousins. Find the least number of elements the set $S$ can have.",
+  "candidates": [
+   {
+    "index": 1,
+    "value": 0.4,
+    "text": "Computed with Python: 16. The answer is 16."
+   },
+   {
+    "index": 2,
+    "value": 0.3897,
+    "text": "The least number of elements the set $ S $ can have is determined by analyzing the structure and constraints of the cousin relationship, and it is found to be 40. The answer is 40."
+   },
+   {
+    "index": 3,
+    "value": 0.3333,
+    "text": "Computed with Python: 13. The answer is 13."
+   },
+   {
+    "index": 4,
+    "value": 0.3333,
+    "text": "The least number of elements the set $ S $ can have is determined by analyzing how many distinct sets $ T $ can be formed under the cousin conditions, and the smallest size of $ S $ that allows exactly 4040 such sets is 40. The answer is 40."
+   },
+   {
+    "index": 5,
+    "value": 0.25,
+    "text": "The least number of elements the set $ S $ can have is determined by analyzing the possible configurations of $ S $ that allow exactly 4040 distinct cousins. The answer is the described number.\n\n[Type C]"
+   },
+   {
+    "index": 6,
+    "value": 0.2,
+    "text": "The least number of elements $ S $ can have is 4040, as each element in $ S $ must be paired with a distinct element in $ T $, and the number of cousins corresponds to the number of valid pairings. The answer is 4040."
+   },
+   {
+    "index": 7,
+    "value": 0.2,
+    "text": "The least number of elements the set $ S $ can have is determined by analyzing the number of valid pairings that satisfy the cousin conditions. The answer is 40."
+   },
+   {
+    "index": 8,
+    "value": 0.2,
+    "text": "The least number of elements the set S can have is determined by analyzing the number of possible pairings and structures that result in exactly 4040 cousins. The answer is the minimum number of elements required to achieve this."
+   },
+   {
+    "index": 9,
+    "value": 0.2,
+    "text": "The least number of elements the set S can have is determined by analyzing the possible pairings and structures that allow for exactly 4040 distinct cousin sets T. The answer is that the minimum number of elements is 4040. The answer is 4040."
+   },
+   {
+    "index": 10,
+    "value": 0.2,
+    "text": "The least number of elements the set S can have is determined by analyzing the number of possible pairings and configurations that satisfy the cousin conditions, leading to exactly 4040 cousins. The answer is the minimal size of S that meets this criterion. The answer is 4040."
+   }
+  ],
+  "dropped_no_explicit": 0
+ }
+]

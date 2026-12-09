@@ -1,0 +1,1444 @@
+[
+ {
+  "id": 1,
+  "groups": [
+   {
+    "answer": "277",
+    "votes": 4,
+    "mean_value": 0.7959,
+    "members": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "answer": "252/25",
+    "votes": 3,
+    "mean_value": 0.634367,
+    "members": [
+     5,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "36/5",
+    "votes": 1,
+    "mean_value": 0.7372,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "18/5",
+    "votes": 1,
+    "mean_value": 0.4423,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [
+   10
+  ],
+  "tie": false,
+  "winner": "277"
+ },
+ {
+  "id": 2,
+  "groups": [
+   {
+    "answer": "4080",
+    "votes": 2,
+    "mean_value": 0.6394,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "62",
+    "votes": 2,
+    "mean_value": 0.4841,
+    "members": [
+     3,
+     4
+    ]
+   },
+   {
+    "answer": "4056",
+    "votes": 2,
+    "mean_value": 0.4,
+    "members": [
+     5,
+     6
+    ]
+   },
+   {
+    "answer": "139",
+    "votes": 2,
+    "mean_value": 0.4158,
+    "members": [
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "4081",
+    "votes": 2,
+    "mean_value": 0.3894,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": true,
+  "winner": "4080"
+ },
+ {
+  "id": 3,
+  "groups": [
+   {
+    "answer": "13759",
+    "votes": 4,
+    "mean_value": 0.638875,
+    "members": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "answer": "125663.70614359173",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "361/625",
+    "votes": 3,
+    "mean_value": 0.133333,
+    "members": [
+     6,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "3759/10000",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [
+   7
+  ],
+  "tie": false,
+  "winner": "13759"
+ },
+ {
+  "id": 4,
+  "groups": [
+   {
+    "answer": "66",
+    "votes": 1,
+    "mean_value": 1.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "40",
+    "votes": 3,
+    "mean_value": 0.880067,
+    "members": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "answer": "70",
+    "votes": 3,
+    "mean_value": 0.6226,
+    "members": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "38",
+    "votes": 1,
+    "mean_value": 0.6667,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "41",
+    "votes": 1,
+    "mean_value": 0.6,
+    "members": [
+     9
+    ]
+   },
+   {
+    "answer": "45",
+    "votes": 1,
+    "mean_value": 0.6,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": true,
+  "winner": "40"
+ },
+ {
+  "id": 5,
+  "groups": [
+   {
+    "answer": "29/36",
+    "votes": 2,
+    "mean_value": 0.21155,
+    "members": [
+     1,
+     3
+    ]
+   },
+   {
+    "answer": "1/9",
+    "votes": 1,
+    "mean_value": 0.1902,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "65",
+    "votes": 2,
+    "mean_value": 0.1549,
+    "members": [
+     5,
+     8
+    ]
+   },
+   {
+    "answer": "9",
+    "votes": 1,
+    "mean_value": 0.1549,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "23",
+    "votes": 1,
+    "mean_value": 0.1549,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [
+   4,
+   7,
+   10
+  ],
+  "tie": true,
+  "winner": "29/36"
+ },
+ {
+  "id": 6,
+  "groups": [
+   {
+    "answer": "231",
+    "votes": 1,
+    "mean_value": 0.8248,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "441",
+    "votes": 2,
+    "mean_value": 0.5757,
+    "members": [
+     2,
+     6
+    ]
+   },
+   {
+    "answer": "170240",
+    "votes": 1,
+    "mean_value": 0.6581,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "3364",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "485165195.4097903",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "2026",
+    "votes": 2,
+    "mean_value": 0.24235,
+    "members": [
+     7,
+     9
+    ]
+   }
+  ],
+  "invalid": [
+   8,
+   10
+  ],
+  "tie": true,
+  "winner": "441"
+ },
+ {
+  "id": 7,
+  "groups": [
+   {
+    "answer": "396",
+    "votes": 3,
+    "mean_value": 0.600233,
+    "members": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "answer": "2139",
+    "votes": 2,
+    "mean_value": 0.50405,
+    "members": [
+     3,
+     7
+    ]
+   },
+   {
+    "answer": "516",
+    "votes": 1,
+    "mean_value": 0.4,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "240",
+    "votes": 2,
+    "mean_value": 0.36665,
+    "members": [
+     6,
+     9
+    ]
+   },
+   {
+    "answer": "276",
+    "votes": 2,
+    "mean_value": 0.34545,
+    "members": [
+     8,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "396"
+ },
+ {
+  "id": 8,
+  "groups": [
+   {
+    "answer": "244",
+    "votes": 6,
+    "mean_value": 0.6186,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "13122",
+    "votes": 1,
+    "mean_value": 0.5897,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "160",
+    "votes": 1,
+    "mean_value": 0.5,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "26244",
+    "votes": 2,
+    "mean_value": 0.4,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "244"
+ },
+ {
+  "id": 9,
+  "groups": [
+   {
+    "answer": "133",
+    "votes": 2,
+    "mean_value": 0.4,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "3/4",
+    "votes": 2,
+    "mean_value": 0.2,
+    "members": [
+     3,
+     4
+    ]
+   },
+   {
+    "answer": "28",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     10
+    ]
+   },
+   {
+    "answer": "7",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "3",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     8,
+     9
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": true,
+  "winner": "133"
+ },
+ {
+  "id": 10,
+  "groups": [
+   {
+    "answer": "126",
+    "votes": 1,
+    "mean_value": 0.8333,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "168",
+    "votes": 4,
+    "mean_value": 0.5,
+    "members": [
+     2,
+     3,
+     4,
+     10
+    ]
+   },
+   {
+    "answer": "148",
+    "votes": 3,
+    "mean_value": 0.3919,
+    "members": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "135.8486",
+    "votes": 1,
+    "mean_value": 0.3333,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "336",
+    "votes": 1,
+    "mean_value": 0.3333,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "168"
+ },
+ {
+  "id": 11,
+  "groups": [
+   {
+    "answer": "56",
+    "votes": 6,
+    "mean_value": 0.3402,
+    "members": [
+     1,
+     4,
+     5,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "answer": "360",
+    "votes": 2,
+    "mean_value": 0.4921,
+    "members": [
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "680",
+    "votes": 2,
+    "mean_value": 0.2387,
+    "members": [
+     6,
+     8
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "56"
+ },
+ {
+  "id": 12,
+  "groups": [
+   {
+    "answer": "55",
+    "votes": 1,
+    "mean_value": 0.4387,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "4886425",
+    "votes": 1,
+    "mean_value": 0.4286,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "12/5",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "124/39",
+    "votes": 1,
+    "mean_value": 0.4,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "invalid": [
+   4,
+   6
+  ],
+  "tie": true,
+  "winner": "55"
+ },
+ {
+  "id": 13,
+  "groups": [
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.2972,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "501",
+    "votes": 4,
+    "mean_value": 0.2401,
+    "members": [
+     2,
+     4,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "502",
+    "votes": 3,
+    "mean_value": 0.269133,
+    "members": [
+     3,
+     5,
+     7
+    ]
+   },
+   {
+    "answer": "58",
+    "votes": 1,
+    "mean_value": 0.247,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "251",
+    "votes": 1,
+    "mean_value": 0.2,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "501"
+ },
+ {
+  "id": 15,
+  "groups": [
+   {
+    "answer": "630",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "37693212",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "167729959",
+    "votes": 2,
+    "mean_value": 0.4,
+    "members": [
+     3,
+     4
+    ]
+   },
+   {
+    "answer": "1134",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "893025",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "50101",
+    "votes": 1,
+    "mean_value": 0.2,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [
+   9
+  ],
+  "tie": true,
+  "winner": "167729959"
+ },
+ {
+  "id": 16,
+  "groups": [
+   {
+    "answer": "28",
+    "votes": 1,
+    "mean_value": 1.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "32",
+    "votes": 3,
+    "mean_value": 0.9891,
+    "members": [
+     2,
+     3,
+     6
+    ]
+   },
+   {
+    "answer": "42",
+    "votes": 4,
+    "mean_value": 0.9,
+    "members": [
+     4,
+     5,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "178",
+    "votes": 2,
+    "mean_value": 0.6982,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "42"
+ },
+ {
+  "id": 17,
+  "groups": [
+   {
+    "answer": "243",
+    "votes": 2,
+    "mean_value": 0.63635,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "11.489",
+    "votes": 1,
+    "mean_value": 0.3333,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "4.58257569495584",
+    "votes": 4,
+    "mean_value": 0.2,
+    "members": [
+     4,
+     5,
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "22.627416997969522",
+    "votes": 1,
+    "mean_value": 0.2,
+    "members": [
+     7
+    ]
+   }
+  ],
+  "invalid": [
+   9,
+   10
+  ],
+  "tie": false,
+  "winner": "4.58257569495584"
+ },
+ {
+  "id": 18,
+  "groups": [
+   {
+    "answer": "507",
+    "votes": 5,
+    "mean_value": 0.29386,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "2017",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "2018",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "126",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "507"
+ },
+ {
+  "id": 19,
+  "groups": [
+   {
+    "answer": "279",
+    "votes": 5,
+    "mean_value": 0.44896,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "answer": "153",
+    "votes": 2,
+    "mean_value": 0.48605,
+    "members": [
+     5,
+     10
+    ]
+   },
+   {
+    "answer": "27",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "100",
+    "votes": 1,
+    "mean_value": 0.4,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "279"
+ },
+ {
+  "id": 20,
+  "groups": [
+   {
+    "answer": "190",
+    "votes": 6,
+    "mean_value": 0.738633,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "150",
+    "votes": 2,
+    "mean_value": 0.67615,
+    "members": [
+     5,
+     6
+    ]
+   },
+   {
+    "answer": "85",
+    "votes": 1,
+    "mean_value": 0.5,
+    "members": [
+     9
+    ]
+   },
+   {
+    "answer": "110",
+    "votes": 1,
+    "mean_value": 0.4975,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "190"
+ },
+ {
+  "id": 21,
+  "groups": [
+   {
+    "answer": "78",
+    "votes": 1,
+    "mean_value": 0.737,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 5,
+    "mean_value": 0.5543,
+    "members": [
+     3,
+     4,
+     5,
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "80",
+    "votes": 1,
+    "mean_value": 0.4566,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [
+   1,
+   7,
+   10
+  ],
+  "tie": false,
+  "winner": "0"
+ },
+ {
+  "id": 22,
+  "groups": [
+   {
+    "answer": "554",
+    "votes": 2,
+    "mean_value": 0.4444,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "102",
+    "votes": 2,
+    "mean_value": 0.3212,
+    "members": [
+     3,
+     5
+    ]
+   },
+   {
+    "answer": "227",
+    "votes": 1,
+    "mean_value": 0.3603,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "5/3",
+    "votes": 1,
+    "mean_value": 0.2076,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "1681",
+    "votes": 2,
+    "mean_value": 0.2,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [
+   7,
+   8
+  ],
+  "tie": true,
+  "winner": "554"
+ },
+ {
+  "id": 23,
+  "groups": [
+   {
+    "answer": "49",
+    "votes": 1,
+    "mean_value": 0.3996,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "32",
+    "votes": 1,
+    "mean_value": 0.3697,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "125",
+    "votes": 5,
+    "mean_value": 0.34858,
+    "members": [
+     3,
+     4,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "answer": "100",
+    "votes": 2,
+    "mean_value": 0.3088,
+    "members": [
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "25",
+    "votes": 1,
+    "mean_value": 0.3095,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "125"
+ },
+ {
+  "id": 24,
+  "groups": [
+   {
+    "answer": "669",
+    "votes": 10,
+    "mean_value": 0.47305,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "669"
+ },
+ {
+  "id": 25,
+  "groups": [
+   {
+    "answer": "8491500",
+    "votes": 1,
+    "mean_value": 0.7897,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "275",
+    "votes": 1,
+    "mean_value": 0.75,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "1025",
+    "votes": 1,
+    "mean_value": 0.625,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "255",
+    "votes": 1,
+    "mean_value": 0.6016,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "850",
+    "votes": 1,
+    "mean_value": 0.6369,
+    "members": [
+     6
+    ]
+   }
+  ],
+  "invalid": [
+   2,
+   7,
+   8
+  ],
+  "tie": true,
+  "winner": "8491500"
+ },
+ {
+  "id": 26,
+  "groups": [
+   {
+    "answer": "1000",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "120",
+    "votes": 1,
+    "mean_value": 0.5897,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "108",
+    "votes": 1,
+    "mean_value": 0.5442,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "66",
+    "votes": 3,
+    "mean_value": 0.432533,
+    "members": [
+     4,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.4539,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "100",
+    "votes": 1,
+    "mean_value": 0.3673,
+    "members": [
+     8
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "66"
+ },
+ {
+  "id": 27,
+  "groups": [
+   {
+    "answer": "139",
+    "votes": 1,
+    "mean_value": 0.5,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 1,
+    "mean_value": 0.5,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "113",
+    "votes": 1,
+    "mean_value": 0.3095,
+    "members": [
+     9
+    ]
+   },
+   {
+    "answer": "41",
+    "votes": 1,
+    "mean_value": 0.2958,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8
+  ],
+  "tie": true,
+  "winner": "139"
+ },
+ {
+  "id": 28,
+  "groups": [
+   {
+    "answer": "13",
+    "votes": 5,
+    "mean_value": 0.3512,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "answer": "12",
+    "votes": 4,
+    "mean_value": 0.2447,
+    "members": [
+     6,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "answer": "4040",
+    "votes": 1,
+    "mean_value": 0.2,
+    "members": [
+     8
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "13"
+ },
+ {
+  "id": 29,
+  "groups": [
+   {
+    "answer": "22",
+    "votes": 2,
+    "mean_value": 0.71425,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "14",
+    "votes": 1,
+    "mean_value": 0.4728,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "157",
+    "votes": 2,
+    "mean_value": 0.4728,
+    "members": [
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "3",
+    "votes": 1,
+    "mean_value": 0.453,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "256",
+    "votes": 1,
+    "mean_value": 0.453,
+    "members": [
+     9
+    ]
+   },
+   {
+    "answer": "35",
+    "votes": 1,
+    "mean_value": 0.453,
+    "members": [
+     10
+    ]
+   }
+  ],
+  "invalid": [
+   3,
+   4
+  ],
+  "tie": true,
+  "winner": "22"
+ },
+ {
+  "id": 30,
+  "groups": [
+   {
+    "answer": "393",
+    "votes": 6,
+    "mean_value": 0.474233,
+    "members": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "369",
+    "votes": 2,
+    "mean_value": 0.53955,
+    "members": [
+     2,
+     6
+    ]
+   },
+   {
+    "answer": "1107",
+    "votes": 2,
+    "mean_value": 0.5,
+    "members": [
+     9,
+     10
+    ]
+   }
+  ],
+  "invalid": [],
+  "tie": false,
+  "winner": "393"
+ }
+]
