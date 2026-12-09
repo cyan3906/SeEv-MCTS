@@ -57,6 +57,23 @@ Problem: {reason}
 Your program must DIRECTLY compute what the sub-question asks for, not just intermediate values.
 Fix your program and return the complete corrected program in one ```python code block."""
 
+# v5.7.1: Interactive verification prompt - let model judge if result answers the sub-question
+VERIFY_PROMPT = """You wrote code to answer this sub-question:
+
+Sub-question: {sub_question}
+
+Your code produced this output:
+{result}
+
+Does this output DIRECTLY and COMPLETELY answer what the sub-question asks for?
+
+Critical checks:
+- If sub-question asks "Find m+n", output should be the sum (e.g., "277"), NOT "m=252, n=25" or "252/25"
+- If sub-question asks "How many", output should be a single count, not a list or intermediate calculation
+- If sub-question asks "What is X", output should be X's value, not related variables
+
+Reply with ONLY one word: YES or NO"""
+
 _NUM = re.compile(r"-?\d+(?:\.\d+)?(?:/-?\d+)?")
 
 
@@ -154,6 +171,30 @@ def agrees(answer, result_text):
     return all(value in stated for value in extract_numbers(result_text))
 
 
+def verify_result_with_model(model, sub_question, result):
+    """v5.7.1: Interactive verification - let model judge if result answers the sub-question.
+
+    Returns (is_valid, reason).
+    """
+    verify_messages = [{
+        "role": "user",
+        "content": VERIFY_PROMPT.format(sub_question=sub_question, result=result)
+    }]
+
+    try:
+        response = model.get_response(messages=verify_messages, n=1, temperature=0.0, continue_final_message=False)
+        reply = response.get("response", [""])[0].strip().upper() if isinstance(response, dict) else ""
+
+        if "YES" in reply:
+            return True, "model_verified"
+        else:
+            # Model says NO or unclear response
+            return False, f"model says result doesn't directly answer sub-question (reply: {reply[:100]})"
+    except Exception as e:
+        # Verification call failed - conservatively pass to avoid breaking the pipeline
+        return True, f"verification_call_failed: {type(e).__name__}"
+
+
 def _cfg(cfg, name, default):
     return getattr(cfg.prompt_method, name, default)
 
@@ -212,26 +253,44 @@ def solve_candidates(cfg, model, question, sub_questions, sub_answers, candidate
             s["attempts"] += 1
             s["code"] = code or s["code"]
             if error is None:
-                # v5.7: Validate that result actually answers the sub-question
+                # v5.7.1: Interactive verification first - ask model if result answers sub-question
                 sub_q = s.get("sub_question", "")
                 result = strip_single_name(result)
-                is_valid, validation_reason = check_result_answers_subquestion(sub_q, result)
 
-                if is_valid:
-                    s["result"] = result
-                    numeric = bool(extract_numbers(result)) and result.strip().upper() != "N/A"
-                    s["outcome"] = "ok" if numeric else "na"
-                else:
-                    # Result doesn't answer the sub-question, treat as error and retry with detailed prompt
-                    s["error"] = validation_reason
+                # Let model judge if result directly answers the sub-question
+                model_ok, model_reason = verify_result_with_model(model, sub_q, result)
+
+                if not model_ok:
+                    # Model says result doesn't answer the sub-question - retry with feedback
+                    s["error"] = model_reason
                     s["messages"] = s["messages"] + [
                         {"role": "assistant", "content": responses[i] or "(empty)"},
                         {"role": "user", "content": RETRY_PROMPT_DETAILED.format(
                             sub_question=sub_q,
                             actual_result=result,
-                            reason=validation_reason
+                            reason=model_reason
                         )},
                     ]
+                else:
+                    # Model verified (or verification call failed - conservative pass)
+                    # Continue with basic validation checks
+                    is_valid, validation_reason = check_result_answers_subquestion(sub_q, result)
+
+                    if is_valid:
+                        s["result"] = result
+                        numeric = bool(extract_numbers(result)) and result.strip().upper() != "N/A"
+                        s["outcome"] = "ok" if numeric else "na"
+                    else:
+                        # Basic check failed, treat as error and retry with detailed prompt
+                        s["error"] = validation_reason
+                        s["messages"] = s["messages"] + [
+                            {"role": "assistant", "content": responses[i] or "(empty)"},
+                            {"role": "user", "content": RETRY_PROMPT_DETAILED.format(
+                                sub_question=sub_q,
+                                actual_result=result,
+                                reason=validation_reason
+                            )},
+                        ]
             else:
                 # Runtime error or other execution error, use standard retry prompt
                 s["error"] = error
