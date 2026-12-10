@@ -1,0 +1,15 @@
+name: aime2026
+input_file: D:\New_AS_project_latest\SeEv-MCTS-dev\SeEv-MCTS-dev\data\AIME2026\aime2026.jsonl
+max_samples: null
+
+# Problem-type split following the v5.6 solver-type tags:
+#   A = numeric calculation / enumeration / counting / probability
+#   B = symbolic algebra / equations / functions / sequences
+#   C = geometry / spatial modeling
+# A problem is labeled by its dominant method; some span more than one type.
+# ids are the "id" field in aime2026.jsonl (1-30).
+# Borderline: id 21 (circle tangent to a parabola) is tagged C, id 1 (rate equations) is tagged B.
+types:
+  A: [2, 4, 7, 8, 9, 11, 13, 15, 17, 19, 20, 22, 28, 29, 30]
+  B: [1, 6, 16, 24, 26]
+  C: [3, 5, 10, 12, 14, 18, 21, 23, 25, 27]

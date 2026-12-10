@@ -1,0 +1,14 @@
+name: aime24
+input_file: D:\New_AS_project_latest\SeEv-MCTS-dev\SeEv-MCTS-dev\data\AIME24_25\aime24.jsonl
+max_samples: null
+
+# Problem-type split following the v5.6 solver-type tags:
+#   A = numeric calculation / enumeration / counting / probability
+#   B = symbolic algebra / equations / functions / sequences
+#   C = geometry / spatial modeling
+# A problem is labeled by its dominant method; some span more than one type.
+# ids are the "id" field in aime24.jsonl (60-89).
+types:
+  A: [62, 68, 69, 71, 75, 77, 80, 81, 82, 83, 86, 87, 89]
+  B: [60, 63, 64, 67, 79, 84]
+  C: [61, 65, 66, 70, 72, 73, 74, 76, 78, 85, 88]
