@@ -4,6 +4,7 @@ import json
 from pydantic import BaseModel
 from typing import List, Dict, Any
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from .prompts import system_prompt
 
@@ -12,66 +13,77 @@ class Answer(BaseModel):
     answer: str
 
 def generate_reasoning_path(query: str, img_path: str, model, temperature: float = 0.7) -> Dict[str, Any]:
-    """生成一条推理路径和答案"""
-    image_url = img_path
+    """生成一条推理路径和答案（修复版 - 参考 Best-of-N 成功实现）"""
 
-    prompt = f"""
-Please solve the following problem step by step and provide your final answer.
+    # 简化提示词，不要求 JSON 格式
+    prompt = f"""Solve this problem step by step:
 
-**Problem**:
 {query}
 
-**Instructions**:
-1. Show your reasoning process clearly
-2. Provide the final answer (just the answer itself, without extra explanation)
-
-Please respond in JSON format:
-{{
-    "reasoning": "your step-by-step reasoning",
-    "answer": "your final answer (number, expression, or short text)"
-}}
-"""
+Think through it carefully and give your final numerical answer."""
 
     messages = [
-        {"role": "system", "content": system_prompt},
-        {
-            "role": "user",
-            "content": prompt,
-        },
+        {"role": "user", "content": prompt}
     ]
-
-    # 如果有图片，添加图片内容
-    if img_path and img_path.strip():
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "image_url",
-                        "image_url": image_url,
-                    },
-                    {"type": "text", "text": prompt},
-                ],
-            },
-        ]
 
     try:
         response = model.get_response(messages=messages, json_format=None, temperature=temperature)
-        response_text = response["response"][0] if isinstance(response["response"], list) else response["response"]
 
-        if isinstance(response_text, str):
-            response_data = json.loads(response_text)
-        else:
-            response_data = response_text
+        # 健壮的响应处理
+        response_text = None
+        if isinstance(response, dict):
+            if "response" in response:
+                resp = response["response"]
+                if isinstance(resp, list) and len(resp) > 0:
+                    response_text = resp[0]
+                elif isinstance(resp, str):
+                    response_text = resp
+            elif "content" in response:
+                response_text = response["content"]
+        elif isinstance(response, str):
+            response_text = response
+
+        if not response_text:
+            print(f"[WARNING] Empty response: {response}")
+            return {
+                "reasoning": "Empty response",
+                "answer": "",
+                "raw_response": str(response)
+            }
+
+        # 从响应中提取答案（不依赖 JSON）
+        # 尝试多种模式
+        import re
+
+        # 模式1: "The final answer is 123" 或 "答案是 123"
+        patterns = [
+            r'(?:final answer is|answer is|答案是)[：:\s]*(\d+)',
+            r'\\boxed\{(\d+)\}',  # LaTeX boxed
+            r'(?:therefore|thus|so)[,\s]+(?:the answer is\s+)?(\d+)',
+            r'=\s*(\d+)\s*$',  # 结尾的 = 123
+        ]
+
+        answer = ""
+        for pattern in patterns:
+            match = re.search(pattern, response_text, re.IGNORECASE)
+            if match:
+                answer = match.group(1)
+                break
+
+        # 如果还是没找到，取最后一个数字
+        if not answer:
+            numbers = re.findall(r'\b\d+\b', response_text)
+            if numbers:
+                answer = numbers[-1]
 
         return {
-            "reasoning": response_data.get("reasoning", ""),
-            "answer": response_data.get("answer", "").strip(),
+            "reasoning": response_text[:500],  # 只保留前500字符作为推理过程
+            "answer": answer.strip(),
             "raw_response": response_text
         }
+
     except Exception as e:
-        print(f"Error generating reasoning path: {str(e)}")
+        print(f"[ERROR] generate_reasoning_path failed: {e}")
         return {
             "reasoning": f"Error: {str(e)}",
             "answer": "",
@@ -103,9 +115,9 @@ def normalize_answer(answer: str) -> str:
 
     return normalized
 
-def self_consistency_forward(query: str, img_path: str, model, n: int = 5, temperature: float = 0.7) -> Dict[str, Any]:
+def self_consistency_forward(query: str, img_path: str, model, n: int = 5, temperature: float = 0.7, max_workers: int = 6) -> Dict[str, Any]:
     """
-    Self-Consistency 方法实现
+    Self-Consistency 方法实现（支持并发）
 
     通过采样多条推理路径，然后通过多数投票选择最一致的答案
 
@@ -115,19 +127,38 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
         model: 语言模型
         n: 采样的推理路径数量
         temperature: 采样温度（建议 0.7-1.0 以获得多样性）
+        max_workers: 最大并发数
 
     Returns:
         包含最终答案和投票信息的字典
     """
-    print(f"[Self-Consistency] Generating {n} reasoning paths...")
+    print(f"[Self-Consistency] Generating {n} reasoning paths with {max_workers} concurrent workers...")
 
-    # 第一步：生成 N 条不同的推理路径
+    # 第一步：并发生成 N 条不同的推理路径
     reasoning_paths = []
-    for i in range(n):
-        print(f"[Self-Consistency] Generating path {i+1}/{n}...")
-        path = generate_reasoning_path(query, img_path, model, temperature)
-        reasoning_paths.append(path)
-        time.sleep(0.5)  # 避免API限流
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_to_idx = {
+            executor.submit(generate_reasoning_path, query, img_path, model, temperature): i
+            for i in range(n)
+        }
+
+        for future in as_completed(future_to_idx):
+            idx = future_to_idx[future]
+            try:
+                path = future.result()
+                reasoning_paths.append((idx, path))
+                print(f"[Self-Consistency] Generated path {len(reasoning_paths)}/{n}")
+            except Exception as e:
+                print(f"[Self-Consistency] Error generating path {idx}: {e}")
+                reasoning_paths.append((idx, {
+                    "reasoning": f"Error: {str(e)}",
+                    "answer": "",
+                    "raw_response": ""
+                }))
+
+    # 按索引排序
+    reasoning_paths.sort(key=lambda x: x[0])
+    reasoning_paths = [p[1] for p in reasoning_paths]
 
     # 第二步：收集所有答案
     answers = [path["answer"] for path in reasoning_paths if path["answer"]]

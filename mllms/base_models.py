@@ -86,6 +86,8 @@ from prompt_methods.mctsv8_vpw_rescoring_v2.chartqa_mcts import (
 # v5 series imports
 from prompt_methods.mctsv8_vpw_v5_5.chartqa_mcts import mcts_forward_vpw_v5_5
 from prompt_methods.mctsv8_vpw_v5_7.chartqa_mcts import mcts_forward_vpw_v5_6 as mcts_forward_vpw_v5_7
+from prompt_methods.mctsv8_vpw_v5_6_1.chartqa_mcts import mcts_forward_vpw_v5_6 as mcts_forward_vpw_v5_6_1
+from prompt_methods.mctsv8_vpw_v5_7_2.chartqa_mcts import mcts_forward_vpw_v5_6 as mcts_forward_vpw_v5_7_2
 # from prompt_methods.mctsv8v2.chartqa_mcts import mcts_forward_v8v2
 # from prompt_methods.mctsv8v3.chartqa_mcts import mcts_forward_v8v3
 
@@ -1529,6 +1531,30 @@ class Model():
                 # v5.7 has its own entry point (own generation/code_exec); without this branch it fell through
                 # to the generic v5 branch below and silently ran v5.5 code.
                 return mcts_forward_vpw_v5_7(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v5_6_1":
+                # v5.6.1 has its own entry point (B-type code execution); must precede the generic v5 branch.
+                return mcts_forward_vpw_v5_6_1(
+                    input_text,
+                    image_path,
+                    is_pkl,
+                    tree_save_path,
+                    self.model,
+                    self.cfg,
+                    embedding_model=self.embedding_model,
+                )
+
+            elif self.prompt_cfg.name == "mctsv8_vpw_v5_7_2":
+                # v5.7.2 has its own entry point (v5.7.1 + B-type code execution); must precede the generic v5 branch.
+                return mcts_forward_vpw_v5_7_2(
                     input_text,
                     image_path,
                     is_pkl,
