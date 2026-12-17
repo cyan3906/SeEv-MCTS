@@ -1,0 +1,1667 @@
+{
+ "1": {
+  "gold": "277",
+  "winner": "277",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "277",
+    "votes": 8,
+    "mean_value": 0.791666625,
+    "members": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "252/25",
+    "votes": 2,
+    "mean_value": 0.625894,
+    "members": [
+     8,
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "277",
+  "old_correct_last_row": true
+ },
+ "2": {
+  "gold": "62",
+  "winner": "62",
+  "correct": true,
+  "tie": true,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "62",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     9
+    ]
+   },
+   {
+    "answer": "513",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "32",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "277",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "139",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "4062",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "55",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "513",
+  "old_correct_last_row": false
+ },
+ "3": {
+  "gold": "79",
+  "winner": "125663.70614359173",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   6,
+   7
+  ],
+  "groups": [
+   {
+    "answer": "125663.70614359173",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     4,
+     5
+    ]
+   },
+   {
+    "answer": "49384087390455691",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "9559/10000",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "40279",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "556/625",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "13759",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "4559",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "area_disk=125663.70614359173",
+  "old_correct_last_row": false
+ },
+ "4": {
+  "gold": "70",
+  "winner": "70",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "70",
+    "votes": 6,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     8
+    ]
+   },
+   {
+    "answer": "23",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "94",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "2921",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "70",
+  "old_correct_last_row": true
+ },
+ "5": {
+  "gold": "65",
+  "winner": "4",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   1,
+   7
+  ],
+  "groups": [
+   {
+    "answer": "4",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "answer": "29/36",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "174304402557869/500000000000000",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "5/8",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "5/6",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "4",
+  "old_correct_last_row": false
+ },
+ "6": {
+  "gold": "441",
+  "winner": "0.04112171552883812",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "groups": [
+   {
+    "answer": "0.04112171552883812",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "100",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "13576531152759615",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   },
+   {
+    "answer": "20",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "x1=3.301547850852324e+67; x2=0.04112171552883812",
+  "old_correct_last_row": false
+ },
+ "7": {
+  "gold": "396",
+  "winner": "396",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "396",
+    "votes": 5,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "8366",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "571",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "120",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   }
+  ],
+  "n_candidates": 8,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "396",
+  "old_correct_last_row": true
+ },
+ "8": {
+  "gold": "244",
+  "winner": "244",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "244",
+    "votes": 8,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "26244",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "46656",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "244",
+  "old_correct_last_row": true
+ },
+ "9": {
+  "gold": "29",
+  "winner": "0",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   3
+  ],
+  "groups": [
+   {
+    "answer": "0",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     1,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "answer": "7",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "3/20",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "1/2",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "p=0",
+  "old_correct_last_row": false
+ },
+ "10": {
+  "gold": "156",
+  "winner": "168",
+  "correct": false,
+  "tie": true,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "168",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "3",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "126",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "2.52",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "84",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "148",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "168",
+  "old_correct_last_row": false
+ },
+ "11": {
+  "gold": "896",
+  "winner": "56",
+  "correct": false,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "56",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     7,
+     9
+    ]
+   },
+   {
+    "answer": "672",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "48",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "119",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     4,
+     8
+    ]
+   },
+   {
+    "answer": "112",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "56",
+  "old_correct_last_row": false
+ },
+ "12": {
+  "gold": "161",
+  "winner": "12/5",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   4,
+   5,
+   9
+  ],
+  "groups": [
+   {
+    "answer": "12/5",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     3,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "3",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "601/117",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "11",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "$\\frac{12}{5}$",
+  "old_correct_last_row": false
+ },
+ "13": {
+  "gold": "39",
+  "winner": "501",
+  "correct": false,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "501",
+    "votes": 5,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "19",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "39",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     4,
+     5
+    ]
+   },
+   {
+    "answer": "99",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "501",
+  "old_correct_last_row": false
+ },
+ "14": {
+  "gold": "681",
+  "winner": "277",
+  "correct": false,
+  "tie": true,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "277",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "answer": "281",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     5,
+     7,
+     9
+    ]
+   },
+   {
+    "answer": "279",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "2",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "281",
+  "old_correct_last_row": false
+ },
+ "15": {
+  "gold": "83",
+  "winner": "1",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   7,
+   8
+  ],
+  "groups": [
+   {
+    "answer": "1",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "answer": "167729959",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     3
+    ]
+   },
+   {
+    "answer": "1911386609",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     9
+    ]
+   },
+   {
+    "answer": "1259420",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "1",
+  "old_correct_last_row": false
+ },
+ "16": {
+  "gold": "178",
+  "winner": "178",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "178",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     4,
+     6,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "32",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     7
+    ]
+   },
+   {
+    "answer": "42",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     2
+    ]
+   },
+   {
+    "answer": "40",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "80",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "178",
+  "old_correct_last_row": true
+ },
+ "17": {
+  "gold": "243",
+  "winner": "9.433981132056603",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   4,
+   5,
+   8,
+   9
+  ],
+  "groups": [
+   {
+    "answer": "9.433981132056603",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3,
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "12",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "$\\sqrt{89}$",
+  "old_correct_last_row": false
+ },
+ "18": {
+  "gold": "503",
+  "winner": "126",
+  "correct": false,
+  "tie": true,
+  "invalid": [
+   4
+  ],
+  "groups": [
+   {
+    "answer": "126",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "253",
+    "votes": 4,
+    "mean_value": 0.0,
+    "members": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "254",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "126",
+  "old_correct_last_row": false
+ },
+ "19": {
+  "gold": "279",
+  "winner": "279",
+  "correct": true,
+  "tie": false,
+  "invalid": [
+   6,
+   7
+  ],
+  "groups": [
+   {
+    "answer": "279",
+    "votes": 7,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "100",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "count=279",
+  "old_correct_last_row": true
+ },
+ "20": {
+  "gold": "190",
+  "winner": "0",
+  "correct": false,
+  "tie": true,
+  "invalid": [
+   2,
+   3,
+   4
+  ],
+  "groups": [
+   {
+    "answer": "0",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     1,
+     7
+    ]
+   },
+   {
+    "answer": "110",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "122",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "125",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "105",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "the sum of the five least values of $ n $",
+  "old_correct_last_row": false
+ },
+ "21": {
+  "gold": "50",
+  "winner": "0",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   5,
+   6,
+   8,
+   9
+  ],
+  "groups": [
+   {
+    "answer": "0",
+    "votes": 5,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     3,
+     7
+    ]
+   },
+   {
+    "answer": "78",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "0",
+  "old_correct_last_row": false
+ },
+ "22": {
+  "gold": "754",
+  "winner": "227",
+  "correct": false,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "227",
+    "votes": 5,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2,
+     3,
+     7
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "3/128",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "127",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "227",
+  "old_correct_last_row": false
+ },
+ "23": {
+  "gold": "245",
+  "winner": "125",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   1,
+   4,
+   6,
+   8
+  ],
+  "groups": [
+   {
+    "answer": "125",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "answer": "50",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "105",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "49",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "125",
+  "old_correct_last_row": false
+ },
+ "24": {
+  "gold": "669",
+  "winner": "669",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "669",
+    "votes": 8,
+    "mean_value": 0.0,
+    "members": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "answer": "335",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "111",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "669",
+  "old_correct_last_row": true
+ },
+ "25": {
+  "gold": "850",
+  "winner": "1309/4",
+  "correct": false,
+  "tie": true,
+  "invalid": [
+   8
+  ],
+  "groups": [
+   {
+    "answer": "1309/4",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     2,
+     3
+    ]
+   },
+   {
+    "answer": "160",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     6,
+     7
+    ]
+   },
+   {
+    "answer": "24633",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "21091",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   },
+   {
+    "answer": "318",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "319",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "425",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "BC=1309/4",
+  "old_correct_last_row": false
+ },
+ "26": {
+  "gold": "132",
+  "winner": "0",
+  "correct": false,
+  "tie": true,
+  "invalid": [
+   2,
+   4
+  ],
+  "groups": [
+   {
+    "answer": "0",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "126",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     5,
+     9
+    ]
+   },
+   {
+    "answer": "186",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "198",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "144",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "78",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     8
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "0",
+  "old_correct_last_row": false
+ },
+ "27": {
+  "gold": "223",
+  "winner": "4302426",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   8,
+   9
+  ],
+  "groups": [
+   {
+    "answer": "4302426",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "17",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     5,
+     6
+    ]
+   },
+   {
+    "answer": "133",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "714971",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   },
+   {
+    "answer": "847840",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "4302426",
+  "old_correct_last_row": false
+ },
+ "28": {
+  "gold": "107",
+  "winner": "12",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   2,
+   3
+  ],
+  "groups": [
+   {
+    "answer": "12",
+    "votes": 3,
+    "mean_value": 0.0,
+    "members": [
+     5,
+     6,
+     8
+    ]
+   },
+   {
+    "answer": "13",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     1
+    ]
+   },
+   {
+    "answer": "4040",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     7,
+     9
+    ]
+   },
+   {
+    "answer": "40",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     4
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": false,
+  "old_pred_last_row": "13",
+  "old_correct_last_row": false
+ },
+ "29": {
+  "gold": "157",
+  "winner": "3",
+  "correct": false,
+  "tie": false,
+  "invalid": [
+   4,
+   8
+  ],
+  "groups": [
+   {
+    "answer": "3",
+    "votes": 2,
+    "mean_value": 0.0,
+    "members": [
+     1,
+     2
+    ]
+   },
+   {
+    "answer": "36",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     0
+    ]
+   },
+   {
+    "answer": "54",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     3
+    ]
+   },
+   {
+    "answer": "1",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     5
+    ]
+   },
+   {
+    "answer": "0",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     6
+    ]
+   },
+   {
+    "answer": "12",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     7
+    ]
+   },
+   {
+    "answer": "9201",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     9
+    ]
+   }
+  ],
+  "n_candidates": 10,
+  "gold_in_tree_terminals": false,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "3",
+  "old_correct_last_row": false
+ },
+ "30": {
+  "gold": "393",
+  "winner": "393",
+  "correct": true,
+  "tie": false,
+  "invalid": [],
+  "groups": [
+   {
+    "answer": "393",
+    "votes": 8,
+    "mean_value": 0.0,
+    "members": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "answer": "729",
+    "votes": 1,
+    "mean_value": 0.0,
+    "members": [
+     1
+    ]
+   }
+  ],
+  "n_candidates": 9,
+  "gold_in_tree_terminals": true,
+  "gold_in_any_run_terminals": true,
+  "old_pred_last_row": "393",
+  "old_correct_last_row": true
+ }
+}

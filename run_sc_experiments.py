@@ -34,6 +34,7 @@ sys.path.insert(0, project_root)
 
 from mllms.qwen30b_model import Qwen30B_Model
 from prompt_methods.self_consistency import self_consistency_forward
+from prompt_methods.usage_utils import aggregate_usage, aggregate_diagnostics
 
 # 线程安全的打印
 print_lock = threading.Lock()
@@ -118,7 +119,8 @@ def process_single_problem(problem_data, model, n_samples, temperature, problem_
             img_path="",
             model=model,
             n=n_samples,
-            temperature=temperature
+            temperature=temperature,
+            gold=str(expected_answer),  # 仅用于事后统计 pass@N，不参与选择
         )
 
         elapsed = time.time() - start_time
@@ -139,6 +141,19 @@ def process_single_problem(problem_data, model, n_samples, temperature, problem_
             'time_seconds': elapsed,
             'consistency_rate': result.get('consistency_rate', 0),
             'vote_counts': result.get('vote_counts', {}),
+            'token_usage': result.get('token_usage'),
+            'pass_at_n': result.get('pass_at_n'),
+            'selected_correct': result.get('selected_correct'),
+            'n_correct_candidates': result.get('n_correct_candidates'),
+            'candidate_correct_flags': result.get('candidate_correct_flags'),
+            'failure_reasons': result.get('failure_reasons', {}),
+            'candidate_usage': result.get('candidate_usage', result.get('path_usage')),
+            'n_truncated_paths': result.get('n_truncated_paths'),
+            'gold_votes': result.get('gold_votes'),
+            'timing': result.get('timing'),
+            'n_valid_paths': result.get('n_valid_paths'),
+            'n_tied_top': result.get('n_tied_top'),
+            'vote_margin': result.get('vote_margin'),
             'winning_votes': result.get('winning_votes', 0),
             'total_paths': result.get('total_paths', n_samples),
         }
@@ -260,6 +275,8 @@ def run_sc_experiment(n_samples, output_name, problems, model):
         "total_problems": len(problems),
         "correct": correct_count,
         "accuracy": correct_count / len(problems),
+        "token_usage": aggregate_usage(all_results),
+        "diagnostics": aggregate_diagnostics(all_results),
         "avg_consistency_rate": avg_consistency,
         "total_time_seconds": total_elapsed,
         "avg_time_per_problem": total_elapsed / len(problems),

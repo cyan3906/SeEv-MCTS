@@ -36,7 +36,9 @@ from prompt_methods.mctsv8_vpw_v5_code import chartqa_mcts as v5code_entry  # no
 from prompt_methods.mctsv8_vpw_v5_1 import chartqa_mcts as v51_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_2 import chartqa_mcts as v52_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_2_qwen30b import chartqa_mcts as qwen30b_entry  # noqa: E402
-from prompt_methods.mctsv8_vpw_v5_3 import chartqa_mcts as v53_entry  # noqa: E402
+from prompt_methods.mctsv8_vpw_v5_2_1_qwen30b import chartqa_mcts as v521_entry  # noqa: E402
+from prompt_methods.mctsv8_vpw_v5_3_qwen30b import chartqa_mcts as v53_entry  # noqa: E402
+from prompt_methods.mctsv8_vpw_v5_4_qwen30b import chartqa_mcts as v54qwen_entry  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_4 import chartqa_mcts as v54_entry  # noqa: E402
 import math500_grade  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5.mcts import AdaptiveGapVPWMCTS  # noqa: E402
@@ -52,9 +54,13 @@ METHODS = {
     "v5_2": ("mctsv8_vpw_v5_2", lambda *a, **k: v52_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_2", "deepseek"),
     "v5_2_qwen30b": ("mctsv8_vpw_v5_2_qwen30b", lambda *a, **k: qwen30b_entry.mcts_forward_vpw_v5_2(*a, **k),
                      "aime2026_vpw_v5_2_qwen30b", "qwen30b"),
+    "v5_2_1_qwen30b": ("mctsv8_vpw_v5_2_1_qwen30b", lambda *a, **k: v521_entry.mcts_forward_vpw_v5_2(*a, **k),
+                       "vpw_v5_2_1_qwen30b", "qwen30b"),
+    "v5_3_qwen30b": ("mctsv8_vpw_v5_3_qwen30b", lambda *a, **k: v53_entry.mcts_forward_vpw_v5_2(*a, **k),
+                     "vpw_v5_3_qwen30b", "qwen30b"),
     "v5_3": ("mctsv8_vpw_v5_3", lambda *a, **k: v53_entry.mcts_forward_vpw_v5_3(*a, **k), "vpw_v5_3", "deepseek"),
     "v5_4": ("mctsv8_vpw_v5_4", lambda *a, **k: v54_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_4", "deepseek"),
-    "v5_4_qwen30b": ("mctsv8_vpw_v5_4", lambda *a, **k: v54_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_4_qwen30b", "qwen30b"),
+    "v5_4_qwen30b": ("mctsv8_vpw_v5_4_qwen30b", lambda *a, **k: v54qwen_entry.mcts_forward_vpw_v5_2(*a, **k), "vpw_v5_4_qwen30b", "qwen30b"),
 }
 DATASETS = {
     "aime2026": ROOT / "data" / "AIME2026" / "aime2026.jsonl",
@@ -213,7 +219,15 @@ def main():
     p.add_argument("--timeout", type=float, default=30)
     p.add_argument("--retries", type=int, default=4)
     p.add_argument("--question-workers", type=int, default=1)
+    p.add_argument("--resume-rollouts", action="store_true",
+                   help="extend finished questions: reload <id>mcts.pkl from --out/trees and run only the missing "
+                        "rollouts up to --rollouts (e.g. r6 -> r10). Questions already in results.jsonl are re-run "
+                        "(no extra cost if they already reached the target); results.jsonl is rewritten deduplicated "
+                        "(old file kept as results.jsonl.bak). Questions without a pkl start from scratch.")
     p.add_argument("--use-system-proxy", action="store_true")
+    p.add_argument("--reward-reason", choices=["on", "off"], default=None,
+                   help="v5_2_qwen30b only: off = reward judge replies only 'Yes'/'No' (no reason); "
+                        "default = value in the method yaml (reward_with_reason)")
     args = p.parse_args()
     global PROMPT_METHOD, _ENTRY
     PROMPT_METHOD, _ENTRY, default_out, llm_config = METHODS[args.method]
@@ -245,6 +259,10 @@ def main():
     llm_cfg.retries = args.retries
     pm_cfg = OmegaConf.load(ROOT / "configs" / "prompt_method" / f"{PROMPT_METHOD}.yaml")
     pm_cfg.mcts_rollouts = args.rollouts
+    if args.reward_reason is not None:
+        if args.method not in ("v5_2_qwen30b", "v5_2_1_qwen30b", "v5_3_qwen30b", "v5_4_qwen30b"):
+            raise SystemExit("--reward-reason is only supported with --method v5_2_qwen30b, v5_2_1_qwen30b, v5_3_qwen30b or v5_4_qwen30b")
+        pm_cfg.reward_with_reason = args.reward_reason == "on"
     if pm_cfg.prune_low_reward_nodes:
         raise SystemExit("prune_low_reward_nodes must be False")
     cfg = OmegaConf.create({"llm": llm_cfg, "prompt_method": pm_cfg, "reward_method": "self_consistency"})
@@ -275,6 +293,12 @@ def main():
                 row = json.loads(line)
                 if not row.get("error"):
                     done[str(row["id"])] = row
+    prior = {}
+    if args.resume_rollouts:
+        # extend mode: finished questions are re-entered (their pkl is resumed), not skipped
+        prior = dict(done)
+        wanted_ids = {str(r["id"]) for r in records}
+        done = {k: v for k, v in done.items() if k not in wanted_ids}
     todo = [r for r in records if str(r["id"]) not in done]
     print(f"{PROMPT_METHOD} on {args.dataset}: {len(records)} questions, {len(done)} done, {len(todo)} to run")
     print(f"model={model.model_id} rollouts={pm_cfg.mcts_rollouts} depth={pm_cfg.decompose_question_num} "
@@ -286,11 +310,13 @@ def main():
     def run_one(record):
         qid = str(record["id"])
         tree_path = trees_dir / f"{qid}.pkl"
+        prev = prior.get(qid)
         before, t0 = model.usage_snapshot(), time.time()
         row = {"id": record["id"], "question": record["problem"], "gold": record["gold"]}
         try:
-            res = _solve(record, tree_path, model, cfg)
+            res = _solve(record, tree_path, model, cfg, resume=args.resume_rollouts)
             mcts, root = res["mcts"], res["root"]
+            row["rollouts_done"] = getattr(mcts, "trace_rollout_count", None)
             terminals = mcts.max_vote_terminal(root)
             final = {
                 "response": res["response"], "raw_response": res["raw_response"],
@@ -327,6 +353,14 @@ def main():
             "reward_completion_tokens": rew.get("completion_tokens"),
             "generation_requests": gen.get("requests"), "reward_requests": rew.get("requests"),
         })
+        if prev and not row.get("error"):
+            # extend mode: report cumulative cost (earlier run + this run) so summary totals stay correct
+            row["seconds_this_run"] = row["seconds"]
+            for key in ("seconds", "requests", "failed_requests", "prompt_tokens", "completion_tokens",
+                        "generation_prompt_tokens", "reward_prompt_tokens", "reward_completion_tokens",
+                        "generation_requests", "reward_requests"):
+                if isinstance(prev.get(key), (int, float)) and isinstance(row.get(key), (int, float)):
+                    row[key] = round(row[key] + prev[key], 1) if key == "seconds" else row[key] + prev[key]
         if is_math:
             g = math500_grade.grade(row.get("pred") if not row.get("error") else "", record["gold"])
             row.update({k: g[k] for k in ("latex_correct", "metamath_correct", "union_correct", "failed",
@@ -340,12 +374,18 @@ def main():
         mark = "ERR" if row.get("error") else ("OK " if row["correct"] else "BAD")
         print(f"[{mark}] id={row['id']} pred={row.get('pred')!r} gold={row['gold']!r} req={row['requests']} "
               f"fail={row['failed_requests']} {row['seconds']}s {row.get('error') or ''}", flush=True)
+        if row.get("error") and prev:
+            return prev  # extend mode: a failed extension must not replace the earlier successful row
         return row
 
     with ThreadPoolExecutor(max(1, args.question_workers)) as pool:
         rows += list(pool.map(run_one, todo))
 
     rows.sort(key=lambda r: int(r["id"]) if str(r["id"]).isdigit() else str(r["id"]))
+    if args.resume_rollouts:
+        import shutil
+        shutil.copy2(results_path, results_path.with_name(results_path.name + ".bak"))
+        results_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     errors = [r for r in rows if r.get("error")]
     correct = sum(bool(r.get("correct")) for r in rows)
     summary = {
@@ -425,8 +465,10 @@ def _node_path_id(mcts, node):
     return out
 
 
-def _solve(record, tree_path, model, cfg):
-    return _ENTRY(record["problem"], None, False, str(tree_path), model, cfg, embedding_model=None)
+def _solve(record, tree_path, model, cfg, resume=False):
+    # resume: continue from <id>mcts.pkl (written next to <id>.pkl) when it exists, else start a fresh tree
+    is_pkl = bool(resume) and (tree_path.parent / f"{tree_path.stem}mcts.pkl").exists()
+    return _ENTRY(record["problem"], None, is_pkl, str(tree_path), model, cfg, embedding_model=None)
 
 
 if __name__ == "__main__":

@@ -29,6 +29,7 @@ sys.path.insert(0, project_root)
 
 from mllms.qwen30b_model import Qwen30B_Model
 from prompt_methods.self_consistency import self_consistency_forward
+from prompt_methods.usage_utils import aggregate_usage, aggregate_diagnostics
 
 def load_problems():
     data_file = os.path.join(project_root, "data", "AIME2026", "aime2026.jsonl")
@@ -99,7 +100,8 @@ def process_problem(problem_data, model, n_samples):
             model=model,
             n=n_samples,
             temperature=0.7,
-            max_workers=6
+            max_workers=6,
+            gold=str(expected_answer),  # 仅用于事后统计 pass@N，不参与选择
         )
 
         elapsed = time.time() - start_time
@@ -119,6 +121,19 @@ def process_problem(problem_data, model, n_samples):
             'time_seconds': elapsed,
             'consistency_rate': result.get('consistency_rate', 0),
             'vote_counts': result.get('vote_counts', {}),
+            'token_usage': result.get('token_usage'),
+            'pass_at_n': result.get('pass_at_n'),
+            'selected_correct': result.get('selected_correct'),
+            'n_correct_candidates': result.get('n_correct_candidates'),
+            'candidate_correct_flags': result.get('candidate_correct_flags'),
+            'failure_reasons': result.get('failure_reasons', {}),
+            'candidate_usage': result.get('candidate_usage', result.get('path_usage')),
+            'n_truncated_paths': result.get('n_truncated_paths'),
+            'gold_votes': result.get('gold_votes'),
+            'timing': result.get('timing'),
+            'n_valid_paths': result.get('n_valid_paths'),
+            'n_tied_top': result.get('n_tied_top'),
+            'vote_margin': result.get('vote_margin'),
         }
 
     except Exception as e:
@@ -191,6 +206,8 @@ def main():
         "total_problems": len(problems),
         "correct": correct,
         "accuracy": correct / len(problems),
+        "token_usage": aggregate_usage(all_results),
+        "diagnostics": aggregate_diagnostics(all_results),
         "avg_consistency_rate": avg_consistency,
         "total_time_seconds": total_elapsed,
         "timestamp": datetime.now().isoformat()

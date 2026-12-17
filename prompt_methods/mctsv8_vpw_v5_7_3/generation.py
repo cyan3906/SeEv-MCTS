@@ -19,7 +19,6 @@ Key parameters:
 """
 
 import re
-import threading
 from prompt_methods.mctsv8.prompts import (
     answer_prefix,
     overall_question_prefix,
@@ -29,7 +28,8 @@ from prompt_methods.mctsv8.prompts import (
 )
 from prompt_methods.mctsv8.utils_call import generate_message
 from .code_exec import solve_candidates  # v5.7: Use local code_exec with improved prompts
-from .geometry import geometry_setup_candidates  # v5.7.3: condition list + modeling fork for Type C
+from .geometry import geometry_setup_candidates, looks_geometric  # v5.7.3: geometry pipeline
+from .format_gate import apply_gate as apply_format_gate  # v5.7.3: format / simplification gate
 from prompt_methods.mctsv8_vpw_v5_code.generation import generate_model_candidates
 from prompt_methods.mctsv8_vpw_v5_2 import generation as _v52
 
@@ -138,7 +138,9 @@ def score_candidates_batch_v5(cfg, image_url, model, question, sub_questions, su
 
         enhanced_rewards.append(reward)
 
-    return enhanced_rewards
+    # v5.7.3: first-layer format/simplification gate. Runs after the boost so a failing candidate
+    # cannot be lifted back up by "verified".
+    return apply_format_gate(cfg, sub_questions, candidates, enhanced_rewards)
 
 
 # ============================================================================
@@ -248,45 +250,34 @@ def _terminal_model_candidates(cfg, image_url, model, question, sub_questions, s
     return candidates[:1]
 
 
-def _geometry_lock(model):
-    lock = getattr(model, "_v573_lock", None)
-    if lock is None:
-        lock = threading.Lock()
-        setattr(model, "_v573_lock", lock)
-    return lock
+def _geometry_setup(cfg, model, question, sub_questions, candidates, geom_root):
+    """v5.7.3: modeling-setup candidates for the first step of a geometric problem, else [].
 
-
-def _prepend_geometry_setup(cfg, model, question, sub_questions, candidates):
-    """v5.7.3: on the first step of a Type C problem, prepend the modeling-setup candidates.
-
-    They go first for the same reason code candidates do: an unvisited child scores +inf and `max`
-    keeps the first, so a verified construction is explored before the model's own decomposition.
-    The lock serializes the cached condition list: problems run in parallel share one model.
+    `geom_root` is the root node of THIS problem; the condition list and verified approaches are
+    cached on it. It is passed in explicitly because problems run in parallel on one shared model.
+    The caller must add these AFTER solve_candidates: that function replaces the meta of every
+    candidate whose type is not in code_exec_types, which would erase the geom_verified status.
     """
-    if sub_questions or not getattr(cfg.prompt_method, "geom_pipeline_enabled", False):
-        return candidates
-    if not any(len(c) >= 3 and str(c[2]).upper() == "C" for c in candidates):
-        return candidates
-    root = getattr(model, "_v573_root", None)
-    if root is None:
-        return candidates
+    if sub_questions or geom_root is None or not getattr(cfg.prompt_method, "geom_pipeline_enabled", False):
+        return []
+    if not (looks_geometric(question) or any(len(c) >= 3 and str(c[2]).upper() == "C" for c in candidates)):
+        return []
     try:
-        with _geometry_lock(model):
-            setup = geometry_setup_candidates(cfg, model, question, root)
+        return geometry_setup_candidates(cfg, model, question, geom_root)
     except Exception as exc:  # the geometry pipeline must never break the search
         print(f"[v5.7.3 geometry] setup failed: {type(exc).__name__}: {exc}")
-        return candidates
-    return setup + candidates if setup else candidates
+        return []
 
 
-def generate_normal_candidates(cfg, image_url, model, question, sub_questions, sub_answers, depth, width):
+def generate_normal_candidates(cfg, image_url, model, question, sub_questions, sub_answers, depth, width,
+                               geom_root=None):
     """
-    v5.7.3: v5.7.1 generation plus the Type C geometry pipeline.
+    v5.7.3: v5.7.1 generation plus the geometry pipeline.
 
     Flow:
     1. Generate model candidates (or use deterministic terminal generation)
-    2. v5.7.3: if any candidate is Type C, prepend condition-list / modeling-setup candidates
-    3. Execute code validation via solve_candidates
+    2. Execute code validation via solve_candidates
+    3. v5.7.3: on the first step of a geometric problem, put the verified modeling-setup candidates first
     4. Convert code format to math format
     5. Filter low-quality code candidates
     """
@@ -299,8 +290,9 @@ def generate_normal_candidates(cfg, image_url, model, question, sub_questions, s
             )
             if candidates:
                 break
-        candidates = _prepend_geometry_setup(cfg, model, question, sub_questions, candidates)
         all_candidates = solve_candidates(cfg, model, question, sub_questions, sub_answers, candidates, depth)
+        all_candidates = _geometry_setup(
+            cfg, model, question, sub_questions, candidates, geom_root) + all_candidates
         # 🔥 Convert Python code format to math format
         all_candidates = _convert_code_format_to_math(all_candidates)
     else:

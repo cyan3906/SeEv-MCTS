@@ -3,6 +3,7 @@
 from prompt_methods.mctsv8_vpw.policy import StagePolicy, compute_progress
 from prompt_methods.mctsv8_vpw_v5_code.node import CodeCheckedVPWReasoningNode
 
+from .conditions import conditions_for, with_conditions
 from .generation import generate_diverse_candidates, generate_normal_candidates, score_candidates_batch_v5
 
 
@@ -37,30 +38,34 @@ class V55ReasoningNode(CodeCheckedVPWReasoningNode):
         if self.is_terminal:
             return self.children
 
-        # v5.7.3: the geometry pipeline caches its condition list and modeling approaches on the root
-        # and reads them back through the model, which is shared by every worker thread.
+        # v5.7.3: the geometry pipeline caches its results on this problem's root node. The root is
+        # passed down explicitly: the model object is shared by every problem running in parallel,
+        # so it must not carry per-problem state.
         root = self
         while root.parent is not None:
             root = root.parent
-        self.model._v573_root = root
+
+        # The prepared condition list goes into every prompt that carries the problem text: generation,
+        # diverse candidates, scoring and Python solving. The nodes keep the original text.
+        prompt_question = with_conditions(self.question, conditions_for(self.cfg, root))
 
         policy = stage_policy_v55(self.depth, self.cfg)
         self.progress = policy.progress
         self.search_stage = policy.stage
         normal_candidates = generate_normal_candidates(
-            self.cfg, self.image_url, self.model, self.question, self.sub_questions, self.sub_answers,
-            depth=self.depth, width=policy.normal_width,
+            self.cfg, self.image_url, self.model, prompt_question, self.sub_questions, self.sub_answers,
+            depth=self.depth, width=policy.normal_width, geom_root=root,
         )
         diverse_candidates = []
         if policy.reserve_width:
             diverse_candidates = generate_diverse_candidates(
-                self.cfg, self.image_url, self.model, self.question, self.sub_questions, self.sub_answers,
+                self.cfg, self.image_url, self.model, prompt_question, self.sub_questions, self.sub_answers,
                 normal_candidates, depth=self.depth, count=policy.reserve_width,
             )[:policy.reserve_width]
 
         candidates = normal_candidates + diverse_candidates
         rewards = score_candidates_batch_v5(
-            self.cfg, self.image_url, self.model, self.question, self.sub_questions, self.sub_answers,
+            self.cfg, self.image_url, self.model, prompt_question, self.sub_questions, self.sub_answers,
             candidates=candidates,
         )
         normal_count = len(normal_candidates)
@@ -81,4 +86,5 @@ class V55ReasoningNode(CodeCheckedVPWReasoningNode):
         state["v51_best_normal_score"] = getattr(self, "v51_best_normal_score", None)
         state["v52_quality_gap"] = getattr(self, "v52_quality_gap", None)
         state["v573_geometry"] = getattr(self, "v573_geometry", None)
+        state["v573_conditions"] = getattr(self, "v573_conditions", None)
         return state

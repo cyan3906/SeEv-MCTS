@@ -31,6 +31,38 @@ def mcts_forward_vpw_v5_2(
         root = mcts.root
         if root is None:
             raise RuntimeError("VPW v5.2 checkpoint is missing its canonical root")
+
+        # Resume: a loaded checkpoint must get its config params and cfg/model references back
+        # before searching (same approach as v5.5).
+        mcts._load_config_params(cfg)
+        stack, seen = [root], set()
+        while stack:
+            node = stack.pop()
+            if id(node) in seen:
+                continue
+            seen.add(id(node))
+            node.cfg = cfg
+            node.model = model
+            node.embedding_model = embedding_model
+            stack.extend(getattr(node, "children", None) or [])
+            stack.extend(getattr(node, "reserve_pool", None) or [])
+
+        # Keep appending to the existing trace files instead of clearing them.
+        if tree_save_path:
+            stem = os.path.splitext(tree_save_path)[0]
+            mcts.configure_trace(f"{stem}.trace.jsonl", f"{stem}.trace.txt", reset=False)
+
+        # Only run the rollouts still missing to reach the target.
+        already_completed = getattr(mcts, "trace_rollout_count", 0)
+        target_rollouts = cfg.prompt_method.mcts_rollouts
+        remaining_rollouts = max(0, target_rollouts - already_completed)
+        print(
+            f"[v5.2 Resume] Already completed: {already_completed} rollouts, target: {target_rollouts}, "
+            f"executing: {remaining_rollouts} more",
+            flush=True,
+        )
+        for _ in trange(remaining_rollouts, desc=f"VPW v5.2 MCTS rollouts ({already_completed} done)"):
+            mcts.rollout(root)
     else:
         mcts = QualityGuidedV52MCTS(w_exp=1, aggr_reward="mean")
 

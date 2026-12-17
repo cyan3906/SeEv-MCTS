@@ -2,11 +2,13 @@ import time
 import os
 import json
 from pydantic import BaseModel
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from .prompts import system_prompt
+from prompt_methods.usage_utils import take_snapshot, usage_between
+from prompt_methods.answer_utils import unpack_response, call_info, classify_failure, gold_metrics, answers_match
 
 class Answer(BaseModel):
     reasoning: str
@@ -30,25 +32,17 @@ Think through it carefully and give your final numerical answer."""
         response = model.get_response(messages=messages, json_format=None, temperature=temperature)
 
         # 健壮的响应处理
-        response_text = None
-        if isinstance(response, dict):
-            if "response" in response:
-                resp = response["response"]
-                if isinstance(resp, list) and len(resp) > 0:
-                    response_text = resp[0]
-                elif isinstance(resp, str):
-                    response_text = resp
-            elif "content" in response:
-                response_text = response["content"]
-        elif isinstance(response, str):
-            response_text = response
+        response_text, metas = unpack_response(response)
+        info = call_info(metas)
 
         if not response_text:
             print(f"[WARNING] Empty response: {response}")
             return {
                 "reasoning": "Empty response",
                 "answer": "",
-                "raw_response": str(response)
+                "raw_response": str(response),
+                "usage": info,
+                "failure_reason": classify_failure(response_text, "", info),
             }
 
         # 从响应中提取答案（不依赖 JSON）
@@ -79,7 +73,9 @@ Think through it carefully and give your final numerical answer."""
         return {
             "reasoning": response_text[:500],  # 只保留前500字符作为推理过程
             "answer": answer.strip(),
-            "raw_response": response_text
+            "raw_response": response_text,
+            "usage": info,
+            "failure_reason": classify_failure(response_text, answer.strip(), info),
         }
 
     except Exception as e:
@@ -87,7 +83,9 @@ Think through it carefully and give your final numerical answer."""
         return {
             "reasoning": f"Error: {str(e)}",
             "answer": "",
-            "raw_response": ""
+            "raw_response": "",
+            "usage": call_info([]),
+            "failure_reason": "exception",
         }
 
 def normalize_answer(answer: str) -> str:
@@ -115,7 +113,8 @@ def normalize_answer(answer: str) -> str:
 
     return normalized
 
-def self_consistency_forward(query: str, img_path: str, model, n: int = 5, temperature: float = 0.7, max_workers: int = 6) -> Dict[str, Any]:
+def self_consistency_forward(query: str, img_path: str, model, n: int = 5, temperature: float = 0.7, max_workers: int = 6,
+                             gold: Optional[str] = None) -> Dict[str, Any]:
     """
     Self-Consistency 方法实现（支持并发）
 
@@ -128,11 +127,15 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
         n: 采样的推理路径数量
         temperature: 采样温度（建议 0.7-1.0 以获得多样性）
         max_workers: 最大并发数
+        gold: 可选标准答案，仅用于事后统计 pass@N / selected_correct / gold 得票数，不参与投票
 
     Returns:
         包含最终答案和投票信息的字典
     """
     print(f"[Self-Consistency] Generating {n} reasoning paths with {max_workers} concurrent workers...")
+
+    t_start = time.time()
+    snap_start = take_snapshot(model)
 
     # 第一步：并发生成 N 条不同的推理路径
     reasoning_paths = []
@@ -160,8 +163,24 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
     reasoning_paths.sort(key=lambda x: x[0])
     reasoning_paths = [p[1] for p in reasoning_paths]
 
+    t_end = time.time()
+    token_usage = usage_between(take_snapshot(model), snap_start)
+    timing = {"total_seconds": t_end - t_start, "generation_seconds": t_end - t_start}
+    if token_usage["available"]:
+        print(f"[Self-Consistency] Tokens: prompt={token_usage['prompt_tokens']} "
+              f"completion={token_usage['completion_tokens']} total={token_usage['total_tokens']}")
+
+    failure_reasons = {}
+    for p_ in reasoning_paths:
+        fr = p_.get("failure_reason")
+        if fr:
+            failure_reasons[fr] = failure_reasons.get(fr, 0) + 1
+    n_truncated = sum(1 for p_ in reasoning_paths if (p_.get("usage") or {}).get("truncated"))
+    path_usage = [p_.get("usage") for p_ in reasoning_paths]  # 逐路径 token / finish_reason / 延迟
+
     # 第二步：收集所有答案
-    answers = [path["answer"] for path in reasoning_paths if path["answer"]]
+    valid_idx = [i for i, path in enumerate(reasoning_paths) if path["answer"]]
+    answers = [reasoning_paths[i]["answer"] for i in valid_idx]
 
     if not answers:
         print("[Self-Consistency] No valid answers generated!")
@@ -169,7 +188,16 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
             "response": "Error: No valid answers generated",
             "reasoning": "",
             "vote_counts": {},
-            "all_paths": reasoning_paths
+            "all_paths": reasoning_paths,
+            "total_paths": n,
+            "n_valid_paths": 0,
+            "n_failed_paths": n,
+            "token_usage": token_usage,
+            "timing": timing,
+            "failure_reasons": failure_reasons,
+            "n_truncated_paths": n_truncated,
+            "path_usage": path_usage,
+            **gold_metrics([p_["answer"] for p_ in reasoning_paths], "", gold),
         }
 
     # 第三步：标准化答案
@@ -180,7 +208,8 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
     most_common_answer, vote_count = vote_counts.most_common(1)[0]
 
     # 找到第一个对应该答案的原始路径
-    selected_path_idx = normalized_answers.index(most_common_answer)
+    # 注意：normalized_answers 只包含有效路径，需映射回 reasoning_paths 的下标
+    selected_path_idx = valid_idx[normalized_answers.index(most_common_answer)]
     selected_path = reasoning_paths[selected_path_idx]
 
     print(f"[Self-Consistency] Most common answer: '{most_common_answer}' ({vote_count}/{n} votes)")
@@ -189,6 +218,12 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
     print(f"[Self-Consistency] Vote distribution:")
     for ans, count in vote_counts.most_common():
         print(f"  - '{ans}': {count} votes ({count/n*100:.1f}%)")
+
+    # 平票检测：并列第一的答案个数（>1 表示结果取决于出现顺序）
+    ranked = vote_counts.most_common()
+    n_tied_top = sum(1 for _, c in ranked if c == vote_count)
+    runner_up_votes = ranked[1][1] if len(ranked) > 1 else 0
+    path_lengths = [len(p.get("raw_response", "")) for p in reasoning_paths]
 
     # 返回结果
     result = {
@@ -200,8 +235,26 @@ def self_consistency_forward(query: str, img_path: str, model, n: int = 5, tempe
         "winning_votes": vote_count,
         "all_paths": reasoning_paths,
         "all_answers": answers,
-        "normalized_answers": normalized_answers
+        "normalized_answers": normalized_answers,
+        # --- 新增 ---
+        "n_valid_paths": len(answers),            # 成功提取出答案的路径数
+        "n_failed_paths": n - len(answers),       # 空响应 / 请求失败 / 未提取到答案
+        "valid_consistency_rate": vote_count / len(answers),  # 只按有效路径计算的一致性
+        "n_unique_answers": len(vote_counts),
+        "n_tied_top": n_tied_top,
+        "vote_margin": vote_count - runner_up_votes,
+        "selected_path_index": selected_path_idx,
+        "avg_response_chars": sum(path_lengths) / len(path_lengths) if path_lengths else 0,
+        "token_usage": token_usage,
+        "timing": timing,
+        "failure_reasons": failure_reasons,
+        "n_truncated_paths": n_truncated,
+        "path_usage": path_usage,
     }
+    if gold is not None:
+        result.update(gold_metrics([p_["answer"] for p_ in reasoning_paths], selected_path["answer"], gold))
+        # gold 在投票中的得票数（即使没赢也能看出差多少）
+        result["gold_votes"] = sum(c for a_, c in vote_counts.items() if answers_match(a_, gold))
 
     return result
 

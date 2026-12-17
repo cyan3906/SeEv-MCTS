@@ -38,6 +38,7 @@ sys.path.insert(0, project_root)
 # 导入模型和方法
 from mllms.base_models import Model
 from prompt_methods.best_of_n import best_of_n_forward
+from prompt_methods.usage_utils import aggregate_usage, aggregate_diagnostics
 from tools.color_print import *
 
 def load_aime2026_data():
@@ -166,7 +167,8 @@ def run_experiment(n_samples, output_name):
                 model=model,
                 n=n_samples,
                 temperature=0.8,
-                max_workers=6  # 并发数为6
+                max_workers=6,  # 并发数为6
+                gold=str(expected_answer),  # 仅用于事后统计 pass@N，不参与选择
             )
 
             problem_elapsed = time.time() - problem_start_time
@@ -196,6 +198,21 @@ def run_experiment(n_samples, output_name):
                 'best_score': result.get('best_score', 0),
                 'all_scores': result.get('all_scores', []),
                 'best_index': result.get('best_index', 0),
+                'token_usage': result.get('token_usage'),
+                'pass_at_n': result.get('pass_at_n'),
+                'selected_correct': result.get('selected_correct'),
+                'n_correct_candidates': result.get('n_correct_candidates'),
+                'candidate_correct_flags': result.get('candidate_correct_flags'),
+                'failure_reasons': result.get('failure_reasons', {}),
+                'candidate_usage': result.get('candidate_usage', result.get('path_usage')),
+                'n_truncated_candidates': result.get('n_truncated_candidates'),
+                'n_verifier_default_scores': result.get('n_verifier_default_scores'),
+                'verification_usage': result.get('verification_usage'),
+                'timing': result.get('timing'),
+                'n_valid_candidates': result.get('n_valid_candidates'),
+                'n_tied_best': result.get('n_tied_best'),
+                'selected_is_majority': result.get('selected_is_majority'),
+                'answer_counts': result.get('answer_counts', {}),
                 'reasoning': result.get('reasoning', ''),
                 'response': result.get('response', ''),
             })
@@ -241,6 +258,8 @@ def run_experiment(n_samples, output_name):
         "total_problems": len(problems),
         "correct": correct_count,
         "accuracy": correct_count / len(problems),
+        "token_usage": aggregate_usage(results),
+        "diagnostics": aggregate_diagnostics(results),
         "total_time_seconds": total_elapsed,
         "avg_time_per_problem": total_time / len(problems),
         "avg_best_score": sum(r.get('best_score', 0) for r in results) / len(results),

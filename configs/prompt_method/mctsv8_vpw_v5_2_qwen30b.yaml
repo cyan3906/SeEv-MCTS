@@ -26,6 +26,7 @@ decompose_question_num: 8
 return_num: 10
 tree_width: 5
 reward_prompt_batch_size: 32
+reward_with_reason: True          # False = judge replies only 'Yes'/'No' with no reason (see reward_switch.py)
 mcts_rollouts: 2
 is_rephrasing_question: False
 data_id: -1

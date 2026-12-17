@@ -38,11 +38,27 @@ code_exec_max_retries: 1              # v5.7: Reduced from 3 to 1 (total 2 attem
 code_exec_timeout: 20
 code_exec_workers: 8
 
+# v5.7.3 prepared condition list (prompt_methods/mctsv8_vpw_v5_7_3/conditions.py): objects / givens / target / answer form,
+# written in advance without solving, appended to the problem text in every generation, scoring and Python-solving prompt.
+geom_conditions_enabled: True
+geom_conditions_file: data/AIME2026/c_conditions.json
+
 # v5.7.3 Type C geometry pipeline (prompt_methods/mctsv8_vpw_v5_7_3/geometry.py)
-geom_pipeline_enabled: True
+# The modeling fork (modeling approaches + construction check + geom_verified first-step candidates) is OFF.
+geom_pipeline_enabled: False
 geom_max_alt_readings: 2        # extra condition-list readings when the configuration is ambiguous
 geom_approaches_per_reading: 3  # modeling approaches per reading
 geom_backsub_retries: 1         # construction-program retries before the approach is dropped
+geom_max_tokens: 4096           # token budget for geometry calls (the global 1288 truncates construction programs)
+geom_max_verify: 6              # approaches verified by construction, in parallel, at the first root expansion
+geom_max_setup_children: 3      # verified approaches turned into candidate branches (agreeing targets first)
+
+# v5.7.3 first-layer sub-answer filter (prompt_methods/mctsv8_vpw_v5_7_3/format_gate.py)
+# Checks form and simplification only (sympy, not model opinion). A failing sub-answer is capped at the penalty score.
+format_gate_enabled: True
+format_gate_penalty_score: 0.1
+format_gate_terminal_integer: True      # the last step must be an integer ...
+format_gate_answer_range: [0, 999]      # ... inside this range (AIME). Set format_gate_terminal_integer: False for other datasets.
 
 # v5.2 Quality-Guided Search Parameters (inherited)
 quality_guided_search: True

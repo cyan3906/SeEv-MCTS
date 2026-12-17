@@ -7,7 +7,9 @@ Differences from v5_2:
 """
 from prompt_methods.mctsv8_vpw.generation import _format_candidates, _format_history
 from prompt_methods.mctsv8.utils_call import generate_message
-from prompt_methods.mctsv8_vpw_v5.generation import score_candidates_batch_v5, generate_diverse_candidates
+from prompt_methods.mctsv8_vpw_v5.generation import generate_diverse_candidates
+# Reward scorer with the reward_with_reason switch (default True = original behaviour)
+from prompt_methods.mctsv8_vpw_v5_2_qwen30b.reward_switch import score_candidates_batch_v5
 from prompt_methods.mctsv8_vpw_v5.prompts import V5_DIVERSITY_PROMPT, V5_DIVERSITY_ROLES
 # Import from generation_full which uses local prompts and parsing
 from prompt_methods.mctsv8_vpw_v5_2_qwen30b.generation_full import generate_normal_candidates, solve_candidates, generate_model_candidates

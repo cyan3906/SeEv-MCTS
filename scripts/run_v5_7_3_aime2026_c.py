@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from omegaconf import OmegaConf  # noqa: E402
 
+from mllms.deepseek_model import DeepSeek_Model  # noqa: E402
 from mllms.qwen30b_model import Qwen30B_Model  # noqa: E402
 from prompt_methods.mctsv8_vpw_v5_7_3 import chartqa_mcts as v573_mcts  # noqa: E402
 
@@ -143,7 +144,7 @@ def _solve(record, tree_path, model, cfg):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Run v5.7.3 on the Type C problems of AIME 2026")
-    p.add_argument("--model", choices=["qwen30b"], default="qwen30b")
+    p.add_argument("--model", choices=["qwen30b", "deepseek"], default="qwen30b")
     p.add_argument("--out", default=None, help="output directory")
     p.add_argument("--data", default=None, help="dataset path")
     p.add_argument("--types", default=None, help="problem-type yaml (default: configs/data/aime2026_types.yaml)")
@@ -182,7 +183,7 @@ if __name__ == "__main__":
     print("=" * 70)
 
     PROMPT_METHOD = "mctsv8_vpw_v5_7_3"
-    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / "qwen30b.yaml")
+    llm_cfg = OmegaConf.load(ROOT / "configs" / "llm" / f"{args.model}.yaml")
 
     llm_cfg.max_concurrency = args.max_concurrency
     llm_cfg.max_rps = args.max_rps
@@ -194,7 +195,7 @@ if __name__ == "__main__":
     pm_cfg.mcts_rollouts = args.rollouts
 
     cfg = OmegaConf.create({"llm": llm_cfg, "prompt_method": pm_cfg, "reward_method": "self_consistency"})
-    model = Qwen30B_Model(cfg.llm, cfg)
+    model = (DeepSeek_Model if args.model == "deepseek" else Qwen30B_Model)(cfg.llm, cfg)
 
     (out / "config.json").write_text(json.dumps({
         "method": PROMPT_METHOD,

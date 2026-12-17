@@ -210,6 +210,8 @@ class DeepSeek_Model:
         error = None
         attempt = 0
         throttled = 0
+        call_start = time.monotonic()
+        self._tls.last_meta = None
         while True:
             self.limiter.acquire()
             try:
@@ -225,6 +227,15 @@ class DeepSeek_Model:
                         bucket["requests"] += 1
                         bucket["prompt_tokens"] += prompt_tokens
                         bucket["completion_tokens"] += completion_tokens
+                # per-call meta, picked up by _sample() (the worker thread is the one that ran us)
+                self._tls.last_meta = {
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": completion_tokens,
+                    "finish_reason": payload["choices"][0].get("finish_reason"),
+                    "attempts": attempt + 1,
+                    "latency_seconds": time.monotonic() - call_start,
+                    "error": None,
+                }
                 return text
             except urllib.error.HTTPError as http_error:
                 detail = http_error.read().decode("utf-8", "replace")[:200]
@@ -255,9 +266,15 @@ class DeepSeek_Model:
                 bucket["requests"] += 1
                 bucket["failed"] += 1
             self.stats["last_error"] = error
+        self._tls.last_meta = {
+            "prompt_tokens": 0, "completion_tokens": 0, "finish_reason": None,
+            "attempts": attempt, "latency_seconds": time.monotonic() - call_start,
+            "error": error,
+        }
         return None
 
-    def _sample(self, messages_batch, n, max_tokens, stop=None, kind="generation", temperature=None):
+    def _sample(self, messages_batch, n, max_tokens, stop=None, kind="generation", temperature=None,
+                meta_out=None):
         """n parallel samples per message. Returns [[str | None] * n for each message]."""
         n = max(1, int(n))
         jobs = [(i, messages) for i, messages in enumerate(messages_batch) for _ in range(n)]
@@ -269,18 +286,24 @@ class DeepSeek_Model:
 
         def run(job):
             self._tls.kind = kind
-            return self._request(job[1], request_temperature, max_tokens, stop)
+            text = self._request(job[1], request_temperature, max_tokens, stop)
+            return text, getattr(self._tls, "last_meta", None)
 
         with ThreadPoolExecutor(workers) as pool:
-            texts = list(pool.map(run, jobs))
+            results = list(pool.map(run, jobs))
         grouped = [[] for _ in messages_batch]
-        for (index, _), text in zip(jobs, texts):
+        metas = [[] for _ in messages_batch]
+        for (index, _), (text, meta) in zip(jobs, results):
             grouped[index].append(text)
+            metas[index].append(meta)
+        if meta_out is not None:  # optional: per-sample usage / finish_reason / error, aligned with grouped
+            meta_out.extend(metas)
         return grouped
 
     # ------------------------------------------------------------ generation
     def get_response_batch(
-        self, messages_batch, n=1, continue_final_message=False, stop_token=None, temperature=None
+        self, messages_batch, n=1, continue_final_message=False, stop_token=None, temperature=None,
+        max_tokens=None, meta_out=None,
     ):
         if not messages_batch:
             return []
@@ -288,7 +311,8 @@ class DeepSeek_Model:
             if not messages:
                 raise ValueError("empty messages passed to DeepSeek_Model")
         grouped = self._sample(
-            messages_batch, n, self.max_output_len, stop=stop_token, temperature=temperature
+            messages_batch, n, int(max_tokens) if max_tokens else self.max_output_len,
+            stop=stop_token, temperature=temperature, meta_out=meta_out,
         )
         return [[t.strip() for t in texts if t is not None] for texts in grouped]
 
@@ -302,15 +326,18 @@ class DeepSeek_Model:
         top_logprobs=0,
         stop_token=None,
         temperature=None,
+        max_tokens=None,
         **kwargs,
     ):
         if json_format is not None:
             raise ValueError("DeepSeek_Model does not support json_format / guided decoding")
+        meta_out = []
         responses = self.get_response_batch(
             [messages], n=n, continue_final_message=continue_final_message, stop_token=stop_token,
-            temperature=temperature,
+            temperature=temperature, max_tokens=max_tokens, meta_out=meta_out,
         )[0]
-        return {"response": responses}
+        # "meta" has one entry per requested sample (failed requests included); existing callers ignore it.
+        return {"response": responses, "meta": meta_out[0] if meta_out else []}
 
     # ---------------------------------------------------------------- reward
     def get_reward_batch(

@@ -30,7 +30,8 @@
 # Datasets and generated artifacts
 /data/
 /datasets/
-/newoutputs/
+/newoutputs*/
+
 /newoutput/
 /outputs/
 /results/
